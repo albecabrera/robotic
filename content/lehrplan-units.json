@@ -1,0 +1,504 @@
+{
+  "7/8": [
+    {
+      "id": "7-8-1",
+      "number": "I",
+      "title": "Grundlagen Computerkompetenz",
+      "hours": 6,
+      "weeks": 2,
+      "fields": "Begriffe und Geschichte der Informatik, Betriebssysteme, Sicherheit",
+      "topics": [
+        "Was ist eigentlich Informatik?",
+        "Geschichte der Informatik",
+        "Betriebssysteme und Anwendungsprogramme",
+        "Sicherheit und sichere Passwörter"
+      ],
+      "goals": [
+        "was die Wissenschaft Informatik ist",
+        "wie die Informatik entstanden ist",
+        "wie ein Betriebssystem funktioniert und welche Anwendungsprogramme es gibt",
+        "wie man Benutzerkonten zuverlässig schützt"
+      ],
+      "general": [
+        "benennen zu konkreten Fallbeispielen Aspekte, die bei der Nutzung von Informatiksystemen zu berücksichtigen sind (A)",
+        "identifizieren informatische Sachverhalte (DI)",
+        "erläutern adressatengerecht einfache informatische Sachverhalte (KK)",
+        "stellen einfache informatische Sachverhalte unter Verwendung von Fachbegriffen dar (KK)"
+      ],
+      "specific": [
+        "beschreiben anhand vorgegebener einfacher textueller und visueller Darstellungen die abgebildeten informatischen Sachverhalte",
+        "erläutern kriteriengeleitet mögliche Auswirkungen des Einsatzes von Informatiksystemen",
+        "stellen einfache informatische Sachverhalte unter Verwendung von Fachbegriffen dar",
+        "benennen zu konkreten Fallbeispielen Aspekte, die bei der Nutzung von Informatiksystemen zu berücksichtigen sind"
+      ]
+    },
+    {
+      "id": "7-8-2",
+      "number": "II",
+      "title": "Informationssysteme",
+      "hours": 9,
+      "weeks": 3,
+      "fields": "Informatiksysteme; Information und Daten; Von-Neumann-Rechner; Netzwerktopologien; Client-Server Kommunikation",
+      "topics": [
+        "Informatik überall",
+        "Dateienverwaltung und kollaboratives Arbeiten",
+        "Die Entwicklung von Rechenmaschinen",
+        "Netzwerke",
+        "Netzwerkkommunikation"
+      ],
+      "goals": [
+        "das Grundprinzip der elektronischen Datenverarbeitung zu erkennen und zu beschreiben",
+        "welche Hardwarekomponenten es gibt",
+        "Dateien strukturiert zu speichern",
+        "verschiedene Speichermöglichkeiten hinsichtlich ihres Einsatzes zu beurteilen",
+        "den Aufbau eines Von-Neumann-Rechners zu erklären",
+        "Netzwerktopologien zu unterscheiden und zu skizzieren",
+        "die Kommunikation zwischen Client und Server zu erläutern"
+      ],
+      "general": [
+        "strukturieren informatische Sachverhalte (A)",
+        "beschreiben anhand vorgegebener einfacher textueller und visueller Darstellungen die abgebildeten informatischen Sachverhalte (DI)",
+        "erläutern mithilfe ausgewählter Anschauungsmodelle elementare Beziehungen der gewählten Modellstruktur (DI)",
+        "stellen einfache informatische Sachverhalte unter Verwendung von Fachbegriffen dar (KK)"
+      ],
+      "specific": [
+        "vergleichen Datenmengen hinsichtlich ihrer Größe mithilfe anschaulicher Beispiele aus ihrer Lebenswelt (DI)",
+        "wenden zielgerichtet Prinzipien der strukturierten Dateiverwaltung an (MI), (MKR 1.3)",
+        "erläutern grundlegende Prinzipien eines Von-Neumann-Rechners (A/KK), (MKR 6.1)"
+      ]
+    },
+    {
+      "id": "7-8-3",
+      "number": "III",
+      "title": "Daten und Codierung",
+      "hours": 24,
+      "weeks": 8,
+      "fields": "Daten und Codierung, Pixel- und Vektorgraphiken, Attribute und Datentypen, Tabellenkalkulation",
+      "topics": [
+        "Daten und ihre Codierung",
+        "Erfassung, Verarbeitung und Verwaltung von Daten"
+      ],
+      "goals": [
+        "was man unter Codieren versteht",
+        "welche Bedeutung Bits und Bytes in der Informatik haben",
+        "wie Pixel- und Vektorgrafiken codiert werden",
+        "wie man mit einem Tabellenkalkulationsprogramm arbeitet und Daten richtig filtert und sortiert"
+      ],
+      "general": [
+        "strukturieren informatische Sachverhalte, indem sie einzelne Bestandteile identifizieren und Beziehungen und Wirkungen zwischen ihnen beschreiben (MI)",
+        "identifizieren Objekte in Informatiksystemen und erkennen Attribute und deren Werte (MI)",
+        "entwickeln informatische Modelle zu gegebenen Sachverhalten (MI)",
+        "wenden ein informatisches Verfahren zur Lösung eines Problems an (MI)",
+        "beschreiben anhand vorgegebener einfacher textueller und visueller Darstellungen die abgebildeten informatischen Sachverhalte (DI)",
+        "erläutern mithilfe ausgewählter Anschauungsmodelle elementare Beziehungen der gewählten Modellstruktur (DI)"
+      ],
+      "specific": [
+        "identifizieren und erläutern in ausgewählten Anwendungen Datentypen, Attribute und Attributwerte von Objekten (MI)",
+        "wählen begründet geeignete Datentypen für eine Anwendung aus (MI)",
+        "vergleichen Datenmengen hinsichtlich ihrer Größe mithilfe anschaulicher Beispiele aus ihrer Lebenswelt (DI)",
+        "codieren und decodieren Daten unter Verwendung verschiedener Codierungsvorschriften (MI)",
+        "beschreiben an ausgewählten Beispielen das Codierungsprinzip von Pixel- und Vektorgrafiken (KK)"
+      ]
+    },
+    {
+      "id": "7-8-4",
+      "number": "IV",
+      "title": "Daten und Verschlüsselung",
+      "hours": 24,
+      "weeks": 8,
+      "fields": "Monoalphabetische Substitution, Polyalphabetische Substitution; Projektarbeit: zur Enigma; Sicherheit von Verschlüsselung",
+      "topics": [
+        "Verschlüsselungsverfahren",
+        "Das Enigma-Projekt (Wir erstellen ein Modell)",
+        "Datenschutz"
+      ],
+      "goals": [
+        "was man allgemein unter dem Begriff Verschlüsselung versteht",
+        "welche unterschiedlichen Verschlüsselungsmethoden es gibt",
+        "wie man Verschlüsselung sicherer macht",
+        "wie du ein eigenes komplexes Verschlüsselungssystem bastelst"
+      ],
+      "general": [
+        "bewerten ein Ergebnis einer informatischen Modellierung (A), (MKR 6.4)",
+        "benennen zu konkreten Fallbeispielen Aspekte, die bei der Nutzung von Informatiksystemen zu berücksichtigen sind (A)",
+        "strukturieren informatische Sachverhalte, indem sie einzelne Bestandteile identifizieren und Beziehungen und Wirkungen zwischen ihnen beschreiben (MI)",
+        "wenden ein informatisches Verfahren zur Lösung eines Problems an (MI)",
+        "beschreiben anhand vorgegebener einfacher textueller und visueller Darstellungen die abgebildeten informatischen Sachverhalte (DI)",
+        "identifizieren informatische Sachverhalte (DI)",
+        "erläutern adressatengerecht einfache informatische Sachverhalte (KK)",
+        "stellen einfache informatische Sachverhalte unter Verwendung von Fachbegriffen dar (KK)",
+        "kooperieren in verschiedenen Formen der Zusammenarbeit bei der Bearbeitung informatischer Probleme (KK), (MKR 3.1)",
+        "dokumentieren und präsentieren ihren Arbeitsprozess und Ergebnisse unter Verwendung digitaler Werkzeuge (KK). (MKR 1.2)"
+      ],
+      "specific": [
+        "verwenden Substitutionsverfahren als Möglichkeit der Verschlüsselung (MI)",
+        "vergleichen verschiedene Verschlüsselungsverfahren unter Berücksichtigung von ausgewählten Sicherheitsaspekten (A), (MKR 1.4)",
+        "erläutern anhand von Fallbeispielen das Recht auf informationelle Selbstbestimmung (KK), (MKR 1.4)",
+        "benennen rechtliche Rahmenbedingungen für den Schutz personenbezogener Daten (KK), (MKR 1.4)",
+        "stellen mögliche Formen des Datenmissbrauchs anhand von Beispielen aus der Lebenswelt dar (A), (MKR 1.4)",
+        "beschreiben mögliche Auswirkungen im Umgang mit eigenen und fremden Daten an Beispielen aus der Lebens- und Berufswelt (A), (MKR 1.4) (BNE-9)",
+        "stellen den Einfluss von Informatiksystemen auf das eigene Handeln im gesellschaftlichen Kontext dar (A). (MKR 1.4, 6.4) (BNE-9)",
+        "kooperieren im Rahmen des projektorientierten Arbeitens (KK). (MKR 3.1)"
+      ]
+    },
+    {
+      "id": "7-8-5",
+      "number": "V",
+      "title": "Algorithmen",
+      "hours": 24,
+      "weeks": 8,
+      "fields": "Algorithmen, Flussdiagramme und Struktogramme, Programmkontrollstrukturen, Variablen in Scratch, Projekt: Spiel programmieren, Textbasierte Programmierung",
+      "topics": [
+        "Algorithmen und algorithmische Grundkonzepte",
+        "Variablen",
+        "Implementation von Algorithmen"
+      ],
+      "goals": [
+        "was Algorithmen sind und wie du diese mithilfe von Struktogrammen oder Flussdiagramme anschaulich darstellen kannst",
+        "mit einer blockbasierten Programmierumgebung (Scratch) einfache Programme zu erstellen",
+        "das Ergebnis eines Algorithmus durch Analyse zu ermitteln und zu bewerten",
+        "Variablen in Algorithmen geeignet einzusetzen",
+        "textbasierte Algorithmen bspw. mithilfe von XLogo zu implementieren",
+        "Fehlermeldungen zu interpretieren"
+      ],
+      "general": [
+        "strukturieren informatische Sachverhalte (A)",
+        "identifizieren informatische Sachverhalte (DI)",
+        "interpretieren Ergebnisse von Implementierungen (DI)",
+        "entwickeln informatische Modelle zu gegebenen Sachverhalten (MI)",
+        "kooperieren in verschiedenen Formen der Zusammenarbeit bei der Bearbeitung informatischer Probleme (KK). (MKR 3.1)"
+      ],
+      "specific": [
+        "stellen Handlungsvorschriften auch unter Verwendung grafischer Darstellungsmöglichkeiten und unter Nutzung algorithmischer Grundkonzepte (Sequenz, Verzweigung, Iteration) dar (DI), (MKR 6.2, 6.3)",
+        "ermitteln durch die Analyse eines Algorithmus dessen Ergebnis (MI), (MKR 6.2, 6.4)",
+        "entwerfen und implementieren einfache Algorithmen unter Verwendung von Variablen (MI), (MKR 6.1, 6.2, 6.3)",
+        "überführen einen formal dargestellten Algorithmus in eine Programmiersprache (MI), (MKR 6.3)",
+        "bewerten einen als Quelltext, Programmablaufplan (PAP) oder Struktogramm dargestellten Algorithmus hinsichtlich seiner Funktionalität (A/MI), (MKR 6.3, 6.4)",
+        "implementieren Algorithmen unter Berücksichtigung des Prinzips der Modularisierung (MI), (MKR 6.1, 6.2, 6.3)",
+        "interpretieren Fehlermeldungen bei der Arbeit mit Informatiksystemen (DI). (MKR 6.3)"
+      ]
+    },
+    {
+      "id": "7-8-6",
+      "number": "VI",
+      "title": "Automaten",
+      "hours": 14,
+      "fields": "Automaten und formale Sprachen",
+      "topics": [
+        "Aufbau und Wirkungsweise von Automaten",
+        "Erstellen von Automaten mit Flaci",
+        "Erstellen von Automaten mit Kara"
+      ],
+      "goals": [
+        "was Automaten sind und welchen Einfluss sie auf den Alltag haben",
+        "was man unter Zustandsdiagrammen versteht und wie man diese erstellt",
+        "welche unterschiedlichen Typen von Automaten es gibt",
+        "wie man mit den Programmen Flaci oder Kara eigene Automaten erstellen kann"
+      ],
+      "general": [
+        "wenden ein informatisches Verfahren zur Lösung eines Problems an (MI)",
+        "strukturieren informatische Sachverhalte, indem sie einzelne Bestandteile identifizieren und Beziehungen und Wirkungen zwischen ihnen beschreiben (MI)",
+        "entwickeln informatische Modelle zu gegebenen Sachverhalten (MI)",
+        "untersuchen und erläutern bereits implementierte Systeme (MI)",
+        "beschreiben anhand vorgegebener einfacher textueller und visueller Darstellungen die abgebildeten informatischen Sachverhalte (DI)",
+        "erläutern adressatengerecht einfache informatische Sachverhalte (KK)",
+        "dokumentieren und präsentieren ihren Arbeitsprozess und Ergebnisse unter Verwendung digitaler Werkzeuge (KK). (MKR 1.2)"
+      ],
+      "specific": [
+        "analysieren die Funktionsweise eines Automaten mit Hilfe eines Zustandsübergangsdiagramms (DI), (MKR 6.3)",
+        "identifizieren unterschiedliche Zustände von Automaten (DI)",
+        "erläutern Abläufe in Automaten (KK)",
+        "entwickeln einen Automaten für eine konkrete Problemstellung (MI). (MKR 6.3)"
+      ]
+    }
+  ],
+  "9/10": [
+    {
+      "id": "9-10-1",
+      "number": "I",
+      "title": "Webseiten selber bauen – HTML verstehen und anwenden",
+      "hours": 18,
+      "fields": "Information und Daten, Algorithmen, Formale Sprache, Informatiksysteme, Informatik, Mensch und Gesellschaft",
+      "topics": [
+        "Strukturierung von Webseiteninhalten mit HTML-Tags",
+        "Gestaltung einfacher Layouts mit CSS",
+        "Einbindung von Bildern, Listen, Links und Tabellen",
+        "Navigation und Seitenaufbau",
+        "Reflektion über Filterblasen, Datenschutz und Gefahren im Internet"
+      ],
+      "goals": [
+        "wie eine Webseite mit HTML aufgebaut ist",
+        "wie du Bilder, Links, Listen und Tabellen einbaust",
+        "wie du mit CSS Farben, Schrift und Layout gestaltest",
+        "woran man eine gute, barrierefreie Webseite erkennt",
+        "was Filterblasen sind und wie du deine Daten im Netz schützt"
+      ],
+      "general": [
+        "bewerten Webseiten hinsichtlich Struktur, Benutzerführung, Barrierefreiheit und Layout. (A)",
+        "begründen die Wahl bestimmter HTML-Elemente oder CSS-Regeln zur Verbesserung der Nutzererfahrung. (A)",
+        "entwickeln eigene HTML-Strukturen (z. B. Navigation, Tabellen, Listen). (MI)",
+        "setzen HTML als Modellierungssprache zur Strukturierung von Inhalten ein. (MI)",
+        "gestalten einfache Layouts mit CSS. (MI)",
+        "fügen Bilder, Links und Tabellen gezielt ein, um Inhalte visuell verständlich darzustellen. (D)",
+        "interpretieren den Quelltext ihrer Webseite und optimieren Aufbau und Darstellung. (D)",
+        "präsentieren ihre eigene Webseite, erklären ihren Aufbau und reflektieren ihren Arbeitsprozess im Team. (KK)",
+        "geben sich gegenseitig Feedback zur Gestaltung und Struktur der Seiten. (KK)",
+        "reflektieren über personalisierte Inhalte (Filterblasen), Datenschutz und Internetgefahren. (G)"
+      ],
+      "specific": [
+        "erstellen eine HTML-Webseite zu einem gewählten Thema",
+        "strukturieren Inhalte sinnvoll mit Überschriften, Absätzen, Listen und Tabellen",
+        "binden externe Medien (z. B. Bilder, Links) korrekt ein",
+        "gestalten das Layout mithilfe einfacher CSS-Regeln",
+        "überprüfen und optimieren ihre Webseite im Browser",
+        "präsentieren ihre Ergebnisse und erläutern ihren Aufbau",
+        "beurteilen Webseiten hinsichtlich Nutzerführung, Struktur und gesellschaftlicher Wirkung. (A, G)"
+      ],
+      "assessment": "Bewertet werden die erstellte Webseite und eine mündliche Präsentation. Einen klassischen Test gibt es nicht."
+    },
+    {
+      "id": "9-10-2",
+      "number": "II",
+      "title": "Datensicherheit und Verschlüsselung – Schützen, was dir gehört",
+      "hours": 18,
+      "fields": "Information und Daten, Informatiksysteme, Informatik, Mensch und Gesellschaft",
+      "topics": [
+        "Schutzziele: Vertraulichkeit, Integrität, Verfügbarkeit",
+        "Backup-Konzepte und ihre Bedeutung",
+        "Prinzipien und Arten von Verschlüsselung",
+        "Schwachstellen und Risiken (z. B. Brute-Force, soziale Angriffe)",
+        "Vergleich von symmetrischen und asymmetrischen Verfahren",
+        "Bedeutung von Datenschutz im Alltag (Messenger, Cloud, Passwörter)"
+      ],
+      "goals": [
+        "was Vertraulichkeit, Integrität und Verfügbarkeit bedeuten",
+        "wie du deine Daten mit Backups sicherst",
+        "wie symmetrische und asymmetrische Verschlüsselung funktionieren",
+        "mit welchen Tricks Angreifer arbeiten",
+        "wie du Passwörter, Messenger und Cloud sicher nutzt"
+      ],
+      "general": [
+        "bewerten Maßnahmen zur Datensicherheit und begründen deren Relevanz im privaten und gesellschaftlichen Kontext. (A)",
+        "erläutern Vor- und Nachteile verschiedener Verschlüsselungsverfahren. (A)",
+        "erstellen einfache Modelle zur Darstellung von Verschlüsselung (z. B. Caesar-Verschlüsselung). (MI)",
+        "simulieren einfache Verschlüsselungsprozesse und wenden diese auf Beispieldaten an. (MI)",
+        "visualisieren Abläufe der Datenverschlüsselung und vergleichen Verfahren. (D)",
+        "analysieren Schwachstellen in bestehenden Sicherungsstrategien. (D)",
+        "arbeiten in Gruppen an Sicherheitskonzepten und präsentieren ihre Ergebnisse. (KK)",
+        "reflektieren ihre Mediennutzung im Hinblick auf Datenschutz. (KK)",
+        "reflektieren über die Bedeutung von Datensicherheit und Verschlüsselung in einer vernetzten Welt. (G)"
+      ],
+      "specific": [
+        "erklären die Schutzziele der Datensicherheit anhand konkreter Beispiele",
+        "vergleichen unterschiedliche Backup-Strategien und Verschlüsselungsverfahren",
+        "analysieren reale oder fiktive Datenskandale und leiten Maßnahmen zur Vorbeugung ab",
+        "erstellen ein Informationsprodukt (Poster, Präsentation, Video), das ein Verfahren erklärt und bewertet",
+        "reflektieren den Einfluss von Datensicherheit auf den Alltag (z. B. Passwortwahl, Messenger, Cloudspeicherung)"
+      ],
+      "assessment": "Bewertet werden eine Präsentation oder ein Poster sowie die mündliche Beteiligung an den Diskussionen."
+    },
+    {
+      "id": "9-10-3",
+      "number": "III",
+      "title": "Dein Weg zu Python: Die ersten Schritte mit TigerJython",
+      "hours": 20,
+      "fields": "Algorithmen, Information und Daten, Formale Sprachen, Informatik, Mensch und Gesellschaft",
+      "topics": [
+        "Strukturierter Einstieg in textbasierte Programmierung mit TigerJython",
+        "Umgang mit Variablen, Datentypen, Ein- und Ausgabe",
+        "Anwendung von Bedingungen (if/else) und Schleifen (for/while)",
+        "Nutzung einfacher grafischer Module (z. B. turtle oder gpanel)",
+        "Reflexion über Chancen und Herausforderungen der Programmierung im Alltag"
+      ],
+      "goals": [
+        "wie du mit TigerJython eigene Python-Programme schreibst",
+        "wie du Variablen, Eingaben und Ausgaben verwendest",
+        "wie Bedingungen (if/else) und Schleifen (for/while) funktionieren",
+        "wie du mit der Turtle zeichnest",
+        "wie du dein Programm dokumentierst und vorstellst"
+      ],
+      "general": [
+        "bewerten die Einsatzmöglichkeiten von Programmen zur Lösung alltäglicher Aufgaben. (A)",
+        "erläutern Vor- und Nachteile automatisierter Abläufe. (A)",
+        "entwickeln eigene Programme in TigerJython zur Lösung einfacher Problemstellungen. (MI)",
+        "zerlegen Problemstellungen in einzelne Schritte und setzen sie algorithmisch um. (MI)",
+        "analysieren Programme und erklären deren Funktionsweise. (DI)",
+        "nutzen einfache Visualisierungen zur Darstellung von Abläufen und Daten. (DI)",
+        "arbeiten gemeinsam an Programmen, dokumentieren ihre Entwicklung und präsentieren ihre Ergebnisse. (KK)",
+        "geben sich gegenseitig Feedback zur Funktionalität und Struktur ihrer Programme. (KK)",
+        "reflektieren über gesellschaftliche Auswirkungen von Automatisierung und Softwareeinsatz. (G)"
+      ],
+      "specific": [
+        "entwickeln einfache Programme mit TigerJython (z. B. Zahlenraten, Schleifenmuster, Menüs)",
+        "analysieren vorhandene Programme und passen sie an eigene Problemstellungen an",
+        "dokumentieren ihren Entwicklungsprozess und beschreiben Funktionsweise und Aufbau ihrer Lösung",
+        "reflektieren die Bedeutung von Programmierung für Schule, Alltag und Beruf"
+      ],
+      "assessment": "Bewertet werden das erstellte Programm und eine mündliche Präsentation, in der die Entscheidungen begründet werden."
+    },
+    {
+      "id": "9-10-4",
+      "number": "IV",
+      "title": "Algorithmen verstehen und anwenden – Schritt für Schritt zur Lösung",
+      "hours": 20,
+      "fields": "Algorithmen, Information und Daten, Formale Sprachen",
+      "topics": [
+        "Merkmale und Eigenschaften von Algorithmen",
+        "Anwendungsbeispiele in Text- und Datenverarbeitung",
+        "Verwendung von Kontrollstrukturen (Sequenz, Verzweigung, Wiederholung)",
+        "Darstellungsformen: Struktogramme, Pseudocode",
+        "Algorithmisches Problemlösen im Alltag"
+      ],
+      "goals": [
+        "was einen Algorithmus ausmacht",
+        "wie du ein Problem in klare Schritte zerlegst",
+        "wie du Abläufe als Struktogramm oder Pseudocode darstellst",
+        "wie du Algorithmen vergleichst und verbesserst",
+        "wo dir Algorithmen im Alltag begegnen"
+      ],
+      "general": [
+        "bewerten die Zweckmäßigkeit, Korrektheit und Effizienz von Algorithmen. (A)",
+        "erläutern, wie sich Fehler in Algorithmen auf Ergebnisse auswirken. (A)",
+        "entwerfen und formulieren eigene Algorithmen zu strukturierten Aufgaben. (MI)",
+        "setzen Kontrollstrukturen zielgerichtet ein. (MI)",
+        "nutzen Darstellungsformen wie Struktogramme oder Pseudocode zur Beschreibung und Analyse. (DI)",
+        "interpretieren und verbessern vorgegebene Algorithmen. (DI)",
+        "erklären ihre Lösungswege im Team und vergleichen verschiedene Ansätze. (KK)",
+        "reflektieren gemeinsame Arbeitsergebnisse in der Gruppe. (KK)",
+        "erkennen die Bedeutung algorithmischen Denkens in digitalen Anwendungen. (G)"
+      ],
+      "specific": [
+        "analysieren einfache Algorithmen und entwickeln eigene Lösungen",
+        "verwenden geeignete Kontrollstrukturen zur Problemlösung",
+        "dokumentieren ihren Lösungsweg in Form von Struktogrammen oder Pseudocode",
+        "bewerten Effizienz und Anwendbarkeit eines Algorithmus im Vergleich zu Alternativen",
+        "reflektieren den Einsatz von Algorithmen im Alltag (z. B. Sortierverfahren, Suchalgorithmen, Textfilter)"
+      ],
+      "assessment": "Bewertet werden die Dokumentation und die Präsentation des entwickelten Algorithmus."
+    },
+    {
+      "id": "9-10-5",
+      "number": "V",
+      "title": "Informatiksysteme – Calliope und Bots",
+      "hours": 19,
+      "fields": "Informatiksysteme, Sensorik, Formale Sprachen",
+      "topics": [
+        "Sensoren und Aktoren",
+        "Textbasiert Programmieren mit Calliope",
+        "TigerJython und Calliope",
+        "Projekte mit Calliope",
+        "Programmierung von Bots"
+      ],
+      "goals": [
+        "was Eingabe, Verarbeitung und Ausgabe (EVA-Prinzip) bedeuten",
+        "was Sensoren und Aktoren machen",
+        "wie du den Calliope mit TigerJython programmierst",
+        "wie du einen Bot steuerst"
+      ],
+      "general": [
+        "erläutern das Prinzip der Eingabe, Verarbeitung und Ausgabe (EVA-Prinzip) unter Berücksichtigung von Sensoren und Aktoren (DI)",
+        "bewerten Informatiksysteme hinsichtlich ihrer Funktionalität und des Einsatzes von Sensoren und Aktoren (A)"
+      ],
+      "specific": [
+        "wenden Informatiksysteme an",
+        "festigen ihr Vorwissen",
+        "argumentieren",
+        "stellen dar und interpretieren"
+      ]
+    },
+    {
+      "id": "9-10-6",
+      "number": "VI",
+      "title": "Logische Schaltungen",
+      "hours": 20,
+      "fields": "Informatiksysteme, Informatiksystem und Berufswelt, Logische Schaltungen",
+      "topics": [
+        "Was sind logische Schaltungen?",
+        "Simulationen",
+        "UND, ODER,NICHT",
+        "Logische Schaltungen und Informatiksystem",
+        "Hardware",
+        "Anwendung in der Berufswelt"
+      ],
+      "goals": [
+        "wie UND, ODER und NICHT funktionieren",
+        "wie du Schaltungen am Computer simulierst",
+        "wie aus Schaltungen ein Computer entsteht",
+        "wo logische Schaltungen im Beruf vorkommen",
+        "warum Herstellung und Nutzung von Computern Ressourcen kosten"
+      ],
+      "general": [
+        "erstellen und simulieren logische Schaltungen mithilfe digitaler Werkzeuge (MI)",
+        "erläutern die Arbeitsweise logischer Schaltungen (MI)",
+        "bewerten eine logische Schaltung hinsichtlich ihrer Funktionalität (A)",
+        "erläutern Leistungsmerkmale von Hardwarekomponenten unter der korrekten Verwendung von Maßeinheiten (A)",
+        "diskutieren Auswirkungen des Einsatzes von Informatiksystemen an ausgewählten Beispielen aus der Berufswelt (A/KK)",
+        "diskutieren den nachhaltigen Umgang am Beispiel der Herstellung und Nutzung eines Informatiksystems im Hinblick auf die notwendigen Ressourcen (A/KK)"
+      ],
+      "specific": [
+        "verstehen logische Schaltungen als Teil ihrer Lebenswelt und zukünftigen Berufswelt",
+        "simulieren logische Schaltungen und stellen diese vielfältig dar"
+      ]
+    },
+    {
+      "id": "9-10-7",
+      "number": "VII",
+      "title": "Datenverarbeitung und Datenbanken",
+      "hours": 18,
+      "fields": "Erfassung von Daten, Verarbeitung und Verwaltung von Daten, Modellieren und Implementieren, Darstellen und Interpretieren",
+      "topics": [
+        "Tabellen und Formatierungen",
+        "Filtern und Sortieren",
+        "Datenbanken",
+        "SQL"
+      ],
+      "goals": [
+        "wie du Daten in Tabellen erfasst und formatierst",
+        "wie du Daten filterst und sortierst",
+        "wie eine Datenbank aus Tabellen entsteht",
+        "wie du mit SQL Daten abfragst"
+      ],
+      "general": [
+        "strukturieren verschiedenartige Daten und verarbeiten sie mithilfe eines Datenbanksystems (MI)",
+        "verwenden grundlegende Operationen (Sortieren, Filtern) im Umgang mit strukturierten Daten in einem Datenbanksystem (MI)",
+        "interpretieren Daten aus dem Ergebnis eines Verarbeitungsprozesses (DI)"
+      ],
+      "specific": [
+        "erfassen Datenbanken als Zusammenschluss von Tabellen",
+        "verwenden Datenbanken zur Suche, Sortierung und Abfrage von Daten"
+      ]
+    },
+    {
+      "id": "9-10-8",
+      "number": "VIII",
+      "title": "Verstehen und Anwenden Künstlicher Intelligenz",
+      "hours": 19,
+      "fields": "Mensch – Maschine – Gesellschaft, Daten",
+      "topics": [
+        "maschinelles Lernen mit künstlichen neuronalen Netzen",
+        "überwachtes Lernen",
+        "bestärkendes Lernen"
+      ],
+      "goals": [
+        "was maschinelles Lernen ist",
+        "worin sich überwachtes und bestärkendes Lernen unterscheiden",
+        "wie künstliche neuronale Netze grundsätzlich arbeiten",
+        "wie Trainingsdaten das Ergebnis beeinflussen",
+        "was Urheberrecht und Fairness mit KI zu tun haben"
+      ],
+      "general": [
+        "beschreiben Anwendungsbeispiele künstlicher Intelligenz aus den Bereichen zum überwachten und bestärkenden Lernen (KK)",
+        "ordnen begründet die Methoden des maschinellen Lernens (überwachtes Lernen, bestärkendes Lernen) verschiedenen Anwendungsbeispielen zu (A)",
+        "beschreiben die grundlegende Funktionsweise künstlicher neuronaler Netze in verschiedenen Anwendungsbeispielen (KK)",
+        "analysieren den Einfluss von Trainingsdaten auf die Ergebnisse eines Verfahrens maschinellen Lernens (A)",
+        "benennen grundlegende Aspekte des Urheberrechts von ausgewählten Lizenzmodellen (A/KK)"
+      ],
+      "specific": [
+        "verstehen Begriffe der KI",
+        "lernen Trainingsverfahren für KI kennen",
+        "vergleichen menschliches und maschinelles Lernen",
+        "setzen sich kritisch mit Urheberrecht und ethisch-moralischen Aspekten hinsichtlich der Nutzung von KI auseinander"
+      ]
+    }
+  ]
+}
