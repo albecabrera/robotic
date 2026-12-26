@@ -1,9 +1,11 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import * as Tabs from "@radix-ui/react-tabs"
 import { motion, useInView } from "framer-motion"
+import { useGrade } from "@/contexts/grade-context"
 import { accent } from "@/lib/accents"
-import { ExternalLink } from "lucide-react"
+import { ChevronDown, ExternalLink } from "lucide-react"
 import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop"
 
 type Topic = { label: string; code: boolean }
@@ -249,7 +251,9 @@ function CountingNumber({
 
 function RoadmapStep({ step, index }: { step: (typeof steps)[0]; index: number }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: "-80px" })
+  const inView = useInView(ref, { once: true, margin: "-80px 0px" })
+  const { grade } = useGrade()
+  const isOwn = !!grade && step.grade.replace(/ /g, "").includes(grade)
 
   return (
     <motion.div
@@ -272,64 +276,54 @@ function RoadmapStep({ step, index }: { step: (typeof steps)[0]; index: number }
         />
       )}
 
-      <motion.div
+      <div
         className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full border-2 ${step.bg} cursor-default select-none`}
         style={{ borderColor: step.color }}
-        whileHover={{
-          scale: 1.18,
-          boxShadow: `0 0 22px ${step.color}55, 0 0 6px ${step.color}80`,
-        }}
-        transition={{ type: "spring", stiffness: 380, damping: 22 }}
       >
-        <motion.span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-full"
-          style={{ border: `2px solid ${step.color}` }}
-          initial={{ scale: 1, opacity: 0 }}
-          whileHover={{ scale: 1.55, opacity: 0 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-        />
         <CountingNumber
           target={step.target}
           color={step.color}
           inView={inView}
           delay={index * 120 + 200}
         />
-      </motion.div>
+      </div>
 
-      <BlenderLoop name={step.loop} className="mt-3 w-40" />
+      <BlenderLoop name={step.loop} className="mt-1 w-32 sm:mt-3 sm:w-40" />
 
       <div className="mt-2 w-full text-center lg:text-left">
-        <span className="inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground border border-border mb-2">
+        <span
+          className="mb-2 inline-block rounded-full border px-3 py-0.5 text-sm font-semibold"
+          style={isOwn ? { background: step.color, borderColor: step.color, color: "#0a0a0a" } : undefined}
+        >
           {step.grade}
+          {isOwn && " · deine Klasse"}
         </span>
         <h3 className="text-base font-bold text-foreground">{step.title}</h3>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">{step.desc}</p>
+        <p className="mt-1 text-base leading-6 text-muted-foreground">{step.desc}</p>
 
         <div className="mt-3 flex flex-wrap justify-center gap-1 lg:justify-start">
           {step.tools.map((t) => (
-            <motion.span
+            <span
               key={t}
-              className="rounded-full px-2 py-0.5 text-[11px] font-medium"
+              className="rounded-full px-2 py-0.5 text-sm font-medium"
               style={{ background: `${step.color}18`, color: step.color }}
-              whileHover={{ scale: 1.1, background: `${step.color}30` }}
-              transition={{ duration: 0.15 }}
             >
               {t}
-            </motion.span>
+            </span>
           ))}
         </div>
 
         {step.topics.length > 0 && (
-          <div className="mt-3">
-            <p className="mb-1 text-[11px] uppercase tracking-widest text-muted-foreground/50">
-              Lehrplan-Themen
-            </p>
+          <details className="group mt-3">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-base font-medium text-foreground [&::-webkit-details-marker]:hidden">
+              {step.topics.length} Lehrplan-Themen
+              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
             <div className="flex flex-wrap justify-center gap-1 lg:justify-start">
               {step.topics.map((t) => (
                 <span
                   key={t.label}
-                  className="rounded-full px-2 py-0.5 text-[11px] font-medium"
+                  className="rounded-full px-2 py-0.5 text-sm font-medium"
                   style={
                     t.code
                       ? { border: `1px solid ${step.color}55`, color: `${step.color}bb` }
@@ -343,7 +337,7 @@ function RoadmapStep({ step, index }: { step: (typeof steps)[0]; index: number }
                 </span>
               ))}
             </div>
-          </div>
+          </details>
         )}
       </div>
     </motion.div>
@@ -358,7 +352,7 @@ function SchwerpunktCard({
   index: number
 }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: "-60px" })
+  const inView = useInView(ref, { once: true, margin: "-60px 0px" })
 
   return (
     <motion.div
@@ -369,8 +363,8 @@ function SchwerpunktCard({
       className="rounded-xl border border-border bg-card p-5"
     >
       <BlenderLoop name={item.loop} className="-ml-2 -mt-2 mb-1 w-28" />
-      <h4 className="text-sm font-semibold text-foreground">{item.title}</h4>
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.desc}</p>
+      <h4 className="text-lg font-semibold text-foreground">{item.title}</h4>
+      <p className="mt-2 text-base leading-6 text-muted-foreground">{item.desc}</p>
     </motion.div>
   )
 }
@@ -383,7 +377,7 @@ function InhaltsfeldCard({
   index: number
 }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: "-60px" })
+  const inView = useInView(ref, { once: true, margin: "-60px 0px" })
 
   return (
     <motion.div
@@ -396,21 +390,21 @@ function InhaltsfeldCard({
       <div className="mb-1 flex items-start justify-between gap-2">
         <BlenderLoop name={item.loop} className="-ml-2 -mt-2 w-28" />
         <span
-          className="rounded-full px-2 py-0.5 text-[11px] font-medium tracking-wide"
+          className="rounded-full px-2 py-0.5 text-sm font-medium tracking-wide"
           style={{ background: `${item.color}12`, color: item.color }}
         >
           {item.phasen}
         </span>
       </div>
-      <h4 className="text-sm font-semibold text-foreground">{item.title}</h4>
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.desc}</p>
+      <h4 className="text-lg font-semibold text-foreground">{item.title}</h4>
+      <p className="mt-2 text-base leading-6 text-muted-foreground">{item.desc}</p>
     </motion.div>
   )
 }
 
 function PhasenRow() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: "-60px" })
+  const inView = useInView(ref, { once: true, margin: "-60px 0px" })
 
   return (
     <motion.div
@@ -418,7 +412,7 @@ function PhasenRow() {
       initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5 }}
-      className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3"
+      className="swipe-row mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3"
     >
       {phasen.map((phase) => (
         <div
@@ -428,16 +422,16 @@ function PhasenRow() {
         >
           <div className="mb-3 flex items-center gap-2">
             <span
-              className="rounded-full px-2.5 py-0.5 text-xs font-bold"
+              className="rounded-full px-2.5 py-0.5 text-sm font-bold"
               style={{ background: `${phase.color}18`, color: phase.color }}
             >
               {phase.label}
             </span>
-            <span className="text-xs text-muted-foreground">{phase.title}</span>
+            <span className="text-base text-muted-foreground">{phase.title}</span>
           </div>
           <ul className="space-y-1.5">
             {phase.themen.map((t) => (
-              <li key={t} className="flex items-start gap-2 text-xs text-muted-foreground">
+              <li key={t} className="flex items-start gap-2 text-base text-muted-foreground">
                 <span
                   className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
                   style={{ background: phase.color }}
@@ -453,10 +447,17 @@ function PhasenRow() {
 }
 
 export default function LearningRoadmap() {
+  const { grade } = useGrade()
+  const [stage, setStage] = useState("sek1")
+
+  useEffect(() => {
+    if (grade) setStage(grade === "EF–Q2" ? "sek2" : "sek1")
+  }, [grade])
+
   const sekIRef = useRef(null)
-  const sekIInView = useInView(sekIRef, { once: true, margin: "-60px" })
+  const sekIInView = useInView(sekIRef, { once: true, margin: "-60px 0px" })
   const obstufeRef = useRef(null)
-  const obstufeInView = useInView(obstufeRef, { once: true, margin: "-60px" })
+  const obstufeInView = useInView(obstufeRef, { once: true, margin: "-60px 0px" })
 
   return (
     <section id="roadmap" className="section-shell section-gap">
@@ -478,14 +479,26 @@ export default function LearningRoadmap() {
           ))}
         </div>
 
-        <p className="mt-8 text-center text-[11px] text-muted-foreground/40">
+        <p className="mt-8 text-center text-sm text-muted-foreground">
           <span className="font-mono">&lt;/&gt;</span>
           {" "}= Programmieren — nur ein Teil von vielen Themen
         </p>
 
-        {/* ── Divider ── */}
-        <div className="my-20 border-t border-border" />
+        <Tabs.Root value={stage} onValueChange={setStage} className="mt-14">
+          <Tabs.List aria-label="Schulstufe" data-search-ignore className="mx-auto flex w-full max-w-md rounded-full border border-border p-1">
+            {[["sek1", "Sekundarstufe I"], ["sek2", "Oberstufe"]].map(([value, label]) => (
+              <Tabs.Trigger
+                key={value}
+                value={value}
+                className="min-h-11 flex-1 rounded-full px-3 text-base font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              >
+                {label}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
 
+        {/* Both panels stay mounted so the site search can find their text. */}
+        <Tabs.Content forceMount value="sek1" className="mt-12 data-[state=inactive]:hidden">
         {/* ── Sekundarstufe I ── */}
         <motion.div
           ref={sekIRef}
@@ -494,11 +507,10 @@ export default function LearningRoadmap() {
           transition={{ duration: 0.5 }}
         >
           <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">Sekundarstufe I</p>
             <h3 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Informatik in der Sekundarstufe I
             </h3>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+            <p className="mt-4 text-base leading-7 text-muted-foreground">
               Im Informatikunterricht erwerben die Schülerinnen und Schüler grundlegende Kompetenzen
               für eine zunehmend digital geprägte Welt. Sie lernen nicht nur den sicheren und
               verantwortungsvollen Umgang mit digitalen Medien, sondern entwickeln auch Fähigkeiten
@@ -507,10 +519,10 @@ export default function LearningRoadmap() {
           </div>
 
           <div className="mt-12">
-            <p className="mb-6 text-center text-[11px] uppercase tracking-widest text-muted-foreground/50">
+            <p className="mb-6 text-center text-sm text-muted-foreground">
               Schwerpunkte des Informatikunterrichts
             </p>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="swipe-row grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {sekISchwerpunkte.map((item, i) => (
                 <SchwerpunktCard key={item.title} item={item} index={i} />
               ))}
@@ -518,10 +530,10 @@ export default function LearningRoadmap() {
           </div>
 
           <div className="mt-10 rounded-xl border border-border bg-muted/20 p-6 sm:p-8">
-            <p className="mb-1 text-[11px] uppercase tracking-widest text-muted-foreground/50">
+            <p className="mb-1 text-sm text-muted-foreground">
               Unser Ziel
             </p>
-            <p className="mt-2 text-sm leading-7 text-muted-foreground">
+            <p className="mt-2 text-base leading-7 text-muted-foreground">
               Der Informatikunterricht befähigt die Schülerinnen und Schüler, digitale Technologien
               nicht nur zu nutzen, sondern sie zu verstehen, kritisch zu hinterfragen und kreativ
               mitzugestalten. Damit werden wichtige Grundlagen für die weitere schulische Laufbahn,
@@ -530,7 +542,7 @@ export default function LearningRoadmap() {
           </div>
 
           <div className="mt-8 flex flex-col gap-3 rounded-xl border border-border p-6 sm:flex-row sm:items-start sm:gap-6">
-            <div className="flex-1 text-sm leading-7 text-muted-foreground">
+            <div className="flex-1 text-base leading-7 text-muted-foreground">
               <p>
                 Die Inhalte orientieren sich am Kernlehrplan Informatik des Landes
                 Nordrhein-Westfalen. Interessierte Eltern und Schülerinnen und Schüler finden
@@ -547,7 +559,7 @@ export default function LearningRoadmap() {
                 .
               </p>
             </div>
-            <div className="shrink-0 rounded-lg border border-amber-500/30 bg-amber-500/8 px-4 py-3 text-xs leading-5 text-amber-400 sm:max-w-xs">
+            <div className="shrink-0 rounded-lg border border-amber-500/30 bg-amber-500/8 px-4 py-3 text-base leading-6 text-amber-400 sm:max-w-xs">
               <span className="font-semibold">Hinweis Oberstufe:</span> Informatik wird an unserer
               Schule derzeit nicht in der gymnasialen Oberstufe angeboten. Die Einführung ist
               für das Schuljahr 2027/28 geplant.
@@ -555,9 +567,8 @@ export default function LearningRoadmap() {
           </div>
         </motion.div>
 
-        {/* ── Divider ── */}
-        <div className="my-20 border-t border-border" />
-
+        </Tabs.Content>
+        <Tabs.Content forceMount value="sek2" className="mt-12 data-[state=inactive]:hidden">
         {/* ── Gymnasiale Oberstufe ── */}
         <motion.div
           ref={obstufeRef}
@@ -566,17 +577,16 @@ export default function LearningRoadmap() {
           transition={{ duration: 0.5 }}
         >
           {/* coming-soon banner */}
-          <div className="mx-auto mb-10 flex max-w-fit items-center gap-2.5 rounded-full border border-green-500/30 bg-green-500/8 px-4 py-2 text-xs font-medium text-green-400">
+          <div className="mx-auto mb-10 flex max-w-fit items-center gap-2.5 rounded-full border border-green-500/30 bg-green-500/8 px-4 py-2 text-sm font-medium text-green-400">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
             Geplant ab Schuljahr 2027/28
           </div>
 
           <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">Gymnasiale Oberstufe</p>
             <h3 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Informatik in der gymnasialen Oberstufe
             </h3>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+            <p className="mt-4 text-base leading-7 text-muted-foreground">
               In der gymnasialen Oberstufe vertiefen und erweitern die Schülerinnen und Schüler
               ihre informatischen Kompetenzen auf wissenschaftspropädeutischem Niveau. Der
               Unterricht orientiert sich am{" "}
@@ -595,10 +605,10 @@ export default function LearningRoadmap() {
 
           {/* Inhaltsfelder */}
           <div className="mt-12">
-            <p className="mb-6 text-center text-[11px] uppercase tracking-widest text-muted-foreground/50">
+            <p className="mb-6 text-center text-sm text-muted-foreground">
               5 Inhaltsfelder des Kernlehrplans
             </p>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="swipe-row grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {inhaltsfelder.map((item, i) => (
                 <InhaltsfeldCard key={item.title} item={item} index={i} />
               ))}
@@ -607,15 +617,17 @@ export default function LearningRoadmap() {
 
           {/* Phasenübersicht */}
           <div className="mt-14">
-            <p className="mb-1 text-center text-[11px] uppercase tracking-widest text-muted-foreground/50">
+            <p className="mb-1 text-center text-sm text-muted-foreground">
               Phasenübersicht
             </p>
-            <p className="mt-1 text-center text-xs text-muted-foreground/60">
+            <p className="mt-1 text-center text-base text-muted-foreground">
               Unterrichtsvorhaben nach Einführungs- und Qualifikationsphase (GK &amp; LK)
             </p>
             <PhasenRow />
           </div>
         </motion.div>
+        </Tabs.Content>
+        </Tabs.Root>
 
       </div>
     </section>

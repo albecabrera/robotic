@@ -7,6 +7,8 @@ import stadt1 from "@/public/projekte/xlogo/stadtlandschaft1.png"
 import stadt2 from "@/public/projekte/xlogo/stadtlandschaft2.png"
 import stadt3 from "@/public/projekte/xlogo/stadtlandschaft3.png"
 import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop"
+import { GradePicker } from "@/components/ui/grade-picker"
+import { gradeLabel, useGrade, type Grade } from "@/contexts/grade-context"
 import { accent } from "@/lib/accents"
 
 const xlogoGallery: { src: StaticImageData; alt: string }[] = [
@@ -20,6 +22,7 @@ const projects = [
     loop: "webpage" as LoopName,
     title: "Meine erste Webseite",
     grade: "Kl. 9/10",
+    grades: ["9/10"] as Grade[],
     tags: ["HTML", "CSS"],
     desc: "Eine persönliche Portfolio-Seite mit Navigation, Über-mich-Abschnitt und Kontaktformular.",
     color: accent.red,
@@ -28,6 +31,7 @@ const projects = [
     loop: "snake" as LoopName,
     title: "Snake in Python",
     grade: "Kl. 9+",
+    grades: ["9/10", "EF–Q2"] as Grade[],
     tags: ["Python", "TigerJython"],
     desc: "Das klassische Snake-Spiel komplett selbst programmiert — mit Kollisionserkennung und Highscore.",
     color: accent.blue,
@@ -36,6 +40,7 @@ const projects = [
     loop: "weather" as LoopName,
     title: "Wetter-App",
     grade: "WP",
+    grades: ["7/8", "9/10"] as Grade[],
     tags: ["App Inventor"],
     desc: "Eine Android-App, die Wetterdaten anzeigt und den Nutzer mit Benachrichtigungen erinnert.",
     color: accent.green,
@@ -44,6 +49,7 @@ const projects = [
     loop: "robot" as LoopName,
     title: "Callibot-Parcours",
     grade: "WP",
+    grades: ["7/8", "9/10"] as Grade[],
     tags: ["Calliope", "Hardware"],
     desc: "Einen kleinen Roboter durch einen Hindernisparcours navigieren — mit Sensoren und Schleifen.",
     color: accent.purple,
@@ -52,6 +58,7 @@ const projects = [
     loop: "database" as LoopName,
     title: "Schul-Datenbank",
     grade: "EF",
+    grades: ["EF–Q2"] as Grade[],
     tags: ["SQL", "Java"],
     desc: "Relationale Datenbank mit Schülern, Kursen und Lehrern — abfragbar mit SQL-Statements.",
     color: accent.orange,
@@ -60,6 +67,7 @@ const projects = [
     loop: "chatbot" as LoopName,
     title: "KI-Chatbot",
     grade: "Q1/Q2",
+    grades: ["EF–Q2"] as Grade[],
     tags: ["Python", "KI"],
     desc: "Ein einfacher Chatbot mit Entscheidungsbaum und API-Anbindung an ein Sprachmodell.",
     color: accent.amber,
@@ -68,7 +76,7 @@ const projects = [
 
 function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: "-60px" })
+  const inView = useInView(ref, { once: true, margin: "-60px 0px" })
 
   return (
     <motion.article
@@ -76,45 +84,28 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
       initial={{ opacity: 0, y: 28, scale: 0.93 }}
       animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ type: "spring", stiffness: 260, damping: 22, delay: index * 0.09 }}
-      whileHover={{
-        scale: 1.04,
-        y: -6,
-        boxShadow: `0 12px 32px ${project.color}30`,
-        borderColor: `${project.color}80`,
-      }}
-      whileTap={{ scale: 0.97 }}
-      className="relative flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm overflow-hidden cursor-default"
+      className="relative flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm overflow-hidden"
     >
-      <motion.span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-2xl"
-        style={{ background: `radial-gradient(circle at 50% 0%, ${project.color}12, transparent 65%)` }}
-        initial={{ opacity: 0 }}
-        whileHover={{ opacity: 1 }}
-        transition={{ duration: 0.2 }}
-      />
       {/* No z-index here: a stacking context would isolate the loop from the card background. */}
       <div className="relative flex items-start justify-between gap-2">
         <BlenderLoop name={project.loop} className="-mb-3 -ml-2 -mt-2 w-32" />
         <span
-          className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
+          className="rounded-full px-2.5 py-0.5 text-sm font-semibold"
           style={{ background: `${project.color}18`, color: project.color }}
         >
           {project.grade}
         </span>
       </div>
       <h3 className="relative z-10 text-base font-bold text-foreground">{project.title}</h3>
-      <p className="relative z-10 text-xs leading-5 text-muted-foreground">{project.desc}</p>
+      <p className="relative z-10 text-base leading-6 text-muted-foreground">{project.desc}</p>
       <div className="relative z-10 mt-auto flex flex-wrap gap-1.5 pt-1">
         {project.tags.map((tag) => (
-          <motion.span
+          <span
             key={tag}
-            className="rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
-            whileHover={{ borderColor: project.color, color: project.color, scale: 1.08 }}
-            transition={{ duration: 0.15 }}
+            className="rounded-full border border-border px-2 py-0.5 text-sm font-medium text-muted-foreground"
           >
             {tag}
-          </motion.span>
+          </span>
         ))}
       </div>
     </motion.article>
@@ -123,7 +114,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
 
 function FeaturedXLogo() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: "-60px" })
+  const inView = useInView(ref, { once: true, margin: "-60px 0px" })
   const [lightbox, setLightbox] = useState<number | null>(null)
 
   useEffect(() => {
@@ -148,24 +139,24 @@ function FeaturedXLogo() {
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-2xl"
-        style={{ background: `radial-gradient(circle at 50% 0%, 12, transparent 60%)` }}
+        style={{ background: `radial-gradient(circle at 50% 0%, #22c55e12, transparent 60%)` }}
       />
       <div className="relative z-10 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+        <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-sm font-semibold text-emerald-400">
           WP-Informatik 7
         </span>
-        <span className="rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <span className="rounded-full bg-white/5 px-2.5 py-0.5 text-sm font-semibold text-muted-foreground">
           Schülerprojekt
         </span>
       </div>
       <h3 className="relative z-10 mt-3 heading-3 text-foreground">Eine Stadtlandschaft mit xLogo bauen</h3>
-      <p className="relative z-10 mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+      <p className="relative z-10 mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
         Mit der Turtle-Grafik in xLogo haben die Schülerinnen und Schüler aus Befehlen, Schleifen und
         Winkeln ganze Stadtlandschaften gezeichnet — Kirchen, Türme, Hochhäuser und Bäume entstehen
         Zeile für Zeile aus reiner Geometrie.
       </p>
 
-      <div className="relative z-10 mt-5 grid gap-3 sm:grid-cols-3">
+      <div className="relative z-10 swipe-row mt-5 grid gap-3 sm:grid-cols-3">
         {xlogoGallery.map((img, i) => (
           <motion.button
             key={img.alt}
@@ -191,7 +182,7 @@ function FeaturedXLogo() {
         {["xLogo", "Turtle-Grafik", "Geometrie", "Schleifen"].map((tag) => (
           <span
             key={tag}
-            className="rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
+            className="rounded-full border border-border px-2 py-0.5 text-sm font-medium text-muted-foreground"
           >
             {tag}
           </span>
@@ -239,6 +230,9 @@ function FeaturedXLogo() {
 }
 
 export default function ProjectShowcase() {
+  const { grade, setGrade } = useGrade()
+  const visible = projects.filter((p) => !grade || p.grades.includes(grade))
+
   return (
     <section id="projekte" className="section-shell section-gap">
       <div className="mx-auto max-w-screen-xl">
@@ -251,8 +245,25 @@ export default function ProjectShowcase() {
         </div>
         <div className="mt-10">
           <FeaturedXLogo />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p, i) => (
+          <GradePicker className="justify-center" />
+          <p aria-live="polite" className="mb-6 mt-4 text-center text-base text-muted-foreground">
+            {!grade
+              ? `${visible.length} weitere Projekte`
+              : visible.length
+                ? `${visible.length} von ${projects.length} Projekten für ${gradeLabel(grade)}`
+                : `Für ${gradeLabel(grade)} ist hier noch kein Projekt dabei.`}
+          </p>
+          {visible.length === 0 && (
+            <button
+              type="button"
+              onClick={() => setGrade(null)}
+              className="mx-auto block min-h-11 rounded-full border border-border px-5 text-base font-medium hover:border-primary/60"
+            >
+              Alle Projekte anzeigen
+            </button>
+          )}
+          <div className="swipe-row grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((p, i) => (
               <ProjectCard key={p.title} project={p} index={i} />
             ))}
           </div>

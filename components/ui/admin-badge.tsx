@@ -26,7 +26,7 @@ export function AdminBadge() {
             <span className="text-sm font-semibold text-white">Alberto Cabrera</span>
             <button
               onClick={logout}
-              className="text-left text-[11px] text-white/50 hover:text-white/80 transition-colors"
+              className="text-left text-sm text-white/50 hover:text-white/80 transition-colors"
             >
               Abmelden
             </button>

@@ -6,9 +6,27 @@ const HIGHLIGHT = "site-search"
 const ACTIVE = "site-search-active"
 const MIN_LEN = 2
 
+// Inlined because the CSS compiler rejects ::highlight() and drops the rules.
+const HIGHLIGHT_CSS = `
+::highlight(${HIGHLIGHT}) { background-color: rgba(59, 130, 246, 0.35); color: #fff; }
+::highlight(${ACTIVE}) { background-color: #f97316; color: #000; }
+`
+
 // CSS Custom Highlight API — present in Chromium/Arc and Safari 17.2+.
 function searchSupported() {
   return typeof CSS !== "undefined" && "highlights" in CSS && typeof Highlight !== "undefined"
+}
+
+// Matches can sit in a closed <details> or an inactive tab panel; open those first.
+function reveal(node: Element | null | undefined) {
+  for (let el = node; el; el = el.parentElement) {
+    if (el instanceof HTMLDetailsElement) el.open = true
+    if (el.getAttribute("role") === "tabpanel" && el.getAttribute("data-state") === "inactive") {
+      const tab = document.getElementById(el.getAttribute("aria-labelledby") ?? "")
+      // Radix tabs activate on mousedown, not on click.
+      tab?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }))
+    }
+  }
 }
 
 const SiteSearch = () => {
@@ -34,7 +52,10 @@ const SiteSearch = () => {
     if (!list.length || !searchSupported()) return
     const i = ((index % list.length) + list.length) % list.length
     CSS.highlights.set(ACTIVE, new Highlight(list[i]))
-    list[i].startContainer.parentElement?.scrollIntoView({ behavior: "smooth", block: "center" })
+    const target = list[i].startContainer.parentElement
+    reveal(target)
+    // Wait for the revealed content to be laid out.
+    requestAnimationFrame(() => target?.scrollIntoView({ behavior: "smooth", block: "center" }))
     setActive(i)
   }, [])
 
@@ -136,11 +157,12 @@ const SiteSearch = () => {
 
   return (
     <>
+      <style>{HIGHLIGHT_CSS}</style>
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Suchen"
-        className="flex h-9 w-9 items-center justify-center rounded-full text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
+        className="flex h-11 w-11 items-center justify-center rounded-full text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
       >
         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
@@ -208,13 +230,13 @@ const SiteSearch = () => {
               </div>
             </div>
             {!supported ? (
-              <p className="px-3 pb-2 pt-1 text-xs text-amber-400">
+              <p className="px-3 pb-2 pt-1 text-sm text-amber-400">
                 Die Suche wird in diesem Browser nicht unterstützt.
               </p>
             ) : query.trim().length >= MIN_LEN && count === 0 ? (
-              <p className="px-3 pb-2 pt-1 text-xs text-gray-400">Keine Treffer.</p>
+              <p className="px-3 pb-2 pt-1 text-sm text-gray-400">Keine Treffer.</p>
             ) : (
-              <p className="px-3 pb-2 pt-1 text-xs text-gray-500">
+              <p className="px-3 pb-2 pt-1 text-sm text-gray-500">
                 ↑↓ navigieren · ↵ weiter · esc schließen
               </p>
             )}
