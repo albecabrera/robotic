@@ -2,11 +2,11 @@
 
 import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
-import { BookOpen, HeartHandshake, MessageCircle } from "lucide-react"
+import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop"
 
 const cards = [
   {
-    Icon: BookOpen,
+    loop: "book" as LoopName,
     color: "#3b82f6",
     title: "Was lernt mein Kind?",
     desc: "Der Informatikunterricht an der ESG führt schrittweise von Blockprogrammierung bis zu Java und KI. Jede Jahrgangsstufe hat klare Lernziele.",
@@ -14,7 +14,7 @@ const cards = [
     linkLabel: "Lehrpläne ansehen",
   },
   {
-    Icon: HeartHandshake,
+    loop: "heart" as LoopName,
     color: "#22c55e",
     title: "Wie kann ich helfen?",
     desc: "Interesse zeigen ist der beste Start. Fragen Sie Ihr Kind, was es gebaut hat. Kleine Coding-Projekte zu Hause — auch kurze — stärken das Verständnis enorm.",
@@ -22,7 +22,7 @@ const cards = [
     linkLabel: "Materialien entdecken",
   },
   {
-    Icon: MessageCircle,
+    loop: "message" as LoopName,
     color: "#f97316",
     title: "Direkt Kontakt aufnehmen",
     desc: "Fragen zu Noten, Themen oder Projekten? Herr Cabrera ist per E-Mail erreichbar. Sprechen Sie mich gerne auch nach dem Unterricht an.",
@@ -48,7 +48,6 @@ export default function ElternSection() {
 
         <div className="mt-10 grid gap-6 sm:grid-cols-3">
           {cards.map((card, i) => {
-            const Icon = card.Icon
             return (
               <motion.div
                 key={card.title}
@@ -72,14 +71,7 @@ export default function ElternSection() {
                   whileHover={{ opacity: 1 }}
                   transition={{ duration: 0.2 }}
                 />
-                <motion.div
-                  className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl"
-                  style={{ background: `${card.color}18` }}
-                  whileHover={{ scale: 1.15, rotate: 5 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                >
-                  <Icon className="h-5 w-5" style={{ color: card.color }} />
-                </motion.div>
+                <BlenderLoop name={card.loop} className="relative z-10 -mb-2 -ml-3 -mt-3 w-36" />
                 <div className="relative z-10">
                   <h3 className="text-base font-bold text-foreground">{card.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{card.desc}</p>

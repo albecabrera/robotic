@@ -14,6 +14,7 @@ Portal de Informatik para la **Elisabeth-Selbert-Gesamtschule Bonn**. Página ú
 | [Tailwind CSS](https://tailwindcss.com) | 4.x | Estilos (`@tailwindcss/postcss`) |
 | [framer-motion](https://motion.dev) | 12.x | Animaciones (springs, reveals, carrusel, contadores) |
 | [Spline](https://spline.design) | 4.x / 1.x | Escena 3D del robot en el hero (WebGL) |
+| [Blender](https://www.blender.org) | 4.5 LTS | Loops 3D pre-renderizados (EEVEE) de las tarjetas y tabs |
 | [Radix UI](https://www.radix-ui.com) | — | Primitivas accesibles (`accordion`, `tabs`, `slot`) |
 | [next-themes](https://github.com/pacocoursey/next-themes) | 0.4 | Tema forzado a **dark only** |
 | [lucide-react](https://lucide.dev) | 1.x | Íconos |
@@ -30,6 +31,7 @@ npm run build          # build de producción estándar
 npm run build:xampp    # build con BASE_PATH=/robotic para XAMPP
 npm run deploy:xampp   # build:xampp + copia a /Users/acabrera/xampp-data/htdocs/robotic
 npm run lint           # ESLint
+npm run render:3d      # re-renderiza los loops 3D con Blender (requiere ffmpeg y cwebp)
 npm run shots          # QA visual: capturas de las secciones clave (desktop + móvil) en .shots/
 ```
 
@@ -61,12 +63,17 @@ components/
     orbiting-skills-no-ssr.tsx   # Wrapper dynamic(ssr:false) con skeleton de carga
     orbiting-carousel-*.tsx      # Carrusel de pioneros de la informática
     modern-animated-hero-section.tsx  # RainingLetters: lluvia de caracteres (100 nodos, RAF)
-    vertical-tabs.tsx            # Tabs de cursos con auto-play e imágenes
+    vertical-tabs.tsx            # Tabs de cursos con auto-play y escenas 3D
     testimonials-columns-1.tsx   # Carrusel horizontal de Lernvideos
     navbar-1.tsx                 # Navegación con scroll-spy + botón de búsqueda
     footer-column.tsx            # Footer 4 columnas
+    blender-loop.tsx             # Reproduce un loop de Blender (lazy, pausa fuera de pantalla)
     …                            # glowing-button, spline-hero, splite, accordion, etc.
+blender/
+  render.py         # Modela, anima y renderiza todas las escenas 3D
+  scenes/           # Una escena .blend editable por loop (generadas por render.py)
 public/
+  3d/               # Loops .mp4 + pósters .webp generados
   docs/
     lehrplan-7-8.pdf             # Lehrplan interno Jahrgänge 7/8
     lehrplan-9-10.docx           # Lehrplan interno Jahrgänge 9/10
@@ -85,7 +92,7 @@ lib/
 | `#welcome` | RainingLetters — lluvia de caracteres con typewriter |
 | `#programmieren` | Herramientas: Cubi, Scratch, App Inventor, XLogo, TigerJython, HTML/CSS, Python, Java |
 | `#roadmap` | Von Klasse 5 bis zum Abitur — roadmap con contadores animados |
-| `#kurse` | Tabs de cursos con imágenes |
+| `#kurse` | Tabs de cursos con escenas 3D |
 | `#projekte` | Proyecto destacado **"Eine Stadtlandschaft mit xLogo bauen"** (WP-Informatik 7, galería + lightbox) + tarjetas de proyectos |
 | `#materialien` | Materiales filtrados por nivel (Kl. 5–7, 7–10, EF–Q2) |
 | `#lehrplaene` | Lehrpläne internos con descarga de PDF/Word para Jg. 7/8 y 9/10 |
@@ -104,6 +111,21 @@ Todos los componentes con tarjetas siguen el mismo patrón:
 - **prefers-reduced-motion**: los loops de RAF y los carruseles se detienen si el sistema lo pide
 
 Componentes animados: `ProgrammingToolsGrid`, `ProjectShowcase`, `ElternSection`, `MaterialCard`, `CurriculaCards`, `LearningRoadmap` (contadores), `Testimonials` (carrusel pausable).
+
+## Animaciones 3D (Blender)
+
+`blender/render.py` contiene 27 escenas (24 de tarjeta y 3 panorámicas). Cada loop representa el concepto de su tarjeta: Torres de Hanói para recursión, bubble sort para algoritmos, un autómata que cambia de estado, etc.
+
+```bash
+npm run render:3d                                   # todas las escenas
+npm run render:3d -- --scenes hanoi,snake           # solo algunas
+npm run render:3d -- --still 0.4 --out /tmp/preview # un PNG por escena, para previsualizar
+```
+
+- **Fondo negro + `mix-blend-screen`**: las tarjetas funden el video con su fondo oscuro, sin canal alfa ni códecs distintos por navegador.
+- **Carga diferida**: `BlenderLoop` no descarga nada hasta que el loop se acerca al viewport y lo pausa al salir.
+- **`prefers-reduced-motion`**: solo se muestra el póster fijo.
+- **Archivos `.blend`**: se guardan con `--blend blender/scenes`. `render.py` es la fuente; los cambios hechos a mano en un `.blend` no llegan al sitio si no se renderizan aparte.
 
 ## Deploy a XAMPP
 

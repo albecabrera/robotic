@@ -3,20 +3,8 @@
 import { useEffect, useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
 import { accent } from "@/lib/accents"
-import {
-  Database,
-  Code2,
-  Cpu,
-  Network,
-  ShieldCheck,
-  Users,
-  ExternalLink,
-  Layers,
-  GitBranch,
-  FileCode,
-  Server,
-  Globe,
-} from "lucide-react"
+import { ExternalLink } from "lucide-react"
+import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop"
 
 type Topic = { label: string; code: boolean }
 
@@ -39,6 +27,7 @@ const steps = [
     color: accent.orange,
     bg: "bg-orange-500/10 border-orange-500/30",
     num: "01",
+    loop: "blocks" as LoopName,
     target: 1,
   },
   {
@@ -59,6 +48,7 @@ const steps = [
     color: accent.purple,
     bg: "bg-purple-500/10 border-purple-500/30",
     num: "02",
+    loop: "phone" as LoopName,
     target: 2,
   },
   {
@@ -78,6 +68,7 @@ const steps = [
     color: accent.blue,
     bg: "bg-blue-500/10 border-blue-500/30",
     num: "03",
+    loop: "browser" as LoopName,
     target: 3,
   },
   {
@@ -100,43 +91,44 @@ const steps = [
     color: accent.green,
     bg: "bg-green-500/10 border-green-500/30",
     num: "04",
+    loop: "tree" as LoopName,
     target: 4,
   },
 ]
 
 const sekISchwerpunkte = [
   {
-    icon: Database,
+    loop: "bits" as LoopName,
     title: "Daten und Informationen",
     desc: "Wie werden Informationen digital dargestellt, gespeichert, verarbeitet und übertragen?",
     color: accent.orange,
   },
   {
-    icon: Code2,
+    loop: "sorting" as LoopName,
     title: "Algorithmen und Programmierung",
     desc: "Wie lassen sich Probleme systematisch lösen? Die Schülerinnen und Schüler entwickeln eigene Programme und lernen grundlegende Konzepte des Programmierens kennen.",
     color: accent.purple,
   },
   {
-    icon: Cpu,
+    loop: "chip" as LoopName,
     title: "Informatiksysteme",
     desc: "Wie funktionieren Computer, Netzwerke und digitale Geräte? Die Lernenden erhalten Einblicke in Hard- und Software sowie in die Funktionsweise des Internets.",
     color: accent.amber,
   },
   {
-    icon: Network,
+    loop: "network" as LoopName,
     title: "Digitale Kommunikation und Vernetzung",
     desc: "Wie kommunizieren Menschen und Geräte miteinander? Themen sind unter anderem Netzwerke, Internetdienste und digitale Zusammenarbeit.",
     color: accent.blue,
   },
   {
-    icon: ShieldCheck,
+    loop: "lock" as LoopName,
     title: "Datenschutz und IT-Sicherheit",
     desc: "Wie können persönliche Daten geschützt werden? Die Schülerinnen und Schüler setzen sich mit Datensicherheit, Verschlüsselung und einem verantwortungsvollen Umgang mit digitalen Medien auseinander.",
     color: accent.red,
   },
   {
-    icon: Users,
+    loop: "society" as LoopName,
     title: "Informatik, Mensch und Gesellschaft",
     desc: "Welche Auswirkungen haben Digitalisierung, Künstliche Intelligenz und digitale Technologien auf unseren Alltag, unsere Arbeitswelt und die Gesellschaft?",
     color: accent.green,
@@ -145,35 +137,35 @@ const sekISchwerpunkte = [
 
 const inhaltsfelder = [
   {
-    icon: Layers,
+    loop: "stack" as LoopName,
     title: "Daten und ihre Strukturierung",
     phasen: "EF · Q1 · Q2",
     desc: "Von einfachen Datentypen über Klassen und Objekte bis zu relationalen Datenbanken — wie werden Daten modelliert, strukturiert und verwaltet?",
     color: accent.orange,
   },
   {
-    icon: GitBranch,
+    loop: "hanoi" as LoopName,
     title: "Algorithmik",
     phasen: "EF · Q1 · Q2",
     desc: "Kontrollstrukturen, rekursive Algorithmen, Sortier- und Suchverfahren sowie die Analyse von Effizienz und Korrektheit.",
     color: accent.purple,
   },
   {
-    icon: FileCode,
+    loop: "automaton" as LoopName,
     title: "Formale Sprachen und Automaten",
     phasen: "Q2",
     desc: "Endliche Automaten, reguläre Ausdrücke und die theoretischen Grundlagen der Informatik — bis hin zu den Grenzen der Berechenbarkeit.",
     color: accent.amber,
   },
   {
-    icon: Server,
+    loop: "server" as LoopName,
     title: "Informatiksysteme",
     phasen: "EF · Q1",
     desc: "Rechnerarchitektur, Schichtenmodelle, Client-Server-Systeme, Protokolle und die Funktionsweise moderner Netzwerke.",
     color: accent.blue,
   },
   {
-    icon: Globe,
+    loop: "globe" as LoopName,
     title: "Informatik, Mensch und Gesellschaft",
     phasen: "EF · Q1 · Q2",
     desc: "Datenschutz, ethische Fragen der KI, gesellschaftliche Auswirkungen der Digitalisierung und rechtliche Rahmenbedingungen.",
@@ -305,7 +297,9 @@ function RoadmapStep({ step, index }: { step: (typeof steps)[0]; index: number }
         />
       </motion.div>
 
-      <div className="mt-4 w-full text-center lg:text-left">
+      <BlenderLoop name={step.loop} className="mt-3 w-40" />
+
+      <div className="mt-2 w-full text-center lg:text-left">
         <span className="inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground border border-border mb-2">
           {step.grade}
         </span>
@@ -374,12 +368,7 @@ function SchwerpunktCard({
       transition={{ duration: 0.45, delay: index * 0.07 }}
       className="rounded-xl border border-border bg-card p-5"
     >
-      <div
-        className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg"
-        style={{ background: `${item.color}18` }}
-      >
-        <item.icon className="h-4 w-4" style={{ color: item.color }} />
-      </div>
+      <BlenderLoop name={item.loop} className="-ml-2 -mt-2 mb-1 w-28" />
       <h4 className="text-sm font-semibold text-foreground">{item.title}</h4>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.desc}</p>
     </motion.div>
@@ -404,13 +393,8 @@ function InhaltsfeldCard({
       transition={{ duration: 0.45, delay: index * 0.07 }}
       className="rounded-xl border border-border bg-card p-5"
     >
-      <div className="mb-3 flex items-start justify-between gap-2">
-        <div
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-          style={{ background: `${item.color}18` }}
-        >
-          <item.icon className="h-4 w-4" style={{ color: item.color }} />
-        </div>
+      <div className="mb-1 flex items-start justify-between gap-2">
+        <BlenderLoop name={item.loop} className="-ml-2 -mt-2 w-28" />
         <span
           className="rounded-full px-2 py-0.5 text-[11px] font-medium tracking-wide"
           style={{ background: `${item.color}12`, color: item.color }}
