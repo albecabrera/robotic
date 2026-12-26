@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     default: "Informatik an der ESG",
     template: "%s · ESG Informatik",
   },
-  description: "Materialien, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera an der Elisabeth-Selbert-Gesamtschule Bonn.",
+  description: "Lehrpläne, Übungen, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera an der Elisabeth-Selbert-Gesamtschule Bonn.",
   keywords: ["Informatik", "ESG Bonn", "Programmieren", "Schule", "Python", "Java", "Scratch"],
   openGraph: {
     type: "website",

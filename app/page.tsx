@@ -10,31 +10,10 @@ import ProjectShowcase from "@/components/ui/project-showcase"
 import ElternSection from "@/components/ui/eltern-section"
 import MaterialFilter from "@/components/ui/material-filter"
 import ProgrammingToolsGrid from "@/components/ui/programming-tools-grid"
-import CurriculaCards from "@/components/ui/curricula-cards"
+import AudienceLinks from "@/components/ui/audience-links"
+import FaqSection from "@/components/ui/faq-section"
 import { accent } from "@/lib/accents"
 
-
-const curricula = [
-  {
-    level: "Jahrgänge 5/6",
-    title: "Orientierung und erste digitale Werkzeuge",
-    points: ["sicherer Umgang mit Geräten und Dateien", "erste Algorithmen und logisches Denken", "einfache Aufgaben mit klaren Lernzielen"],
-  },
-  {
-    level: "Jahrgänge 7/8",
-    title: "Strukturen verstehen und anwenden",
-    points: ["Grundlagen des Programmierens", "Daten, Tabellen und Auswertungen", "kleine Projekte mit Dokumentation"],
-    docHref: `${process.env.BASE_PATH ?? ""}/docs/lehrplan-7-8.pdf`,
-    docLabel: "Lehrplan 7/8 (PDF)",
-  },
-  {
-    level: "Jahrgänge 9/10",
-    title: "Informatik vertiefen und Projekte umsetzen",
-    points: ["Webentwicklung, Datenbanken und KI-Grundlagen", "komplexere Projekte mit Abgabe", "Vorbereitung auf Oberstufe und Berufswelt"],
-    docHref: `${process.env.BASE_PATH ?? ""}/docs/lehrplan-9-10.docx`,
-    docLabel: "Lehrplan 9/10 (Word)",
-  },
-]
 
 export default function Home() {
   return (
@@ -44,9 +23,11 @@ export default function Home() {
 
       <Navbar1 />
 
-      <section id="inicio" className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pb-10 pt-24 sm:pt-28 md:pb-14 xl:pt-32">
+      <section id="inicio" className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pb-6 pt-24 sm:pt-28 xl:pt-32">
         <SplineSceneBasic />
       </section>
+
+      <AudienceLinks />
 
       <LearningRoadmap />
 
@@ -79,7 +60,7 @@ export default function Home() {
               Alles geordnet nach Thema und Niveau
             </h2>
             <p className="mt-4 lead">
-              Nutze die Materialien zum Nacharbeiten, Üben und Vorbereiten. Jede Einheit enthält Lernziele, Aufgaben und Hinweise zur Abgabe.
+              Übungen, Videos und Werkzeuge zum Nacharbeiten, Üben und Vorbereiten.
             </p>
           </div>
           <div className="mt-8">
@@ -93,22 +74,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="lehrplaene" className="section-shell section-gap">
-        <div className="mx-auto max-w-screen-xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow">Interne Lehrpläne</p>
-            <h2 className="mt-2 heading-2">
-              Orientierung für die Jahrgänge 5/6, 7/8 und 9/10
-            </h2>
-            <p className="mt-4 lead">
-              So siehst du schnell, welche Inhalte im Fach Informatik in deiner Jahrgangsstufe wichtig sind und worauf wir im Unterricht aufbauen.
-            </p>
-          </div>
-          <CurriculaCards plans={curricula} />
-        </div>
-      </section>
+      <Testimonials />
 
       <ElternSection />
+
+      <FaqSection />
 
       <section id="informatiker" className="section-shell section-gap">
         <div className="mb-10 text-center">
@@ -120,8 +90,6 @@ export default function Home() {
         </div>
         <Pioneers />
       </section>
-
-      <Testimonials />
 
       <section id="kontakt">
         <Footer4Col />

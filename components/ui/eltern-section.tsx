@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
 import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop"
+import { TEACHER_MAIL, url } from "@/lib/url"
 
 const cards = [
   {
@@ -10,7 +11,7 @@ const cards = [
     color: "#3b82f6",
     title: "Was lernt mein Kind?",
     desc: "Der Informatikunterricht an der ESG führt schrittweise von Blockprogrammierung bis zu Java und KI. Jede Jahrgangsstufe hat klare Lernziele.",
-    link: "#lehrplaene",
+    link: url("/lehrplaene/"),
     linkLabel: "Lehrpläne ansehen",
   },
   {
@@ -18,16 +19,16 @@ const cards = [
     color: "#22c55e",
     title: "Wie kann ich helfen?",
     desc: "Interesse zeigen ist der beste Start. Fragen Sie Ihr Kind, was es gebaut hat. Kleine Coding-Projekte zu Hause — auch kurze — stärken das Verständnis enorm.",
-    link: "#materialien",
-    linkLabel: "Materialien entdecken",
+    link: url("/ueben/"),
+    linkLabel: "Gemeinsam ausprobieren",
   },
   {
     loop: "message" as LoopName,
     color: "#f97316",
     title: "Direkt Kontakt aufnehmen",
     desc: "Fragen zu Noten, Themen oder Projekten? Herr Cabrera ist per E-Mail erreichbar. Sprechen Sie mich gerne auch nach dem Unterricht an.",
-    link: "#kontakt",
-    linkLabel: "Kontakt aufnehmen",
+    link: TEACHER_MAIL,
+    linkLabel: "E-Mail schreiben",
   },
 ]
 
@@ -66,7 +67,7 @@ export default function ElternSection() {
                   className="relative z-10 mt-auto inline-flex min-h-11 items-center gap-1 text-base font-semibold transition-colors hover:text-foreground"
                   style={{ color: card.color }}
                 >
-                  {card.linkLabel} →
+                  {card.linkLabel}
                 </a>
               </motion.div>
             )

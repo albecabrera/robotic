@@ -6,10 +6,10 @@ import { motion, AnimatePresence, useInView } from "framer-motion"
 import stadt1 from "@/public/projekte/xlogo/stadtlandschaft1.png"
 import stadt2 from "@/public/projekte/xlogo/stadtlandschaft2.png"
 import stadt3 from "@/public/projekte/xlogo/stadtlandschaft3.png"
-import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop"
+import { projects } from "@/content/projects"
+import { BlenderLoop } from "@/components/ui/blender-loop"
 import { GradePicker } from "@/components/ui/grade-picker"
-import { gradeLabel, useGrade, type Grade } from "@/contexts/grade-context"
-import { accent } from "@/lib/accents"
+import { gradeLabel, useGrade } from "@/contexts/grade-context"
 
 const xlogoGallery: { src: StaticImageData; alt: string }[] = [
   { src: stadt1, alt: "Stadtlandschaft mit Kirche, Turm und Hochhaus in xLogo" },
@@ -17,62 +17,6 @@ const xlogoGallery: { src: StaticImageData; alt: string }[] = [
   { src: stadt3, alt: "Stadtansicht mit Big Ben, Kirche und Bäumen in xLogo" },
 ]
 
-const projects = [
-  {
-    loop: "webpage" as LoopName,
-    title: "Meine erste Webseite",
-    grade: "Kl. 9/10",
-    grades: ["9/10"] as Grade[],
-    tags: ["HTML", "CSS"],
-    desc: "Eine persönliche Portfolio-Seite mit Navigation, Über-mich-Abschnitt und Kontaktformular.",
-    color: accent.red,
-  },
-  {
-    loop: "snake" as LoopName,
-    title: "Snake in Python",
-    grade: "Kl. 9+",
-    grades: ["9/10", "EF–Q2"] as Grade[],
-    tags: ["Python", "TigerJython"],
-    desc: "Das klassische Snake-Spiel komplett selbst programmiert — mit Kollisionserkennung und Highscore.",
-    color: accent.blue,
-  },
-  {
-    loop: "weather" as LoopName,
-    title: "Wetter-App",
-    grade: "WP",
-    grades: ["7/8", "9/10"] as Grade[],
-    tags: ["App Inventor"],
-    desc: "Eine Android-App, die Wetterdaten anzeigt und den Nutzer mit Benachrichtigungen erinnert.",
-    color: accent.green,
-  },
-  {
-    loop: "robot" as LoopName,
-    title: "Callibot-Parcours",
-    grade: "WP",
-    grades: ["7/8", "9/10"] as Grade[],
-    tags: ["Calliope", "Hardware"],
-    desc: "Einen kleinen Roboter durch einen Hindernisparcours navigieren — mit Sensoren und Schleifen.",
-    color: accent.purple,
-  },
-  {
-    loop: "database" as LoopName,
-    title: "Schul-Datenbank",
-    grade: "EF",
-    grades: ["EF–Q2"] as Grade[],
-    tags: ["SQL", "Java"],
-    desc: "Relationale Datenbank mit Schülern, Kursen und Lehrern — abfragbar mit SQL-Statements.",
-    color: accent.orange,
-  },
-  {
-    loop: "chatbot" as LoopName,
-    title: "KI-Chatbot",
-    grade: "Q1/Q2",
-    grades: ["EF–Q2"] as Grade[],
-    tags: ["Python", "KI"],
-    desc: "Ein einfacher Chatbot mit Entscheidungsbaum und API-Anbindung an ein Sprachmodell.",
-    color: accent.amber,
-  },
-]
 
 function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
   const ref = useRef(null)
@@ -80,11 +24,12 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
 
   return (
     <motion.article
+      id={`projekt-${project.id}`}
       ref={ref}
       initial={{ opacity: 0, y: 28, scale: 0.93 }}
       animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ type: "spring", stiffness: 260, damping: 22, delay: index * 0.09 }}
-      className="relative flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm overflow-hidden"
+      className="relative flex scroll-mt-24 flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm overflow-hidden"
     >
       {/* No z-index here: a stacking context would isolate the loop from the card background. */}
       <div className="relative flex items-start justify-between gap-2">

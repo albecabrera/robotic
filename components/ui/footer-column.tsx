@@ -1,46 +1,46 @@
 "use client";
 import { Mail, MapPin, BookOpen, GraduationCap, Video } from "lucide-react";
 import { TextHoverEffect, FooterBackgroundGradient } from "@/components/ui/hover-footer";
+import { TEACHER_MAIL, url } from "@/lib/url";
 
 const footerLinks = [
   {
-    title: "Materialien",
+    title: "Lernen",
     links: [
-      { label: "Arbeitsblätter", href: "#materialien" },
-      { label: "Aufgaben", href: "#materialien" },
-      { label: "Musterlösungen", href: "#materialien" },
-      { label: "Lernziele", href: "#materialien" },
+      { label: "Üben", href: "/ueben/" },
+      { label: "Materialien", href: "/#materialien" },
+      { label: "Lernvideos", href: "/#lernvideos" },
+      { label: "Projekte", href: "/#projekte" },
     ],
   },
   {
-    title: "Themen",
+    title: "Lehrpläne",
     links: [
-      { label: "Python", href: "#programmieren" },
-      { label: "Datenbanken", href: "#programmieren" },
-      { label: "Webentwicklung", href: "#programmieren" },
-      { label: "KI-Grundlagen", href: "#programmieren" },
+      { label: "Klasse 5/6", href: "/lehrplaene/#klasse-5-6" },
+      { label: "Klasse 7/8", href: "/lehrplaene/#klasse-7-8" },
+      { label: "Klasse 9/10", href: "/lehrplaene/#klasse-9-10" },
+      { label: "Oberstufe", href: "/lehrplaene/#oberstufe" },
     ],
   },
   {
-    title: "Schnellzugriff",
+    title: "Hilfe",
     links: [
-      { label: "Unterrichtsmaterialien", href: "#materialien" },
-      { label: "Lernvideos", href: "#lernvideos" },
-      { label: "Lehrpläne", href: "#lehrplaene" },
-      { label: "Kontakt", href: "#kontakt", pulse: true },
+      { label: "Für Eltern", href: "/#eltern" },
+      { label: "Häufige Fragen", href: "/#fragen" },
+      { label: "Werkzeuge", href: "/#programmieren" },
     ],
   },
 ];
 
 const contactInfo = [
-  { icon: Mail, text: "Herr Cabrera", href: "mailto:cabrera@esg-bonn.de" },
+  { icon: Mail, text: "Herr Cabrera", href: TEACHER_MAIL },
   { icon: MapPin, text: "Elisabeth-Selbert-Gesamtschule, Bonn" },
 ];
 
 const socialLinks = [
-  { icon: BookOpen, label: "Materialien", href: "#materialien" },
-  { icon: GraduationCap, label: "Projekte", href: "#projekte" },
-  { icon: Video, label: "Lernvideos", href: "#lernvideos" },
+  { icon: BookOpen, label: "Materialien", href: "/#materialien" },
+  { icon: GraduationCap, label: "Projekte", href: "/#projekte" },
+  { icon: Video, label: "Lernvideos", href: "/#lernvideos" },
 ];
 
 export default function Footer4Col() {
@@ -55,11 +55,11 @@ export default function Footer4Col() {
               <span className="text-white text-xl font-bold">ESG Informatik</span>
             </div>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Materialien, Aufgaben, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera an der Elisabeth-Selbert-Gesamtschule Bonn.
+              Lehrpläne, Übungen, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera an der Elisabeth-Selbert-Gesamtschule Bonn.
             </p>
             <div className="-ml-3 flex pt-2">
               {socialLinks.map(({ icon: Icon, label, href }) => (
-                <a key={label} href={href} aria-label={label} className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-[#3ca2fa]">
+                <a key={label} href={url(href)} aria-label={label} className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-[#3ca2fa]">
                   <Icon size={20} />
                 </a>
               ))}
@@ -73,14 +73,8 @@ export default function Footer4Col() {
               <ul className="space-y-1">
                 {section.links.map((link) => (
                   <li key={link.label} className="relative">
-                    <a href={link.href} className="flex min-h-9 items-center gap-2 text-base text-muted-foreground transition-colors hover:text-[#3ca2fa]">
+                    <a href={url(link.href)} className="flex min-h-9 items-center gap-2 text-base text-muted-foreground transition-colors hover:text-[#3ca2fa]">
                       {link.label}
-                      {"pulse" in link && link.pulse && (
-                        <span className="relative flex size-2">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3ca2fa] opacity-75" />
-                          <span className="relative inline-flex size-2 rounded-full bg-[#3ca2fa]" />
-                        </span>
-                      )}
                     </a>
                   </li>
                 ))}
