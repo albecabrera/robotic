@@ -1,14 +1,30 @@
 import type { ReactNode } from "react"
+import { ChevronLeft } from "lucide-react"
 import { Navbar1 } from "@/components/ui/navbar-1"
 import Footer4Col from "@/components/ui/footer-column"
+import { url } from "@/lib/url"
+
+interface PageFrameProps {
+  title: string
+  lead: string
+  /** Overview page that this page belongs to. */
+  parent?: { label: string; href: string }
+  children: ReactNode
+}
 
 /** Header, heading and footer shared by the pages next to the home page. */
-export function PageFrame({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
+export function PageFrame({ title, lead, parent, children }: PageFrameProps) {
   return (
     <main id="top" className="relative min-h-screen overflow-x-clip">
       <Navbar1 />
       <div className="section-shell pb-16 pt-28 sm:pt-32">
         <div className="mx-auto max-w-screen-xl">
+          {parent && (
+            <a href={url(parent.href)} className="mb-2 inline-flex min-h-11 items-center gap-1 text-base text-muted-foreground underline-offset-4 hover:text-foreground hover:underline print:hidden">
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              {parent.label}
+            </a>
+          )}
           <h1 className="heading-1">{title}</h1>
           <p className="mt-4 max-w-2xl lead">{lead}</p>
           {children}

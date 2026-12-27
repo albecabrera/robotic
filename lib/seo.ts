@@ -62,13 +62,14 @@ export function websiteJsonLd() {
   }
 }
 
-export function breadcrumbJsonLd(name: string, path: string) {
+/** Takes the pages below the home page, from the overview down to the page itself. */
+export function breadcrumbJsonLd(...pages: [name: string, path: string][]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Startseite", item: `${siteUrl}/` },
-      { "@type": "ListItem", position: 2, name, item: `${siteUrl}${path}` },
+      ...pages.map(([name, path], i) => ({ "@type": "ListItem", position: i + 2, name, item: `${siteUrl}${path}` })),
     ],
   }
 }

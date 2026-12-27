@@ -129,7 +129,7 @@ export function Workspace({ exercise, onSolved }: { exercise: Exercise; onSolved
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
         <div className="min-w-0">
-          <CodeEditor value={code} onChange={update} label={`Code: ${exercise.title}`} />
+          <CodeEditor value={code} onChange={update} label={`Code: ${exercise.title}`} note="Dein Code bleibt auf diesem Gerät gespeichert." />
         </div>
         <div className="min-w-0">
           {runs ? (

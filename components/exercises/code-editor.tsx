@@ -4,7 +4,7 @@ import { useId, useRef } from "react"
 import { cn } from "@/lib/utils"
 
 /** Text field for code: Tab indents, Enter keeps the indentation. */
-export function CodeEditor({ value, onChange, label, className }: { value: string; onChange: (code: string) => void; label: string; className?: string }) {
+export function CodeEditor({ value, onChange, label, note, className }: { value: string; onChange: (code: string) => void; label: string; note?: string; className?: string }) {
   // Escape lets keyboard users leave the field with Tab.
   const tabLeaves = useRef(false)
   const hint = useId()
@@ -38,7 +38,7 @@ export function CodeEditor({ value, onChange, label, className }: { value: strin
         className={cn("block h-[24rem] w-full resize-y rounded-xl border border-white/20 bg-black p-4 font-mono text-base leading-7 text-neutral-100", className)}
       />
       <p id={hint} className="mt-2 text-sm text-muted-foreground">
-        Mit Esc und danach Tab verlässt du das Feld. Dein Code bleibt auf diesem Gerät gespeichert.
+        Mit Esc und danach Tab verlässt du das Feld. {note}
       </p>
     </>
   )

@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 export default function UebenPage() {
   return (
     <PageFrame title="Üben" lead="Schreib Python und HTML direkt hier. Du musst nichts installieren und dich nicht anmelden.">
-      <JsonLd data={breadcrumbJsonLd("Üben", "/ueben/")} />
+      <JsonLd data={breadcrumbJsonLd(["Üben", "/ueben/"])} />
       <ExerciseLab />
     </PageFrame>
   )
