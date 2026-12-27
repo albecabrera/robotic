@@ -1,0 +1,66 @@
+import type { LoopName } from "@/components/ui/blender-loop"
+import type { Grade } from "@/contexts/grade-context"
+import { accent } from "@/lib/accents"
+
+export const projects = [
+  {
+    loop: "webpage" as LoopName,
+    id: "webseite",
+    title: "Meine erste Webseite",
+    grade: "Kl. 9/10",
+    grades: ["9/10"] as Grade[],
+    tags: ["HTML", "CSS"],
+    desc: "Eine persönliche Portfolio-Seite mit Navigation, Über-mich-Abschnitt und Kontaktformular.",
+    color: accent.red,
+  },
+  {
+    loop: "snake" as LoopName,
+    id: "snake",
+    title: "Snake in Python",
+    grade: "Kl. 9+",
+    grades: ["9/10", "EF–Q2"] as Grade[],
+    tags: ["Python", "TigerJython"],
+    desc: "Das klassische Snake-Spiel komplett selbst programmiert — mit Kollisionserkennung und Highscore.",
+    color: accent.blue,
+  },
+  {
+    loop: "weather" as LoopName,
+    id: "wetter-app",
+    title: "Wetter-App",
+    grade: "WP",
+    grades: ["7/8", "9/10"] as Grade[],
+    tags: ["App Inventor"],
+    desc: "Eine Android-App, die Wetterdaten anzeigt und den Nutzer mit Benachrichtigungen erinnert.",
+    color: accent.green,
+  },
+  {
+    loop: "robot" as LoopName,
+    id: "callibot",
+    title: "Callibot-Parcours",
+    grade: "WP",
+    grades: ["7/8", "9/10"] as Grade[],
+    tags: ["Calliope", "Hardware"],
+    desc: "Einen kleinen Roboter durch einen Hindernisparcours navigieren — mit Sensoren und Schleifen.",
+    color: accent.purple,
+  },
+  {
+    loop: "database" as LoopName,
+    id: "datenbank",
+    title: "Schul-Datenbank",
+    grade: "EF",
+    grades: ["EF–Q2"] as Grade[],
+    tags: ["SQL", "Java"],
+    desc: "Relationale Datenbank mit Schülern, Kursen und Lehrern — abfragbar mit SQL-Statements.",
+    color: accent.orange,
+  },
+  {
+    loop: "chatbot" as LoopName,
+    id: "chatbot",
+    title: "KI-Chatbot",
+    grade: "Q1/Q2",
+    grades: ["EF–Q2"] as Grade[],
+    tags: ["Python", "KI"],
+    desc: "Ein einfacher Chatbot mit Entscheidungsbaum und API-Anbindung an ein Sprachmodell.",
+    color: accent.amber,
+  },
+]

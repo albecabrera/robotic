@@ -43,20 +43,27 @@ Requisitos: **Node.js 20+**, browser con **WebGL habilitado** (ver Troubleshooti
 
 ```
 app/
-  layout.tsx        # Root layout: fuentes, dark mode, preconnect Spline, Open Graph/Twitter meta
-  page.tsx          # Página única — todas las secciones
+  layout.tsx        # Root layout: fuentes, dark mode, Open Graph/Twitter meta
+  page.tsx          # Portada
+  lehrplaene/       # Planes de estudio
+  ueben/            # Ejercicios de código
   globals.css       # Tailwind 4, design tokens, clases utilitarias (section-shell, heading-2…)
   img/              # Logos de herramientas (Cubi, XLogo, TigerJython, App Inventor, Calliope)
+content/            # Textos y datos (ver "Editar el contenido")
 components/
+  page-frame.tsx    # Marco común de las páginas internas
+  curriculum/       # Vista de planes: pestañas, barra de horas y unidades
+  exercises/        # Editor de código y ejecución aislada de Python
   blocks/
     spline-hero.tsx              # Hero: Spotlight + texto + robot 3D con ErrorBoundary
   ui/
     programming-tools-grid.tsx   # Grid animado de herramientas (stagger + hover spring)
     learning-roadmap.tsx         # Roadmap Kl.5→Abitur con contadores animados en los números
     project-showcase.tsx         # Proyecto destacado xLogo (galería + lightbox) + tarjetas de proyectos
-    site-search.tsx              # Búsqueda full-text en la página (lupa en navbar + Cmd/Ctrl+K)
-    curricula-cards.tsx          # Tarjetas de Lehrpläne con botón de descarga
-    material-card.tsx            # Tarjeta de materiales (spring hover)
+    site-search.tsx              # Buscador agrupado por tipo (navbar + Cmd/Ctrl+K)
+    audience-links.tsx           # Accesos para alumnos, padres y docentes
+    faq-section.tsx              # Preguntas frecuentes
+    resource-links.tsx           # Lista de enlaces a ejercicios, videos, herramientas y archivos
     material-filter.tsx          # Filtro de materiales por nivel
     eltern-section.tsx           # Sección para padres (3 tarjetas animadas)
     grade-picker.tsx             # Selector de clase (hero, proyectos y materiales)
@@ -75,28 +82,54 @@ public/
   docs/
     lehrplan-7-8.pdf             # Lehrplan interno Jahrgänge 7/8
     lehrplan-9-10.docx           # Lehrplan interno Jahrgänge 9/10
+  vendor/skulpt/    # Intérprete de Python para el navegador
   projekte/
     xlogo/                       # Stadtlandschaften de alumnos (WP-Informatik 7)
 lib/
   utils.ts          # cn() — clsx + tailwind-merge
+  url.ts            # Prefijo de la ruta base
+  use-hash.ts       # Enlaces directos que abren contenido plegado
   accents.ts        # Paleta de acento centralizada (blue, orange, green, purple, amber, red, teal)
 ```
 
-## Secciones (`app/page.tsx`)
+## Páginas
 
-| Anchor | Contenido |
-|---|---|
-| `#inicio` | Hero: selector de clase, CTAs y robot 3D (Spline) |
-| `#programmieren` | Herramientas: Cubi, Scratch, App Inventor, XLogo, TigerJython, HTML/CSS, Python, Java |
-| `#roadmap` | Von Klasse 5 bis zum Abitur — roadmap con temas desplegables y pestañas Sekundarstufe I / Oberstufe |
-| `#kurse` | Tabs de cursos con escenas 3D |
-| `#projekte` | Proyecto destacado **"Eine Stadtlandschaft mit xLogo bauen"** (WP-Informatik 7, galería + lightbox) + tarjetas de proyectos |
-| `#materialien` | Materiales filtrados por nivel (Kl. 5–7, 7–10, EF–Q2) |
-| `#lehrplaene` | Lehrpläne internos con descarga de PDF/Word para Jg. 7/8 y 9/10 |
-| `#eltern` | Sección para padres |
-| `#informatiker` | Pioneros de la informática |
-| `#lernvideos` | Fila deslizable de Lernvideos |
-| `#kontakt` | Footer con contacto (cabrera@esg-bonn.de) |
+| Ruta | Contenido |
+|------|-----------|
+| `/` | Hero, accesos por perfil, Lernweg, herramientas, proyectos, materiales, videos, padres, preguntas frecuentes |
+| `/lehrplaene/` | Planes de estudio 5/6, 7/8, 9/10 y Oberstufe, con versión para imprimir |
+| `/ueben/` | Ejercicios de Python y HTML que se ejecutan en la página |
+
+Enlaces directos: `/lehrplaene/#klasse-7-8`, `/lehrplaene/#uv-9-10-3` (una unidad), `/ueben/#caesar` (un ejercicio), `/#frage-bewertung` (una pregunta).
+
+## Editar el contenido (`content/`)
+
+Los textos están separados de los componentes. El buscador y las páginas se actualizan solos.
+
+| Archivo | Contenido |
+|---------|-----------|
+| `lehrplan-units.json` | Unidades de los planes 7/8 y 9/10, tomadas de `public/docs` |
+| `plans.ts` | Datos de cada plan: título, aviso y documento descargable |
+| `materials.ts` | Materiales por tema |
+| `exercises.ts` | Ejercicios con consigna, pista y solución |
+| `faq.ts` | Preguntas frecuentes |
+| `audiences.ts` | Accesos para alumnos, padres y docentes |
+| `projects.ts`, `videos.ts` | Proyectos y videos |
+
+### Agregar un material
+
+1. Copiar el archivo a `public/material/`, por ejemplo `public/material/caesar.pdf`.
+2. Agregar una línea en `resources` del tema que corresponda, en `content/materials.ts`:
+
+```ts
+{ kind: "Datei", label: "Arbeitsblatt Caesar (PDF)", href: "/material/caesar.pdf", units: ["7-8-4"] },
+```
+
+`units` es opcional: muestra el material también dentro de esa unidad del plan. Los identificadores están en `lehrplan-units.json`.
+
+### Python en el navegador
+
+`/ueben/` usa [Skulpt](https://skulpt.org) 1.2.0 (licencia MIT), copiado en `public/vendor/skulpt`, sin servicios externos. Se descarga recién al pulsar "Starten". El programa corre en un iframe aislado (`sandbox="allow-scripts"`): no accede al sitio, y "Anhalten" lo detiene quitando el iframe.
 
 ## Animaciones
 
@@ -108,7 +141,7 @@ Nada avanza solo salvo los loops 3D: los videos, las áreas y los pioneros se mu
 
 ### Selector de clase
 
-`contexts/grade-context.tsx` guarda la clase elegida en `localStorage` (solo en ese dispositivo). Filtra proyectos y materiales, marca la etapa en el Lernweg y abre la pestaña que corresponde. La etiqueta `WP` se asigna a las clases 7/8 y 9/10.
+`contexts/grade-context.tsx` guarda la clase elegida en `localStorage` (solo en ese dispositivo). Filtra proyectos y materiales, marca la etapa en el Lernweg y elige el plan que se abre primero. La etiqueta `WP` se asigna a las clases 7/8 y 9/10.
 
 ## Animaciones 3D (Blender)
 
@@ -164,7 +197,7 @@ El sistema de tipos vive en `app/globals.css` (`@layer utilities`) y es **fluido
 - **Resiliencia WebGL**: sin WebGL, o si la escena falla, queda la imagen fija del robot.
 - **Open Graph**: `metadataBase` + `openGraph` + `twitter` en `layout.tsx` — links compartidos generan preview en redes y mensajería.
 - **Puerto fijo**: `npm run dev` mata el proceso en `:3000` antes de arrancar — siempre mismo puerto.
-- **Búsqueda full-text** (`site-search.tsx`): usa la **CSS Custom Highlight API** (`CSS.highlights` + `Range`) — resalta coincidencias sin mutar el DOM, así no rompe el árbol de React. Abre el desplegable o la pestaña donde está la coincidencia. Atajo `Cmd/Ctrl+K`, navegación `↑↓`/`Enter`, contador `n/total`. Excluye la navbar via `TreeWalker`. Requiere Chromium/Arc o Safari 17.2+; en navegadores sin soporte muestra un aviso en vez de fallar.
+- **Buscador**: índice propio (`content/search-index.ts`) que se descarga al abrirlo. Agrupa los resultados por tipo y primero muestra el grupo con la mejor coincidencia. Atajo `Cmd/Ctrl+K`.
 - **Paleta centralizada** (`lib/accents.ts`): los colores de acento recurrentes viven en un único módulo; los colores de marca de herramientas externas (Scratch, XLogo) quedan inline a propósito.
 
 ## Troubleshooting

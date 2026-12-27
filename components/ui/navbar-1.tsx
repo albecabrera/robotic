@@ -1,15 +1,19 @@
 "use client"
 
 import React, { useEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
 import { useAuth } from "@/contexts/auth-context"
 import { SiteSearch } from "@/components/ui/site-search"
+import { url } from "@/lib/url"
 
+// Entries with a section are highlighted while that section of the home page is in view.
 const navItems = [
-  { label: "Lernweg", href: "#roadmap" },
-  { label: "Projekte", href: "#projekte" },
-  { label: "Materialien", href: "#materialien" },
-  { label: "Für Eltern", href: "#eltern" },
-  { label: "Kontakt", href: "#kontakt" },
+  { label: "Lehrpläne", href: "/lehrplaene/" },
+  { label: "Üben", href: "/ueben/" },
+  { label: "Materialien", href: "/#materialien", section: "materialien" },
+  { label: "Projekte", href: "/#projekte", section: "projekte" },
+  { label: "Für Eltern", href: "/#eltern", section: "eltern" },
+  { label: "Fragen", href: "/#fragen", section: "fragen" },
 ]
 
 const AnimatedNavLink = ({
@@ -18,17 +22,17 @@ const AnimatedNavLink = ({
   children,
 }: {
   href: string
-  active: boolean
+  active: false | "page" | "location"
   children: React.ReactNode
 }) => {
   return (
     <a
-      href={href}
-      aria-current={active ? "location" : undefined}
-      className="group relative flex min-h-11 items-center rounded-full px-2 text-base md:px-4"
+      href={url(href)}
+      aria-current={active || undefined}
+      className="group relative flex min-h-11 items-center rounded-full px-3 text-base"
     >
       <span className={active ? "text-white" : "text-gray-300 transition-colors group-hover:text-white"}>{children}</span>
-      {active && <span className="ml-2 h-2.5 w-2.5 rounded-full bg-white/80" />}
+      {active && <span className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-white/80" />}
     </a>
   )
 }
@@ -45,7 +49,8 @@ const logoElement = (
 const Navbar1 = () => {
   const { isAdmin, openLogin, logout } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
-  const [active, setActive] = useState("")
+  const [section, setSection] = useState("")
+  const pathname = usePathname()
   const progressRef = useRef<HTMLDivElement>(null)
   const [headerShapeClass, setHeaderShapeClass] = useState("rounded-full")
   const frame = useRef<number | null>(null)
@@ -69,16 +74,16 @@ const Navbar1 = () => {
 
   useEffect(() => {
     const sections = navItems
-      .map((item) => document.querySelector(item.href))
+      .map((item) => item.section && document.getElementById(item.section))
       .filter(Boolean) as HTMLElement[]
 
     const observer = new IntersectionObserver(
       (entries) => {
         // The margins reduce the viewport to a line, so at most one section matches.
         for (const entry of entries) {
-          const href = `#${entry.target.id}`
-          if (entry.isIntersecting) setActive(href)
-          else setActive((current) => (current === href ? "" : current))
+          const { id } = entry.target
+          if (entry.isIntersecting) setSection(id)
+          else setSection((current) => (current === id ? "" : current))
         }
       },
       { rootMargin: "-40% 0px -59% 0px" },
@@ -107,28 +112,34 @@ const Navbar1 = () => {
     }
   }, [])
 
+  const activeState = (item: (typeof navItems)[number]) => {
+    if (!item.section) return pathname === item.href && "page"
+    return section === item.section && "location"
+  }
+
   return (
     <header
-      className={`fixed left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-50 flex w-[calc(100%-1.25rem)] -translate-x-1/2 flex-col items-center border border-white/10 bg-[#1f1f1f70] px-4 py-3 text-white shadow-2xl shadow-black/10 backdrop-blur-md supports-backdrop-fallback transition-[border-radius] duration-300 sm:w-[calc(100%-2rem)] sm:max-w-screen-xl sm:px-6 md:px-8 ${headerShapeClass}`}
+      className={`print:hidden fixed left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-50 flex w-[calc(100%-1.25rem)] -translate-x-1/2 flex-col items-center border border-white/10 bg-[#1f1f1f70] px-4 py-3 text-white shadow-2xl shadow-black/10 backdrop-blur-md supports-backdrop-fallback transition-[border-radius] duration-300 sm:w-[calc(100%-2rem)] sm:max-w-screen-xl sm:px-6 md:px-8 ${headerShapeClass}`}
     >
       <div ref={progressRef} className="absolute inset-x-4 top-0 h-[2px] origin-left rounded-full bg-white/40" style={{ transform: "scaleX(0)" }} />
 
       <div className="flex w-full items-center justify-between gap-x-6 sm:gap-x-8">
-        <a href="#top" aria-label="Zur Startseite" className="flex min-h-14 items-center gap-3">
+        <a href={url("/")} aria-label="Zur Startseite" className="flex min-h-14 items-center gap-3">
           {logoElement}
           <span className="hidden text-sm font-semibold tracking-wide text-white/90 md:inline">ESG Informatik</span>
         </a>
 
-        <nav className="hidden items-center sm:flex sm:gap-x-1 md:gap-x-2 lg:gap-x-4">
+        <nav className="hidden items-center lg:flex xl:gap-x-2">
           {navItems.map((item) => (
-            <AnimatedNavLink key={item.href} href={item.href} active={active === item.href}>
+            <AnimatedNavLink key={item.href} href={item.href} active={activeState(item)}>
               {item.label}
             </AnimatedNavLink>
           ))}
         </nav>
 
-
-        <SiteSearch />
+        <div className="ml-auto lg:ml-0">
+          <SiteSearch />
+        </div>
 
         {/* Admin avatar — top-right */}
         {isAdmin ? (
@@ -147,7 +158,7 @@ const Navbar1 = () => {
         ) : null}
 
         <button
-          className="flex min-h-14 min-w-14 items-center justify-center text-gray-300 sm:hidden"
+          className="flex min-h-14 min-w-14 items-center justify-center text-gray-300 lg:hidden"
           onClick={() => setIsOpen((value) => !value)}
           aria-expanded={isOpen}
           aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
@@ -165,16 +176,18 @@ const Navbar1 = () => {
       </div>
 
       <div
-        className={`flex w-full flex-col items-center overflow-hidden transition-all duration-300 ease-in-out sm:hidden ${
+        className={`flex w-full flex-col items-center overflow-hidden transition-all duration-300 ease-in-out lg:hidden ${
           isOpen ? "max-h-[600px] pt-5 opacity-100" : "max-h-0 pt-0 opacity-0 pointer-events-none"
         }`}
+        inert={!isOpen}
       >
-        <nav className="flex w-full flex-col items-center space-y-4 text-base">
+        <nav className="flex w-full flex-col items-center space-y-1 text-lg">
           {navItems.map((item) => (
             <a
               key={item.href}
-              href={item.href}
-              className={`w-full rounded-xl py-3 text-center transition-colors ${active === item.href ? "bg-white/10 text-white" : "text-gray-300 hover:text-white"}`}
+              href={url(item.href)}
+              aria-current={activeState(item) || undefined}
+              className={`w-full rounded-xl py-3 text-center transition-colors ${activeState(item) ? "bg-white/10 text-white" : "text-gray-300 hover:text-white"}`}
               onClick={() => setIsOpen(false)}
             >
               {item.label}

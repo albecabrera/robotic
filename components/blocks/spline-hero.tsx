@@ -5,7 +5,9 @@ import { Card } from "@/components/ui/card"
 import { Spotlight } from "@/components/ui/spotlight"
 import { GlowingButton } from "@/components/ui/glowing-button"
 import { GradePicker } from "@/components/ui/grade-picker"
+import { planHref } from "@/content/plans"
 import { gradeLabel, useGrade } from "@/contexts/grade-context"
+import { url } from "@/lib/url"
 
 export function SplineSceneBasic() {
   const { grade } = useGrade()
@@ -22,7 +24,7 @@ export function SplineSceneBasic() {
             Informatik an der ESG
           </h1>
           <p className="mt-4 max-w-lg text-base leading-7 text-neutral-300 sm:text-lg">
-            Hier findest du Unterrichtsmaterialien, Aufgaben, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera.
+            Hier findest du Lehrpläne, Übungen, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera.
           </p>
           <p className="mt-6 text-base font-medium text-neutral-50">In welcher Klasse bist du?</p>
           <GradePicker className="mt-3" />
@@ -30,8 +32,8 @@ export function SplineSceneBasic() {
             <GlowingButton href="#materialien" glowColor="#a3e635">
               {grade ? `Materialien für ${gradeLabel(grade)}` : "Materialien ansehen"}
             </GlowingButton>
-            <GlowingButton href="#projekte" glowColor="#22d3ee">
-              Projekte entdecken
+            <GlowingButton href={url(grade ? planHref(grade) : "/lehrplaene/")} glowColor="#22d3ee">
+              {grade ? `Lehrplan ${gradeLabel(grade)}` : "Lehrpläne ansehen"}
             </GlowingButton>
           </div>
         </div>
