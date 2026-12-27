@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { JsonLd } from "@/components/json-ld"
 import { PageFrame } from "@/components/page-frame"
+import { OfflineButton } from "@/components/ui/offline-button"
 import { PathList } from "@/components/paths/path-list"
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo"
 
@@ -17,6 +18,7 @@ export default function LernpfadePage() {
       <div className="mt-10">
         <PathList />
       </div>
+      <OfflineButton />
     </PageFrame>
   )
 }

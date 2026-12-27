@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { GradeProvider } from "@/contexts/grade-context";
 import { MotionProvider } from "@/components/motion-provider";
+import { OfflineWorker } from "@/components/offline-worker";
 import { pageMetadata, siteName, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -49,6 +50,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" forcedTheme="dark" enableSystem={false}>
           <MotionProvider>
             <GradeProvider>{children}</GradeProvider>
+            <OfflineWorker />
           </MotionProvider>
         </ThemeProvider>
       </body>
