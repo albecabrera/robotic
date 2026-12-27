@@ -4,6 +4,7 @@ import { useRef } from "react"
 import * as m from "motion/react-m"
 import { useInView } from "motion/react"
 import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop"
+import { familyPages, familyPath } from "@/content/families"
 import { TEACHER_MAIL, url } from "@/lib/url"
 
 const cards = [
@@ -74,6 +75,19 @@ export default function ElternSection() {
             )
           })}
         </div>
+
+        <nav aria-label="Informationen für Familien in fünf Sprachen" className="mt-10 text-center">
+          <p className="text-lg">Das Wichtigste auf einer Seite:</p>
+          <ul className="mt-3 flex flex-wrap justify-center gap-2">
+            {familyPages.map((page) => (
+              <li key={page.code}>
+                <a href={url(familyPath(page.code))} lang={page.code} hrefLang={page.code} className="flex min-h-12 items-center rounded-full border border-white/25 px-5 text-base transition-colors hover:border-white/60">
+                  {page.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   )

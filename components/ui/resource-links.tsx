@@ -1,8 +1,10 @@
-import { ArrowUpRight, FileDown, Globe, Pencil, Play, Wrench } from "lucide-react"
+import { ArrowUpRight, FileDown, FlaskConical, Globe, Pencil, Play, Route, Wrench } from "lucide-react"
 import { isExternal, type Resource, type ResourceKind } from "@/content/materials"
 import { url } from "@/lib/url"
 
 const icons: Record<ResourceKind, typeof Play> = {
+  Lernpfad: Route,
+  Labor: FlaskConical,
   Übung: Pencil,
   Video: Play,
   Werkzeug: Wrench,

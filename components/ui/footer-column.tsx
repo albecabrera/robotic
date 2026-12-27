@@ -1,13 +1,16 @@
 "use client";
 import { Mail, MapPin, BookOpen, GraduationCap, Video } from "lucide-react";
 import { TextHoverEffect, FooterBackgroundGradient } from "@/components/ui/hover-footer";
+import { familyPages, familyPath } from "@/content/families";
 import { TEACHER_MAIL, url } from "@/lib/url";
 
 const footerLinks = [
   {
     title: "Lernen",
     links: [
+      { label: "Lernpfade", href: "/lernpfade/" },
       { label: "Üben", href: "/ueben/" },
+      { label: "Labor", href: "/labor/" },
       { label: "Materialien", href: "/#materialien" },
       { label: "Lernvideos", href: "/#lernvideos" },
       { label: "Projekte", href: "/#projekte" },
@@ -23,11 +26,20 @@ const footerLinks = [
     ],
   },
   {
-    title: "Hilfe",
+    title: "Familien",
     links: [
       { label: "Für Eltern", href: "/#eltern" },
       { label: "Häufige Fragen", href: "/#fragen" },
+      ...familyPages.map((page) => ({ label: page.name, href: familyPath(page.code), lang: page.code })),
+    ],
+  },
+  {
+    title: "Lehrkräfte",
+    links: [
+      { label: "Für den Unterricht", href: "/unterricht/" },
+      { label: "Arbeitsblätter", href: "/arbeitsblatt/" },
       { label: "Werkzeuge", href: "/#programmieren" },
+      { label: "Inhalte verwalten", href: "/verwaltung/" },
     ],
   },
 ];
@@ -47,7 +59,7 @@ export default function Footer4Col() {
   return (
     <footer className="bg-[#0F0F11]/60 relative h-fit rounded-3xl overflow-hidden m-4 md:m-8 border border-white/5">
       <div className="max-w-7xl mx-auto px-5 pt-10 sm:px-8 sm:pt-14 pb-6 z-40 relative">
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-4 pb-12">
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] pb-12">
           {/* Brand */}
           <div className="col-span-2 flex flex-col space-y-4 lg:col-span-1">
             <div className="flex items-center gap-2">
@@ -73,7 +85,7 @@ export default function Footer4Col() {
               <ul className="space-y-1">
                 {section.links.map((link) => (
                   <li key={link.label} className="relative">
-                    <a href={url(link.href)} className="flex min-h-9 items-center gap-2 text-base text-muted-foreground transition-colors hover:text-[#3ca2fa]">
+                    <a href={url(link.href)} lang={"lang" in link ? link.lang : undefined} className="flex min-h-9 items-center gap-2 text-base text-muted-foreground transition-colors hover:text-[#3ca2fa]">
                       {link.label}
                     </a>
                   </li>

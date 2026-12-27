@@ -7,12 +7,12 @@ import { url } from "@/lib/url"
 
 // Entries with a section are highlighted while that section of the home page is in view.
 const navItems = [
-  { label: "Lehrpläne", href: "/lehrplaene/" },
+  { label: "Lernpfade", href: "/lernpfade/" },
   { label: "Üben", href: "/ueben/" },
+  { label: "Labor", href: "/labor/" },
+  { label: "Lehrpläne", href: "/lehrplaene/" },
   { label: "Materialien", href: "/#materialien", section: "materialien" },
-  { label: "Projekte", href: "/#projekte", section: "projekte" },
   { label: "Für Eltern", href: "/#eltern", section: "eltern" },
-  { label: "Fragen", href: "/#fragen", section: "fragen" },
 ]
 
 const AnimatedNavLink = ({
@@ -111,7 +111,7 @@ const Navbar1 = () => {
   }, [])
 
   const activeState = (item: (typeof navItems)[number]) => {
-    if (!item.section) return pathname === item.href && "page"
+    if (!item.section) return pathname.startsWith(item.href) && "page"
     return section === item.section && "location"
   }
 
