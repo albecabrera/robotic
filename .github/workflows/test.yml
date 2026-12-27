@@ -28,7 +28,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit
-      - run: npm run build:xampp
+      # Loading the Google fonts during the build fails now and then, so it gets three attempts.
+      - name: Build
+        run: |
+          for attempt in 1 2 3; do
+            npm run build:xampp && exit 0
+            rm -rf .next
+            sleep 15
+          done
+          exit 1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       # Tests the finished site, including the offline version.
       - name: Playwright
