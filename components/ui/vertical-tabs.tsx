@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ArrowLeft, ArrowRight, Trash2, Plus, X, Check, Lock, Unlock } from "lucide-react";
 
+import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop";
 import { useAuth } from "@/contexts/auth-context";
 
 interface Service {
@@ -12,7 +13,9 @@ interface Service {
   title: string;
   subtitle: string;
   description: string;
-  image: string;
+  /** Blender scene; entries added by the admin use an image URL instead. */
+  loop?: LoopName;
+  image?: string;
 }
 
 const INITIAL_SERVICES: Service[] = [
@@ -22,7 +25,7 @@ const INITIAL_SERVICES: Service[] = [
     subtitle: "Arbeitsblätter & Aufgaben",
     description:
       "Materialien nach Thema und Niveau: Grundlagen, Übungsaufgaben, Musterlösungen und Lernziele.",
-    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200",
+    loop: "stage-materials",
   },
   {
     id: "02",
@@ -30,7 +33,7 @@ const INITIAL_SERVICES: Service[] = [
     subtitle: "Praxis & Teamarbeit",
     description:
       "Projektideen mit klaren Anforderungen: Webseiten, Datenbanken, kleine Programme und kreative Challenges.",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200",
+    loop: "stage-projects",
   },
   {
     id: "03",
@@ -38,7 +41,7 @@ const INITIAL_SERVICES: Service[] = [
     subtitle: "Wiederholen & Vertiefen",
     description:
       "Videos zu wichtigen Konzepten, damit du zu Hause wiederholen und gezielt üben kannst.",
-    image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=1200",
+    loop: "stage-videos",
   },
 ];
 
@@ -293,7 +296,7 @@ export function VerticalTabs() {
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              <div className="relative aspect-4/5 md:aspect-4/3 lg:aspect-16/11 rounded-3xl md:rounded-[2.5rem] overflow-hidden bg-muted/30 border border-border/40">
+              <div className="relative aspect-16/11 rounded-3xl md:rounded-[2.5rem] overflow-hidden bg-muted/30 border border-border/40">
                 <AnimatePresence initial={false} custom={direction} mode="popLayout">
                   <motion.div
                     key={activeIndex + services[activeIndex]?.id}
@@ -309,13 +312,17 @@ export function VerticalTabs() {
                     className="absolute inset-0 w-full h-full cursor-pointer"
                     onClick={handleNext}
                   >
-                    <img
-                      src={services[activeIndex]?.image}
-                      alt={services[activeIndex]?.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    />
+                    {services[activeIndex]?.loop ? (
+                      <BlenderLoop name={services[activeIndex].loop} alt={services[activeIndex].title} />
+                    ) : (
+                      <img
+                        src={services[activeIndex]?.image}
+                        alt={services[activeIndex]?.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      />
+                    )}
                     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-60" />
                   </motion.div>
                 </AnimatePresence>

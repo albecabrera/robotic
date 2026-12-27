@@ -6,6 +6,7 @@ import { motion, AnimatePresence, useInView } from "framer-motion"
 import stadt1 from "@/public/projekte/xlogo/stadtlandschaft1.png"
 import stadt2 from "@/public/projekte/xlogo/stadtlandschaft2.png"
 import stadt3 from "@/public/projekte/xlogo/stadtlandschaft3.png"
+import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop"
 import { accent } from "@/lib/accents"
 
 const xlogoGallery: { src: StaticImageData; alt: string }[] = [
@@ -16,7 +17,7 @@ const xlogoGallery: { src: StaticImageData; alt: string }[] = [
 
 const projects = [
   {
-    emoji: "🌐",
+    loop: "webpage" as LoopName,
     title: "Meine erste Webseite",
     grade: "Kl. 9/10",
     tags: ["HTML", "CSS"],
@@ -24,7 +25,7 @@ const projects = [
     color: accent.red,
   },
   {
-    emoji: "🐍",
+    loop: "snake" as LoopName,
     title: "Snake in Python",
     grade: "Kl. 9+",
     tags: ["Python", "TigerJython"],
@@ -32,7 +33,7 @@ const projects = [
     color: accent.blue,
   },
   {
-    emoji: "📱",
+    loop: "weather" as LoopName,
     title: "Wetter-App",
     grade: "WP",
     tags: ["App Inventor"],
@@ -40,7 +41,7 @@ const projects = [
     color: accent.green,
   },
   {
-    emoji: "🤖",
+    loop: "robot" as LoopName,
     title: "Callibot-Parcours",
     grade: "WP",
     tags: ["Calliope", "Hardware"],
@@ -48,7 +49,7 @@ const projects = [
     color: accent.purple,
   },
   {
-    emoji: "🗄️",
+    loop: "database" as LoopName,
     title: "Schul-Datenbank",
     grade: "EF",
     tags: ["SQL", "Java"],
@@ -56,7 +57,7 @@ const projects = [
     color: accent.orange,
   },
   {
-    emoji: "💬",
+    loop: "chatbot" as LoopName,
     title: "KI-Chatbot",
     grade: "Q1/Q2",
     tags: ["Python", "KI"],
@@ -92,16 +93,9 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
         whileHover={{ opacity: 1 }}
         transition={{ duration: 0.2 }}
       />
-      <div className="relative z-10 flex items-start justify-between gap-2">
-        <motion.span
-          className="text-3xl"
-          role="img"
-          aria-label={project.title}
-          whileHover={{ scale: 1.2, rotate: [0, -10, 10, 0] }}
-          transition={{ duration: 0.35 }}
-        >
-          {project.emoji}
-        </motion.span>
+      {/* No z-index here: a stacking context would isolate the loop from the card background. */}
+      <div className="relative flex items-start justify-between gap-2">
+        <BlenderLoop name={project.loop} className="-mb-3 -ml-2 -mt-2 w-32" />
         <span
           className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
           style={{ background: `${project.color}18`, color: project.color }}
