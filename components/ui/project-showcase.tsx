@@ -1,8 +1,9 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import * as m from "motion/react-m"
-import { AnimatePresence, useInView } from "motion/react"
+import { useInView } from "motion/react"
 import { projects } from "@/content/projects"
 import { BlenderLoop } from "@/components/ui/blender-loop"
 import { GradePicker } from "@/components/ui/grade-picker"
@@ -25,8 +26,8 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
     <m.article
       id={`projekt-${project.id}`}
       ref={ref}
-      initial={{ opacity: 0, y: 28, scale: 0.93 }}
-      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+      initial={{ y: 28, scale: 0.93 }}
+      animate={inView ? { y: 0, scale: 1 } : {}}
       transition={{ type: "spring", stiffness: 260, damping: 22, delay: index * 0.09 }}
       className="relative flex scroll-mt-24 flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm overflow-hidden"
     >
@@ -75,8 +76,8 @@ function FeaturedXLogo() {
   return (
     <m.article
       ref={ref}
-      initial={{ opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      initial={{ y: 28 }}
+      animate={inView ? { y: 0 } : {}}
       transition={{ type: "spring", stiffness: 220, damping: 24 }}
       className="relative mb-8 overflow-hidden rounded-2xl border bg-card p-5 shadow-sm sm:p-7"
     >
@@ -136,21 +137,14 @@ function FeaturedXLogo() {
         ))}
       </div>
 
-      <AnimatePresence>
-        {lightbox !== null && (
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
+      {/* Outside the card, which moves in and would clip it. */}
+      {lightbox !== null &&
+        createPortal(
+          <div
             className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4"
             onClick={() => setLightbox(null)}
           >
-            <m.div
-              initial={{ scale: 0.95 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.95 }}
-              transition={{ duration: 0.15 }}
+            <div
               className="relative w-full max-w-5xl overflow-hidden rounded-xl bg-[#0b0b0c]"
               onClick={(e) => e.stopPropagation()}
             >
@@ -161,7 +155,7 @@ function FeaturedXLogo() {
                 height={1080}
                 className="h-auto w-full invert hue-rotate-180"
               />
-            </m.div>
+            </div>
             <button
               type="button"
               onClick={() => setLightbox(null)}
@@ -172,9 +166,9 @@ function FeaturedXLogo() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-          </m.div>
+          </div>,
+          document.body,
         )}
-      </AnimatePresence>
     </m.article>
   )
 }

@@ -105,7 +105,7 @@ test("no page is wider than a phone; one main heading each", async ({ page }) =>
   await expect(page).toHaveURL(/labor\/$/)
 })
 
-test("home page: images load and everything appears when it is reached", async ({ page }) => {
+test("home page: all images load", async ({ page }) => {
   await page.goto("")
   const height = await page.evaluate(() => document.documentElement.scrollHeight)
   for (let y = 0; y < height; y += 600) {
@@ -113,14 +113,6 @@ test("home page: images load and everything appears when it is reached", async (
     await page.waitForTimeout(120)
   }
   await expect.poll(() => page.evaluate(() => [...document.images].filter((i) => i.getClientRects().length && !(i.complete && i.naturalWidth)).map((i) => i.src))).toEqual([])
-  // A slow computer may pass a section before it reacts, so each one that is still hidden gets a visit.
-  const nextHidden = () =>
-    page.evaluate(() => {
-      const hidden = [...document.querySelectorAll("main [style*=opacity]:not(svg *)")].find((e) => e.getClientRects().length && Number(getComputedStyle(e).opacity) < 0.99)
-      hidden?.scrollIntoView({ block: "center", behavior: "instant" })
-      return hidden ? `${hidden.tagName} ${hidden.textContent?.slice(0, 40)}` : null
-    })
-  await expect.poll(nextHidden, { timeout: 15_000 }).toBeNull()
 })
 
 test("using the page elsewhere does not start the 3D robot", async ({ page }) => {

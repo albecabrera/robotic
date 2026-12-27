@@ -42,9 +42,8 @@ const container = {
 }
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 18, scale: 0.88 },
+  hidden: { y: 18, scale: 0.88 },
   show: {
-    opacity: 1,
     y: 0,
     scale: 1,
     transition: { type: "spring" as const, stiffness: 280, damping: 22 },
