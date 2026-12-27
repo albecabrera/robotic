@@ -15,6 +15,7 @@ export function OfflineButton() {
     if (!offlineSupported()) return
     const check = async () => {
       const stored = await storedVersion()
+      if (stored && !navigator.onLine) return setState("stored")
       try {
         const list = await offlineList()
         setSize(`${Math.max(1, Math.round(list.bytes / 1024 / 1024))} MB`)

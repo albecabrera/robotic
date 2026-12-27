@@ -33,4 +33,4 @@ Checks: `npx tsc --noEmit`, `npx playwright test` (added in T9). No build or dep
 - L2 Decisions: the editor has no server, so it writes one content file through the browser's folder access (download as fallback). Progress is stored per device only. Translations are marked as unreviewed.
 - L3 Route: everything inline; units share the exercise model, navigation and search. Engram mirror pending (project name is ambiguous).
 - L4 Found on the way: an unlayered rule hid every border color class (own commit); Safari could stop halfway when search jumped to a hidden project (fixed in `lib/use-hash.ts`).
-- L5 Checks on the development server: `tsc` clean, Playwright in Chromium and WebKit. Pending: production build, the two offline tests that need it, first run of the GitHub workflow.
+- L5 Checks on the finished build: `tsc` clean, Playwright in Chromium and WebKit 161 passed, 9 not applicable, offline use included. Pending: first run of the GitHub workflow.

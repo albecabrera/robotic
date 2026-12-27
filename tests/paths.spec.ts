@@ -21,7 +21,7 @@ test("a path is worked through, remembered and finished", async ({ page }) => {
   const path = learningPaths.find((p) => p.slug === "webseite")!
   await page.goto("lernpfade/webseite/")
   for (const [i, step] of path.steps.entries()) {
-    await expect(page.getByRole("heading", { level: 2, name: step.title })).toBeVisible()
+    await expect(page.getByRole("heading", { level: 2, name: step.title, exact: true })).toBeVisible()
     if (step.exercise) {
       await page.getByRole("textbox", { name: /^Code:/ }).fill(exercises.find((e) => e.id === step.exercise)!.solution)
       await page.getByRole("button", { name: "Lösung prüfen" }).click()
@@ -55,7 +55,7 @@ for (const path of learningPaths) {
     await page.goto(`lernpfade/${path.slug}/`)
     for (const [i, step] of path.steps.entries()) {
       await page.getByRole("button", { name: new RegExp(`^Schritt ${i + 1}:`) }).click()
-      await expect(page.getByRole("heading", { level: 2, name: step.title })).toBeVisible()
+      await expect(page.getByRole("heading", { level: 2, name: step.title, exact: true })).toBeVisible()
       await expect(page.getByRole(step.exercise ? "textbox" : "heading", { name: step.exercise ? /^Code:/ : step.quiz!.question })).toBeVisible()
     }
   })
