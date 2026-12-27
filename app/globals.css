@@ -85,9 +85,9 @@
   --ring: oklch(0.556 0 0);
 }
 
-* {
-  border-color: var(--color-border);
-  box-sizing: border-box;
+/* In a layer, so that classes such as border-white/20 can change the color. */
+@layer base {
+  * { border-color: var(--color-border); }
 }
 
 html {
