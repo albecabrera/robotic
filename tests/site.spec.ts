@@ -122,3 +122,17 @@ test("home page: images load and everything appears when it is reached", async (
     })
   await expect.poll(nextHidden, { timeout: 15_000 }).toBeNull()
 })
+
+test("using the page elsewhere does not start the 3D robot", async ({ page }) => {
+  let scenes = 0
+  // Starting it blocks the page for seconds, which also interrupts scrolling.
+  await page.route(/splinecode/, (route) => {
+    scenes++
+    return route.abort()
+  })
+  await page.goto("")
+  await page.locator("#einstieg").getByRole("link", { name: "Verstehen, wie bewertet wird" }).click()
+  await expect(page.locator("#frage-bewertung")).toBeInViewport()
+  await page.waitForTimeout(1500)
+  expect(scenes).toBe(0)
+})

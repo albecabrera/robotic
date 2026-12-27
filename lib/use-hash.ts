@@ -30,17 +30,28 @@ export function scrollToId(id: string) {
   )
 }
 
-/** Safari gives up smooth scrolling when the page is busy; then the target is reached without it. */
+/** Browsers may give up smooth scrolling when the page is busy; then the target is reached without it. */
 function jumpIfStuck(id: string) {
-  const events = ["wheel", "touchstart", "keydown", "pointerdown"]
   const stop = new AbortController()
   // Visitors who scroll themselves meanwhile are left alone.
-  for (const name of events) window.addEventListener(name, () => stop.abort(), { signal: stop.signal, passive: true })
-  setTimeout(() => {
-    const top = document.getElementById(id)?.getBoundingClientRect().top
-    if (!stop.signal.aborted && top !== undefined && (top < 0 || top > window.innerHeight)) {
-      document.getElementById(id)!.scrollIntoView({ block: "start", behavior: "instant" })
+  for (const name of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+    window.addEventListener(name, () => stop.abort(), { signal: stop.signal, passive: true })
+  }
+  let last: number | undefined
+  let checks = 0
+  const timer = setInterval(() => {
+    const target = document.getElementById(id)
+    if (stop.signal.aborted || !target || ++checks > 10) {
+      clearInterval(timer)
+      stop.abort()
+      return
     }
-    stop.abort()
-  }, 1200)
+    const { top } = target.getBoundingClientRect()
+    // Only judge the position once the page has stopped moving.
+    if (top === last) {
+      if (top < 0 || top > window.innerHeight) target.scrollIntoView({ block: "start", behavior: "instant" })
+      stop.abort()
+    }
+    last = top
+  }, 400)
 }

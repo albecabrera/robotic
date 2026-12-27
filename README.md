@@ -267,7 +267,7 @@ El sistema de tipos vive en `app/globals.css` (`@layer utilities`) y es **fluido
 ## Decisiones técnicas
 
 - **Dark mode only**: `html.dark` fijo + `forcedTheme="dark"` + `enableSystem={false}` en `next-themes`.
-- **Carga diferida del robot**: primero se ve `public/hero-robot.webp` (9 KB). La escena de Spline se descarga con el primer movimiento del puntero, solo en pantallas grandes con mouse, y deja de renderizar fuera de pantalla.
+- **Carga diferida del robot**: primero se ve `public/hero-robot.webp` (9 KB). La escena de Spline se descarga cuando el puntero llega al robot, solo en pantallas grandes con mouse y aceleración gráfica, y deja de renderizar fuera de pantalla.
 - **Imágenes propias**: los retratos de `public/pioniere/` son recortes locales; las licencias CC exigen mantener los créditos de `pioneers.tsx`.
 - **Resiliencia WebGL**: sin WebGL, o si la escena falla, queda la imagen fija del robot.
 - **SEO** (`lib/seo.ts`): título, descripción, canonical y datos para compartir de cada página. Ver "Publicar en internet".

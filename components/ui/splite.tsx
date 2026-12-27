@@ -6,9 +6,10 @@ import { cn } from '@/lib/utils'
 
 const Spline = lazy(() => import('@splinetool/react-spline'))
 
-function hasWebGL(): boolean {
+/** Without a graphics card the scene would block the page for seconds. */
+function hasFastWebGL(): boolean {
   try {
-    return !!document.createElement('canvas').getContext('webgl')
+    return !!document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true })
   } catch {
     return false
   }
@@ -20,7 +21,7 @@ function wantsLiveScene(): boolean {
   return (
     window.matchMedia('(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches &&
     !connection?.saveData &&
-    hasWebGL()
+    hasFastWebGL()
   )
 }
 
@@ -45,7 +46,9 @@ interface SplineSceneProps {
 
 /**
  * Shows the poster immediately and swaps in the live scene (about 2 MB with
- * its runtime) on the first pointer movement. Rendering stops off screen.
+ * its runtime) once the pointer reaches it. Starting the scene blocks the page
+ * for a moment, so it must not happen while someone clicks or scrolls elsewhere.
+ * Rendering stops off screen.
  */
 export function SplineScene({ scene, poster, className }: SplineSceneProps) {
   const container = useRef<HTMLDivElement>(null)
@@ -53,11 +56,12 @@ export function SplineScene({ scene, poster, className }: SplineSceneProps) {
   const [app, setApp] = useState<Application | null>(null)
 
   useEffect(() => {
+    const element = container.current
     const start = () => {
       if (wantsLiveScene()) setRequested(true)
     }
-    window.addEventListener('pointermove', start, { once: true, passive: true })
-    return () => window.removeEventListener('pointermove', start)
+    element?.addEventListener('pointerenter', start, { once: true })
+    return () => element?.removeEventListener('pointerenter', start)
   }, [])
 
   useEffect(() => {

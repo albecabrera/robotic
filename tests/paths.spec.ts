@@ -20,15 +20,16 @@ test("paths refer to things that exist", () => {
 test("a path is worked through, remembered and finished", async ({ page }) => {
   const path = learningPaths.find((p) => p.slug === "webseite")!
   await page.goto("lernpfade/webseite/")
+  // Buttons by keyboard: a mouse click could miss while the page still scrolls to the step.
   for (const [i, step] of path.steps.entries()) {
     await expect(page.getByRole("heading", { level: 2, name: step.title, exact: true })).toBeVisible()
     if (step.exercise) {
       await page.getByRole("textbox", { name: /^Code:/ }).fill(exercises.find((e) => e.id === step.exercise)!.solution)
-      await page.getByRole("button", { name: "Lösung prüfen" }).click()
+      await page.getByRole("button", { name: "Lösung prüfen" }).press("Enter")
     } else {
-      await page.getByRole("button", { name: step.quiz!.options[0] }).click()
+      await page.getByRole("button", { name: step.quiz!.options[0] }).press("Enter")
       await expect(page.getByTestId("feedback")).toContainText("Noch nicht")
-      await page.getByRole("button", { name: step.quiz!.options[step.quiz!.answer] }).click()
+      await page.getByRole("button", { name: step.quiz!.options[step.quiz!.answer] }).press("Enter")
     }
     await expect(page.getByTestId("feedback")).toContainText("Richtig")
     await expect(page.getByText(`${i + 1} von ${path.steps.length} Schritten geschafft`)).toBeVisible()
