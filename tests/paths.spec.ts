@@ -54,7 +54,8 @@ for (const path of learningPaths) {
   test(`every step opens: ${path.slug}`, async ({ page }) => {
     await page.goto(`lernpfade/${path.slug}/`)
     for (const [i, step] of path.steps.entries()) {
-      await page.getByRole("button", { name: new RegExp(`^Schritt ${i + 1}:`) }).click()
+      // By keyboard: a mouse click could miss while the page still scrolls to the last step.
+      await page.getByRole("button", { name: new RegExp(`^Schritt ${i + 1}:`) }).press("Enter")
       await expect(page.getByRole("heading", { level: 2, name: step.title, exact: true })).toBeVisible()
       await expect(page.getByRole(step.exercise ? "textbox" : "heading", { name: step.exercise ? /^Code:/ : step.quiz!.question })).toBeVisible()
     }
