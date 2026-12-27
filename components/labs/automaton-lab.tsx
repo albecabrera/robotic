@@ -163,7 +163,7 @@ export function AutomatonLab() {
         </div>
       </div>
 
-      <h3 className="mt-10 text-xl font-semibold">Eigenen Automaten bauen</h3>
+      <h2 className="mt-10 text-xl font-semibold">Eigenen Automaten bauen</h2>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full max-w-2xl text-left text-base">
           <thead>
