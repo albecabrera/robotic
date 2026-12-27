@@ -9,7 +9,7 @@ export const test = base.extend<{ watchErrors: void }>({
   page: async ({ page }, use) => {
     const ready = () =>
       page.waitForFunction(() =>
-        [...document.querySelectorAll("main button, main input, main textarea")].every((el) => Object.keys(el).some((key) => key.startsWith("__reactProps"))),
+        [...document.querySelectorAll("main a, main button, main input, main textarea")].every((el) => Object.keys(el).some((key) => key.startsWith("__reactProps"))),
       )
     const { goto, reload } = page
     page.goto = async (...args) => {

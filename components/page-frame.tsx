@@ -9,11 +9,13 @@ interface PageFrameProps {
   lead: string
   /** Overview page that this page belongs to. */
   parent?: { label: string; href: string }
+  /** Set to false when only the content belongs on paper. */
+  printTitle?: boolean
   children: ReactNode
 }
 
 /** Header, heading and footer shared by the pages next to the home page. */
-export function PageFrame({ title, lead, parent, children }: PageFrameProps) {
+export function PageFrame({ title, lead, parent, printTitle = true, children }: PageFrameProps) {
   return (
     <main id="top" className="relative min-h-screen overflow-x-clip">
       <Navbar1 />
@@ -25,8 +27,10 @@ export function PageFrame({ title, lead, parent, children }: PageFrameProps) {
               {parent.label}
             </a>
           )}
-          <h1 className="heading-1">{title}</h1>
-          <p className="mt-4 max-w-2xl lead">{lead}</p>
+          <div className={printTitle ? undefined : "print:hidden"}>
+            <h1 className="heading-1">{title}</h1>
+            <p className="mt-4 max-w-2xl lead">{lead}</p>
+          </div>
           {children}
         </div>
       </div>

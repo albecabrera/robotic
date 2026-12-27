@@ -19,8 +19,8 @@ Checks: `npx tsc --noEmit`, `npx playwright test` (added in T9). No build or dep
 - [x] T1 automatic checks, new exercises, progress store (S1), inline
 - [x] T2 learning paths (S1), inline
 - [x] T3 labs (S3), inline
-- [ ] T4 class mode (S2), inline
-- [ ] T5 worksheets (S5), inline
+- [x] T4 class mode (S2), inline
+- [x] T5 worksheets (S5), inline
 - [ ] T6 content editor, login removed (S4), inline
 - [ ] T7 families (S7), inline
 - [ ] T8 offline app (S6), inline
