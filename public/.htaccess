@@ -1,0 +1,25 @@
+# Used when the site is served by Apache with AllowOverride enabled.
+<IfModule mod_headers.c>
+  # Pages are checked on every visit, so a new version shows up at once.
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Names may stay the same after a change: keep for a day.
+  <FilesMatch "\.(webp|jpg|png|svg|mp4|pdf|docx)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  # Skulpt has a fixed version.
+  <If "%{REQUEST_URI} =~ m#/vendor/#">
+    Header set Cache-Control "public, max-age=2592000"
+  </If>
+  # Next.js puts a content hash into these names: they never change.
+  <If "%{REQUEST_URI} =~ m#/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml application/xml
+</IfModule>

@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef, useEffect, useState } from "react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
 
 export const TextHoverEffect = ({
@@ -51,7 +51,7 @@ export const TextHoverEffect = ({
             </>
           )}
         </linearGradient>
-        <motion.radialGradient
+        <m.radialGradient
           id="revealMask"
           gradientUnits="userSpaceOnUse"
           r="20%"
@@ -61,7 +61,7 @@ export const TextHoverEffect = ({
         >
           <stop offset="0%" stopColor="white" />
           <stop offset="100%" stopColor="black" />
-        </motion.radialGradient>
+        </m.radialGradient>
         <mask id="textMask">
           <rect x="0" y="0" width="100%" height="100%" fill="url(#revealMask)" />
         </mask>
@@ -77,7 +77,7 @@ export const TextHoverEffect = ({
       >
         {text}
       </text>
-      <motion.text
+      <m.text
         x="50%"
         y="50%"
         textAnchor="middle"
@@ -89,7 +89,7 @@ export const TextHoverEffect = ({
         transition={{ duration: 4, ease: "easeInOut" }}
       >
         {text}
-      </motion.text>
+      </m.text>
       <text
         x="50%"
         y="50%"

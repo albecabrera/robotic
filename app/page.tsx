@@ -12,6 +12,8 @@ import MaterialFilter from "@/components/ui/material-filter"
 import ProgrammingToolsGrid from "@/components/ui/programming-tools-grid"
 import AudienceLinks from "@/components/ui/audience-links"
 import FaqSection from "@/components/ui/faq-section"
+import { JsonLd } from "@/components/json-ld"
+import { websiteJsonLd } from "@/lib/seo"
 import { accent } from "@/lib/accents"
 
 
@@ -21,6 +23,7 @@ export default function Home() {
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[min(420px,80vw)] w-[min(420px,80vw)] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-[28rem] -z-10 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
 
+      <JsonLd data={websiteJsonLd()} />
       <Navbar1 />
 
       <section id="inicio" className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pb-6 pt-24 sm:pt-28 xl:pt-32">

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { ArrowLeft, ArrowRight, Trash2, Plus, X, Check, Lock, Unlock } from "lucide-react";
 
@@ -157,7 +158,7 @@ export function VerticalTabs() {
                       {isActive && <div className="absolute inset-0 bg-foreground" />}
                     </div>
 
-                    <span className="text-sm font-medium mt-1 tabular-nums opacity-50">
+                    <span className="text-sm font-medium mt-1 tabular-nums text-muted-foreground">
                       /{service.id}
                     </span>
 
@@ -171,7 +172,7 @@ export function VerticalTabs() {
 
                       <AnimatePresence mode="wait">
                         {isActive && (
-                          <motion.div
+                          <m.div
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
@@ -184,7 +185,7 @@ export function VerticalTabs() {
                             <p className="text-muted-foreground text-sm md:text-base font-normal leading-relaxed max-w-sm pb-2">
                               {service.description}
                             </p>
-                          </motion.div>
+                          </m.div>
                         )}
                       </AnimatePresence>
                     </div>
@@ -207,7 +208,7 @@ export function VerticalTabs() {
             {/* Add new — admin only */}
             <AnimatePresence mode="wait">
               {isAdmin && adding ? (
-                <motion.div
+                <m.div
                   key="form"
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
@@ -261,9 +262,9 @@ export function VerticalTabs() {
                       </button>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ) : isAdmin ? (
-                <motion.button
+                <m.button
                   key="add-btn"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -273,7 +274,7 @@ export function VerticalTabs() {
                 >
                   <Plus size={13} />
                   Bereich hinzufügen
-                </motion.button>
+                </m.button>
               ) : null}
             </AnimatePresence>
           </div>
@@ -285,7 +286,7 @@ export function VerticalTabs() {
             >
               <div className="relative aspect-16/11 rounded-3xl md:rounded-[2.5rem] overflow-hidden bg-muted/30 border border-border/40">
                 <AnimatePresence initial={false} custom={direction} mode="popLayout">
-                  <motion.div
+                  <m.div
                     key={activeIndex + services[activeIndex]?.id}
                     custom={direction}
                     variants={variants}
@@ -311,7 +312,7 @@ export function VerticalTabs() {
                       />
                     )}
                     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-60" />
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
 
                 <div className="absolute bottom-6 right-6 md:bottom-8 md:right-8 flex gap-2 md:gap-3 z-20">

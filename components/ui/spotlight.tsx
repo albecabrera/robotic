@@ -1,8 +1,9 @@
 'use client'
 
 import React, { useRef, useState, useCallback, useEffect } from 'react'
-import { motion, useSpring, useTransform } from 'framer-motion'
-import type { SpringOptions } from 'framer-motion'
+import * as m from 'motion/react-m'
+import { useSpring, useTransform } from 'motion/react'
+import type { SpringOptions } from 'motion/react'
 import { cn } from '@/lib/utils'
 
 type SpotlightProps = {
@@ -49,18 +50,16 @@ export function Spotlight({
 
   useEffect(() => {
     if (!parentElement) return
-    parentElement.addEventListener('mousemove', handleMouseMove)
-    parentElement.addEventListener('mouseenter', () => setIsHovered(true))
-    parentElement.addEventListener('mouseleave', () => setIsHovered(false))
-    return () => {
-      parentElement.removeEventListener('mousemove', handleMouseMove)
-      parentElement.removeEventListener('mouseenter', () => setIsHovered(true))
-      parentElement.removeEventListener('mouseleave', () => setIsHovered(false))
-    }
+    const listeners = new AbortController()
+    const { signal } = listeners
+    parentElement.addEventListener('mousemove', handleMouseMove, { signal })
+    parentElement.addEventListener('mouseenter', () => setIsHovered(true), { signal })
+    parentElement.addEventListener('mouseleave', () => setIsHovered(false), { signal })
+    return () => listeners.abort()
   }, [parentElement, handleMouseMove])
 
   return (
-    <motion.div
+    <m.div
       ref={containerRef}
       className={cn(
         'pointer-events-none absolute rounded-full bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops),transparent_80%)] blur-xl transition-opacity duration-200',
