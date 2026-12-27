@@ -11,15 +11,18 @@ interface PageFrameProps {
   parent?: { label: string; href: string }
   /** Set to false when only the content belongs on paper. */
   printTitle?: boolean
+  /** Only for content in another language than the rest of the site. */
+  lang?: string
+  dir?: "ltr" | "rtl"
   children: ReactNode
 }
 
 /** Header, heading and footer shared by the pages next to the home page. */
-export function PageFrame({ title, lead, parent, printTitle = true, children }: PageFrameProps) {
+export function PageFrame({ title, lead, parent, printTitle = true, lang, dir, children }: PageFrameProps) {
   return (
     <main id="top" className="relative min-h-screen overflow-x-clip">
       <Navbar1 />
-      <div className="section-shell pb-16 pt-28 sm:pt-32">
+      <div lang={lang} dir={dir} className="section-shell pb-16 pt-28 sm:pt-32">
         <div className="mx-auto max-w-screen-xl">
           {parent && (
             <a href={url(parent.href)} className="mb-2 inline-flex min-h-11 items-center gap-1 text-base text-muted-foreground underline-offset-4 hover:text-foreground hover:underline print:hidden">

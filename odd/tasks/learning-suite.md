@@ -22,7 +22,7 @@ Checks: `npx tsc --noEmit`, `npx playwright test` (added in T9). No build or dep
 - [x] T4 class mode (S2), inline
 - [x] T5 worksheets (S5), inline
 - [x] T6 content editor, login removed (S4), inline
-- [ ] T7 families (S7), inline
+- [x] T7 families (S7), inline
 - [ ] T8 offline app (S6), inline
 - [ ] T9 tests and CI (S8), inline
 - [ ] T10 navigation, search, README, final checks (all), inline
