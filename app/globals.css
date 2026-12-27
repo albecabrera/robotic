@@ -159,25 +159,32 @@ section[id], main[id] {
   .animate-marquee { animation: marquee var(--duration) linear infinite; }
   .animate-marquee-vertical { animation: marquee-vertical var(--duration) linear infinite; }
   .animate-scroll { animation: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite; }
-  .dud { color: #00ff00; opacity: 0.7; }
 
   /* Fluid type scale — clamp(min, preferred, max) so every heading reads well on any device.
      Preferred term tuned so the small end matches phones (~375px) and the large end ultra-wide. */
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-widest text-muted-foreground; }
+  .eyebrow { @apply text-base font-semibold text-muted-foreground; }
   .heading-1 { font-size: clamp(2.25rem, 1.63rem + 2.65vw, 3.75rem); @apply font-bold text-balance; }
   .heading-2 { font-size: clamp(1.875rem, 1.62rem + 1.1vw, 2.5rem); @apply font-bold text-balance; }
   .heading-3 { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem); @apply font-semibold text-balance; }
-  .lead { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); @apply leading-7 text-muted-foreground text-pretty; }
+  .lead { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); @apply leading-relaxed text-muted-foreground text-pretty; }
 }
 
-/* Full-text search highlights (CSS Custom Highlight API — no DOM mutation, React-safe). */
-::highlight(site-search) {
-  background-color: rgba(59, 130, 246, 0.35);
-  color: #fff;
-  border-radius: 2px;
-}
-::highlight(site-search-active) {
-  background-color: #f97316;
-  color: #000;
-  border-radius: 2px;
+/* On phones a card grid becomes one swipeable row; the next card peeks in as a hint.
+   Unlayered so it wins over the grid utilities on the same element. */
+@media (width < 40rem) {
+  .swipe-row {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 0.75rem;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .swipe-row > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
 }

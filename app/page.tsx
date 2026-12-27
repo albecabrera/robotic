@@ -1,8 +1,6 @@
 import { GlowingButton } from "@/components/ui/glowing-button"
 import { Navbar1 } from "@/components/ui/navbar-1"
-import RainingLetters from "@/components/ui/modern-animated-hero-section"
-import OrbitingSkills from "@/components/ui/orbiting-skills-no-ssr"
-import OrbitCarousel from "@/components/ui/orbiting-carousel-with-animated-icons"
+import Pioneers from "@/components/ui/pioneers"
 import { SplineSceneBasic } from "@/components/blocks/spline-hero"
 import { VerticalTabs } from "@/components/ui/vertical-tabs"
 import { Testimonials } from "@/components/ui/testimonials-columns-1"
@@ -50,14 +48,10 @@ export default function Home() {
         <SplineSceneBasic />
       </section>
 
-      <section id="welcome">
-        <RainingLetters />
-      </section>
-
       <LearningRoadmap />
 
       <section id="programmieren" className="section-shell section-gap">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-screen-xl items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <p className="eyebrow">Programmieren</p>
             <h2 className="mt-2 heading-2">
@@ -66,9 +60,8 @@ export default function Home() {
             <p className="mt-4 lead">
               Wir starten mit visuellen Umgebungen und arbeiten uns Schritt für Schritt bis hin zu professionellen Programmiersprachen vor.
             </p>
-            <ProgrammingToolsGrid />
           </div>
-          <OrbitingSkills />
+          <ProgrammingToolsGrid />
         </div>
       </section>
 
@@ -115,15 +108,6 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="section-shell pb-16 flex justify-center gap-4">
-        <GlowingButton href="#eltern" glowColor={accent.purple}>
-          Für Eltern
-        </GlowingButton>
-        <GlowingButton href="#kontakt" glowColor={accent.orange}>
-          Kontakt aufnehmen
-        </GlowingButton>
-      </div>
-
       <ElternSection />
 
       <section id="informatiker" className="section-shell section-gap">
@@ -134,7 +118,7 @@ export default function Home() {
             Sie haben die digitale Welt geprägt — ihre Ideen sind die Grundlage von allem, was wir heute programmieren.
           </p>
         </div>
-        <OrbitCarousel />
+        <Pioneers />
       </section>
 
       <Testimonials />

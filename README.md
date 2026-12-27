@@ -59,12 +59,10 @@ components/
     material-card.tsx            # Tarjeta de materiales (spring hover)
     material-filter.tsx          # Filtro de materiales por nivel
     eltern-section.tsx           # Sección para padres (3 tarjetas animadas)
-    orbiting-skills.tsx          # Órbitas de lenguajes (rAF, client-only)
-    orbiting-skills-no-ssr.tsx   # Wrapper dynamic(ssr:false) con skeleton de carga
-    orbiting-carousel-*.tsx      # Carrusel de pioneros de la informática
-    modern-animated-hero-section.tsx  # RainingLetters: lluvia de caracteres (100 nodos, RAF)
-    vertical-tabs.tsx            # Tabs de cursos con auto-play y escenas 3D
-    testimonials-columns-1.tsx   # Carrusel horizontal de Lernvideos
+    grade-picker.tsx             # Selector de clase (hero, proyectos y materiales)
+    pioneers.tsx                 # Pioneros de la informática + créditos de las fotos
+    vertical-tabs.tsx            # Áreas del curso con escenas 3D y enlace a su sección
+    testimonials-columns-1.tsx   # Fila deslizable de Lernvideos
     navbar-1.tsx                 # Navegación con scroll-spy + botón de búsqueda
     footer-column.tsx            # Footer 4 columnas
     blender-loop.tsx             # Reproduce un loop de Blender (lazy, pausa fuera de pantalla)
@@ -88,29 +86,29 @@ lib/
 
 | Anchor | Contenido |
 |---|---|
-| `#inicio` | Hero: robot 3D (Spline) + CTAs |
-| `#welcome` | RainingLetters — lluvia de caracteres con typewriter |
+| `#inicio` | Hero: selector de clase, CTAs y robot 3D (Spline) |
 | `#programmieren` | Herramientas: Cubi, Scratch, App Inventor, XLogo, TigerJython, HTML/CSS, Python, Java |
-| `#roadmap` | Von Klasse 5 bis zum Abitur — roadmap con contadores animados |
+| `#roadmap` | Von Klasse 5 bis zum Abitur — roadmap con temas desplegables y pestañas Sekundarstufe I / Oberstufe |
 | `#kurse` | Tabs de cursos con escenas 3D |
 | `#projekte` | Proyecto destacado **"Eine Stadtlandschaft mit xLogo bauen"** (WP-Informatik 7, galería + lightbox) + tarjetas de proyectos |
 | `#materialien` | Materiales filtrados por nivel (Kl. 5–7, 7–10, EF–Q2) |
 | `#lehrplaene` | Lehrpläne internos con descarga de PDF/Word para Jg. 7/8 y 9/10 |
 | `#eltern` | Sección para padres |
-| `#informatiker` | Carrusel de pioneros de la informática |
-| `#lernvideos` | Carrusel de Lernvideos |
+| `#informatiker` | Pioneros de la informática |
+| `#lernvideos` | Fila deslizable de Lernvideos |
 | `#kontakt` | Footer con contacto (cabrera@esg-bonn.de) |
 
 ## Animaciones
 
-Todos los componentes con tarjetas siguen el mismo patrón:
+Nada avanza solo salvo los loops 3D: los videos, las áreas y los pioneros se mueven cuando el visitante lo pide.
 
 - **Entrada**: `opacity 0→1` + `y 28→0` + `scale 0.92→1` con spring (stiffness 260, damping 22), escalonado por índice
-- **Hover**: `scale 1.04`, `y -6`, `boxShadow` en el color del elemento, `borderColor` suavizado, glow radial detrás
-- **Tap**: `scale 0.97`
-- **prefers-reduced-motion**: los loops de RAF y los carruseles se detienen si el sistema lo pide
+- **Hover**: solo los elementos en los que se puede hacer clic reaccionan
+- **prefers-reduced-motion**: los loops 3D y el robot quedan como imagen fija
 
-Componentes animados: `ProgrammingToolsGrid`, `ProjectShowcase`, `ElternSection`, `MaterialCard`, `CurriculaCards`, `LearningRoadmap` (contadores), `Testimonials` (carrusel pausable).
+### Selector de clase
+
+`contexts/grade-context.tsx` guarda la clase elegida en `localStorage` (solo en ese dispositivo). Filtra proyectos y materiales, marca la etapa en el Lernweg y abre la pestaña que corresponde. La etiqueta `WP` se asigna a las clases 7/8 y 9/10.
 
 ## Animaciones 3D (Blender)
 
@@ -148,10 +146,11 @@ El sistema de tipos vive en `app/globals.css` (`@layer utilities`) y es **fluido
 | `.heading-1` | `clamp(2.25rem, 1.63rem + 2.65vw, 3.75rem)` | Títulos hero (36→60px) |
 | `.heading-2` | `clamp(1.875rem, 1.62rem + 1.1vw, 2.5rem)` | Títulos de sección (30→40px) |
 | `.heading-3` | `clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem)` | Subtítulos (20→24px) |
-| `.lead` | `clamp(1rem, 0.95rem + 0.25vw, 1.125rem)` | Párrafo introductorio (16→18px) |
-| `.eyebrow` | `text-xs` | Etiqueta superior en mayúsculas |
+| `.lead` | `clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)` | Párrafo introductorio (17→20px) |
+| `.eyebrow` | `text-base` | Etiqueta superior |
 
-- **Piso de legibilidad 11px**: no hay tamaños menores a `text-[11px]` — los micro-tamaños (`9px`/`10px`) se eliminaron para mejorar legibilidad y accesibilidad, sobre todo en móvil.
+- **Piso de legibilidad 14px**: etiquetas y chips usan `text-sm` (14px); el texto de lectura, `text-base` (16px) o más.
+- **`.swipe-row`**: en móvil convierte una grilla de tarjetas en una fila deslizable para acortar la página.
 - **Contraste en oscuro**: `--muted-foreground` se subió a `oklch(0.75)` para que el texto secundario respire mejor sobre el fondo `oklch(0.145)`.
 - **`text-balance` / `text-pretty`**: los headings usan `text-balance` (reparte líneas parejas, evita huérfanas) y los `.lead` usan `text-pretty`.
 - **Ritmo vertical fluido**: `.section-gap` usa `padding-block: clamp(2.5rem, 1.75rem + 3vw, 4.5rem)` — todas las secciones comparten el mismo espaciado proporcional, ajustado para que el padding superior+inferior de secciones contiguas no deje un hueco excesivo.
@@ -160,12 +159,12 @@ El sistema de tipos vive en `app/globals.css` (`@layer utilities`) y es **fluido
 ## Decisiones técnicas
 
 - **Dark mode only**: `html.dark` fijo + `forcedTheme="dark"` + `enableSystem={false}` en `next-themes`.
-- **Carga rápida del robot**: `preconnect` + `preload` de `scene.splinecode` (~1.35 MB) en `layout.tsx` — la descarga arranca con el HTML en paralelo con el JS.
-- **Client-only con skeleton**: `OrbitingSkills` usa `dynamic(ssr:false)` con `loading` prop — sin huecos en blanco durante la hydration.
-- **Resiliencia WebGL**: `ErrorBoundary` en `splite.tsx` — si el browser no crea contexto WebGL, muestra un fallback SVG sin romper la página.
+- **Carga diferida del robot**: primero se ve `public/hero-robot.webp` (9 KB). La escena de Spline se descarga con el primer movimiento del puntero, solo en pantallas grandes con mouse, y deja de renderizar fuera de pantalla.
+- **Imágenes propias**: los retratos de `public/pioniere/` son recortes locales; las licencias CC exigen mantener los créditos de `pioneers.tsx`.
+- **Resiliencia WebGL**: sin WebGL, o si la escena falla, queda la imagen fija del robot.
 - **Open Graph**: `metadataBase` + `openGraph` + `twitter` en `layout.tsx` — links compartidos generan preview en redes y mensajería.
 - **Puerto fijo**: `npm run dev` mata el proceso en `:3000` antes de arrancar — siempre mismo puerto.
-- **Búsqueda full-text** (`site-search.tsx`): usa la **CSS Custom Highlight API** (`CSS.highlights` + `Range`) — resalta coincidencias sin mutar el DOM, así no rompe el árbol de React. Atajo `Cmd/Ctrl+K`, navegación `↑↓`/`Enter`, contador `n/total`. Excluye la navbar via `TreeWalker`. Requiere Chromium/Arc o Safari 17.2+; en navegadores sin soporte muestra un aviso en vez de fallar.
+- **Búsqueda full-text** (`site-search.tsx`): usa la **CSS Custom Highlight API** (`CSS.highlights` + `Range`) — resalta coincidencias sin mutar el DOM, así no rompe el árbol de React. Abre el desplegable o la pestaña donde está la coincidencia. Atajo `Cmd/Ctrl+K`, navegación `↑↓`/`Enter`, contador `n/total`. Excluye la navbar via `TreeWalker`. Requiere Chromium/Arc o Safari 17.2+; en navegadores sin soporte muestra un aviso en vez de fallar.
 - **Paleta centralizada** (`lib/accents.ts`): los colores de acento recurrentes viven en un único módulo; los colores de marca de herramientas externas (Scratch, XLogo) quedan inline a propósito.
 
 ## Troubleshooting
@@ -181,7 +180,7 @@ Mensaje típico: `GL_VENDOR = Disabled, Sandboxed = yes`.
 2. Relanzar Chrome
 3. Verificar en `chrome://gpu` que WebGL figure como **Hardware accelerated**
 
-Si WebGL sigue deshabilitado (VM, escritorio remoto, GPU en blocklist), el `ErrorBoundary` muestra un gráfico estático.
+Si WebGL sigue deshabilitado (VM, escritorio remoto, GPU en blocklist), se muestra la imagen fija del robot.
 
 ### Hydration error en componentes animados
 

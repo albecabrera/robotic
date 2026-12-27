@@ -59,28 +59,15 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
         href={tool.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="relative flex flex-col gap-2 rounded-xl border bg-card p-3 shadow-sm overflow-hidden"
+        className="relative flex flex-col h-full gap-1 rounded-xl border bg-card p-4 shadow-sm overflow-hidden"
         style={{ "--tool-color": tool.color } as React.CSSProperties}
         whileHover={{
-          scale: 1.07,
-          y: -5,
-          boxShadow: `0 10px 28px ${tool.color}35`,
+          y: -3,
           borderColor: `${tool.color}90`,
         }}
         whileTap={{ scale: 0.96 }}
         transition={{ type: "spring", stiffness: 380, damping: 24 }}
       >
-        {/* radial glow that appears on hover */}
-        <motion.span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-xl"
-          style={{
-            background: `radial-gradient(circle at 50% 0%, ${tool.color}18, transparent 70%)`,
-          }}
-          initial={{ opacity: 0 }}
-          whileHover={{ opacity: 1 }}
-          transition={{ duration: 0.18 }}
-        />
 
         {tool.imgSrc ? (
           <img
@@ -98,23 +85,14 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
           </motion.span>
         ) : null}
 
-        <span className="relative z-10 text-xs font-semibold text-foreground leading-tight">
+        <span className="relative z-10 mt-1 text-base font-semibold leading-tight text-foreground">
           {tool.name}
         </span>
-        <span className="relative z-10 text-[11px] text-muted-foreground">
+        <span className="relative z-10 text-sm text-muted-foreground">
           {tool.level}
         </span>
 
-        {/* tag badge that slides in on hover */}
-        <motion.span
-          className="absolute bottom-2 right-2 z-10 rounded-full px-2 py-0.5 text-[11px] font-semibold"
-          style={{ background: `${tool.color}22`, color: tool.color }}
-          initial={{ opacity: 0, x: 6 }}
-          whileHover={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          {tool.tag}
-        </motion.span>
+        <span className="relative z-10 text-sm" style={{ color: tool.color }}>{tool.tag}</span>
       </motion.a>
     </motion.li>
   )
@@ -122,12 +100,12 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
 
 export default function ProgrammingToolsGrid() {
   const ref = useRef<HTMLUListElement>(null)
-  const inView = useInView(ref, { once: true, margin: "-60px" })
+  const inView = useInView(ref, { once: true, margin: "-60px 0px" })
 
   return (
     <motion.ul
       ref={ref}
-      className="mt-6 grid grid-cols-3 gap-2"
+      className="grid grid-cols-2 gap-3 sm:grid-cols-3"
       variants={container}
       initial="hidden"
       animate={inView ? "show" : "hidden"}

@@ -1,88 +1,96 @@
 'use client'
 
-import { Suspense, lazy, Component, type ReactNode, useState, useEffect } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import type { Application } from '@splinetool/runtime'
+import { cn } from '@/lib/utils'
 
-const splineModule = import('@splinetool/react-spline')
-const Spline = lazy(() => splineModule)
+const Spline = lazy(() => import('@splinetool/react-spline'))
 
-function detectWebGL(): boolean {
-  if (typeof window === 'undefined') return false
+function hasWebGL(): boolean {
   try {
-    const canvas = document.createElement('canvas')
-    return !!(
-      canvas.getContext('webgl') ||
-      canvas.getContext('experimental-webgl')
-    )
+    return !!document.createElement('canvas').getContext('webgl')
   } catch {
     return false
   }
 }
 
-interface SplineSceneProps {
-  scene: string
-  className?: string
+/** The live scene only adds pointer tracking, so skip it where that is useless or costly. */
+function wantsLiveScene(): boolean {
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
+  return (
+    window.matchMedia('(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches &&
+    !connection?.saveData &&
+    hasWebGL()
+  )
 }
 
-interface ErrorBoundaryState { hasError: boolean }
-
-class SplineErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, ErrorBoundaryState> {
-  state: ErrorBoundaryState = { hasError: false }
+class SplineErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false }
 
   static getDerivedStateFromError() {
     return { hasError: true }
   }
 
   render() {
-    if (this.state.hasError) return this.props.fallback
-    return this.props.children
+    return this.state.hasError ? null : this.props.children
   }
 }
 
-const Fallback = () => (
-  <div className="flex h-full min-h-[220px] w-full items-center justify-center">
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-transparent to-cyan-500/10 blur-2xl" />
-      <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="url(#heroGrad)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="relative z-10 opacity-40">
-        <defs>
-          <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F97316" />
-            <stop offset="100%" stopColor="#06B6D4" />
-          </linearGradient>
-        </defs>
-        <rect x="2" y="3" width="20" height="14" rx="2" />
-        <path d="M8 21h8M12 17v4" />
-        <path d="m9 8 3 3 3-3" />
-      </svg>
-    </div>
-  </div>
-)
+interface SplineSceneProps {
+  scene: string
+  /** Still image shown first, and permanently when the live scene is not loaded. */
+  poster: string
+  className?: string
+}
 
-export function SplineScene({ scene, className }: SplineSceneProps) {
-  const [webglOk, setWebglOk] = useState<boolean | null>(null)
+/**
+ * Shows the poster immediately and swaps in the live scene (about 2 MB with
+ * its runtime) on the first pointer movement. Rendering stops off screen.
+ */
+export function SplineScene({ scene, poster, className }: SplineSceneProps) {
+  const container = useRef<HTMLDivElement>(null)
+  const [requested, setRequested] = useState(false)
+  const [app, setApp] = useState<Application | null>(null)
 
   useEffect(() => {
-    setWebglOk(detectWebGL())
+    const start = () => {
+      if (wantsLiveScene()) setRequested(true)
+    }
+    window.addEventListener('pointermove', start, { once: true, passive: true })
+    return () => window.removeEventListener('pointermove', start)
   }, [])
 
-  if (webglOk === null) return (
-    <div className="flex h-full min-h-[220px] w-full items-center justify-center">
-      <span className="text-sm text-muted-foreground">3D-Szene wird geladen...</span>
-    </div>
-  )
-
-  if (!webglOk) return <Fallback />
+  useEffect(() => {
+    if (!app || !container.current) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) app.play()
+      else app.stop()
+    })
+    observer.observe(container.current)
+    return () => observer.disconnect()
+  }, [app])
 
   return (
-    <SplineErrorBoundary fallback={<Fallback />}>
-      <Suspense
-        fallback={
-          <div className="flex h-full min-h-[220px] w-full items-center justify-center">
-            <span className="text-sm text-muted-foreground">3D-Szene wird geladen...</span>
-          </div>
-        }
-      >
-        <Spline scene={scene} className={className} />
-      </Suspense>
-    </SplineErrorBoundary>
+    <div ref={container} aria-hidden="true" className={cn('relative', className)}>
+      <img
+        src={poster}
+        alt=""
+        width={609}
+        height={747}
+        fetchPriority="high"
+        className={cn('absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500', app && 'opacity-0')}
+      />
+      {requested && (
+        <SplineErrorBoundary>
+          <Suspense fallback={null}>
+            <Spline
+              scene={scene}
+              onLoad={setApp}
+              className={cn('absolute inset-0 h-full w-full transition-opacity duration-500', !app && 'opacity-0')}
+            />
+          </Suspense>
+        </SplineErrorBoundary>
+      )}
+    </div>
   )
 }

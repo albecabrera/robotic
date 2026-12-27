@@ -24,15 +24,10 @@ const AnimatedNavLink = ({
   return (
     <a
       href={href}
-      aria-current={active ? "page" : undefined}
-      className="group relative flex min-h-11 items-center overflow-hidden rounded-full px-3 text-sm md:px-4 md:text-base"
+      aria-current={active ? "location" : undefined}
+      className="group relative flex min-h-11 items-center rounded-full px-2 text-base md:px-4"
     >
-      <span className="relative h-5 overflow-hidden">
-        <span className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2">
-          <span className={active ? "text-white" : "text-gray-300"}>{children}</span>
-          <span className="text-white">{children}</span>
-        </span>
-      </span>
+      <span className={active ? "text-white" : "text-gray-300 transition-colors group-hover:text-white"}>{children}</span>
       {active && <span className="ml-2 h-2.5 w-2.5 rounded-full bg-white/80" />}
     </a>
   )
@@ -50,8 +45,8 @@ const logoElement = (
 const Navbar1 = () => {
   const { isAdmin, openLogin, logout } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
-  const [active, setActive] = useState("#materialien")
-  const [progress, setProgress] = useState(0)
+  const [active, setActive] = useState("")
+  const progressRef = useRef<HTMLDivElement>(null)
   const [headerShapeClass, setHeaderShapeClass] = useState("rounded-full")
   const frame = useRef<number | null>(null)
   const shapeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -79,12 +74,14 @@ const Navbar1 = () => {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target?.id) setActive(`#${visible[0].target.id}`)
+        // The margins reduce the viewport to a line, so at most one section matches.
+        for (const entry of entries) {
+          const href = `#${entry.target.id}`
+          if (entry.isIntersecting) setActive(href)
+          else setActive((current) => (current === href ? "" : current))
+        }
       },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.2, 0.45, 0.7] },
+      { rootMargin: "-40% 0px -59% 0px" },
     )
 
     sections.forEach((section) => observer.observe(section))
@@ -93,8 +90,9 @@ const Navbar1 = () => {
       if (frame.current !== null) return
       frame.current = window.requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight
-        const ratio = max > 0 ? (window.scrollY / max) * 100 : 0
-        setProgress(Math.min(100, Math.max(0, ratio)))
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+        // Written directly: a state update would re-render the navbar on every frame.
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${ratio})`
         frame.current = null
       })
     }
@@ -113,7 +111,7 @@ const Navbar1 = () => {
     <header
       className={`fixed left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-50 flex w-[calc(100%-1.25rem)] -translate-x-1/2 flex-col items-center border border-white/10 bg-[#1f1f1f70] px-4 py-3 text-white shadow-2xl shadow-black/10 backdrop-blur-md supports-backdrop-fallback transition-[border-radius] duration-300 sm:w-[calc(100%-2rem)] sm:max-w-screen-xl sm:px-6 md:px-8 ${headerShapeClass}`}
     >
-      <div className="absolute inset-x-4 top-0 h-[2px] origin-left rounded-full bg-white/40" style={{ transform: `scaleX(${progress / 100})` }} />
+      <div ref={progressRef} className="absolute inset-x-4 top-0 h-[2px] origin-left rounded-full bg-white/40" style={{ transform: "scaleX(0)" }} />
 
       <div className="flex w-full items-center justify-between gap-x-6 sm:gap-x-8">
         <a href="#top" aria-label="Zur Startseite" className="flex min-h-14 items-center gap-3">
@@ -140,10 +138,10 @@ const Navbar1 = () => {
               className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 pl-1 pr-3 py-1 hover:bg-white/15 transition-colors"
               aria-label="Abmelden"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[11px] font-bold tracking-wide text-black select-none">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-sm font-bold tracking-wide text-black select-none">
                 CA
               </div>
-              <span className="hidden text-xs font-semibold text-white sm:inline">Alberto Cabrera</span>
+              <span className="hidden text-sm font-semibold text-white sm:inline">Alberto Cabrera</span>
             </button>
           </div>
         ) : null}

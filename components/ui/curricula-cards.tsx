@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
 import { Download } from "lucide-react"
+import { useGrade } from "@/contexts/grade-context"
 
 type Plan = {
   level: string
@@ -16,8 +17,10 @@ const COLORS = ["#a855f7", "#3b82f6", "#22c55e", "#f97316", "#ef4444", "#fbbf24"
 
 function CurriculaCard({ plan, index }: { plan: Plan; index: number }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: "-60px" })
+  const inView = useInView(ref, { once: true, margin: "-60px 0px" })
   const color = COLORS[index % COLORS.length]
+  const { grade } = useGrade()
+  const isOwn = !!grade && plan.level.includes(grade)
 
   return (
     <motion.article
@@ -25,28 +28,14 @@ function CurriculaCard({ plan, index }: { plan: Plan; index: number }) {
       initial={{ opacity: 0, y: 28, scale: 0.92 }}
       animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ type: "spring", stiffness: 260, damping: 22, delay: index * 0.1 }}
-      whileHover={{
-        scale: 1.04,
-        y: -6,
-        boxShadow: `0 12px 32px ${color}28`,
-        borderColor: `${color}70`,
-      }}
-      whileTap={{ scale: 0.97 }}
-      className="relative flex flex-col rounded-2xl border bg-card p-6 shadow-sm overflow-hidden cursor-default"
+      className="relative flex flex-col rounded-2xl border bg-card p-6 shadow-sm overflow-hidden"
+      style={isOwn ? { borderColor: color } : undefined}
     >
-      <motion.span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-2xl"
-        style={{ background: `radial-gradient(circle at 50% 0%, ${color}10, transparent 65%)` }}
-        initial={{ opacity: 0 }}
-        whileHover={{ opacity: 1 }}
-        transition={{ duration: 0.2 }}
-      />
-      <p className="relative z-10 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <p className="relative z-10 text-sm font-medium text-muted-foreground">
         {plan.level}
       </p>
       <h3 className="relative z-10 mt-3 heading-3">{plan.title}</h3>
-      <ul className="relative z-10 mt-4 space-y-3 text-sm leading-6 text-muted-foreground">
+      <ul className="relative z-10 mt-4 space-y-3 text-base leading-7 text-muted-foreground">
         {plan.points.map((point) => (
           <li key={point} className="flex gap-3">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: color }} />
@@ -59,7 +48,7 @@ function CurriculaCard({ plan, index }: { plan: Plan; index: number }) {
         <motion.a
           href={plan.docHref}
           download
-          className="relative z-10 mt-5 inline-flex items-center gap-2 self-start rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors"
+          className="relative z-10 mt-5 inline-flex items-center gap-2 self-start rounded-lg border min-h-11 px-4 text-base font-semibold transition-colors"
           style={{ borderColor: `${color}50`, color }}
           whileHover={{
             scale: 1.06,
@@ -80,7 +69,7 @@ function CurriculaCard({ plan, index }: { plan: Plan; index: number }) {
 
 export default function CurriculaCards({ plans }: { plans: Plan[] }) {
   return (
-    <div className="mt-8 grid gap-4 lg:grid-cols-3">
+    <div className="swipe-row mt-8 grid gap-4 lg:grid-cols-3">
       {plans.map((plan, i) => (
         <CurriculaCard key={plan.level} plan={plan} index={i} />
       ))}
