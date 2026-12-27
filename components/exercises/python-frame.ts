@@ -1,4 +1,4 @@
-import { url } from "@/lib/url"
+import { turtleRecorder } from "@/components/exercises/turtle-recorder"
 
 const embed = (value: string) => JSON.stringify(value).replace(/</g, "\\u003c")
 
@@ -7,9 +7,7 @@ const embed = (value: string) => JSON.stringify(value).replace(/</g, "\\u003c")
  * sandbox="allow-scripts": the program then has no access to this site, and
  * removing the iframe stops it.
  */
-export function pythonFrame(code: string, turtle: boolean) {
-  const vendor = `${window.location.origin}${url("/vendor/skulpt")}`
-
+export function pythonFrame(engine: string, code: string, turtle: boolean) {
   return `<!doctype html><html lang="de"><meta charset="utf-8"><title>Ausgabe</title>
 <style>
   body { margin: 0; padding: 16px; background: #0a0a0a; color: #fafafa; font: 16px/1.6 ui-monospace, Menlo, Consolas, monospace; }
@@ -21,7 +19,7 @@ export function pythonFrame(code: string, turtle: boolean) {
   .error { color: #fca5a5; } .done { color: #a3a3a3; }
 </style>
 <div id="turtle"></div><div id="out" role="log" aria-live="polite">Python wird geladen …</div>
-<script src="${vendor}/skulpt.min.js"></script><script src="${vendor}/skulpt-stdlib.js"></script>
+${engine}
 <script>
   const out = document.getElementById("out"), LIMIT = 20000
   let written = 0
@@ -41,60 +39,94 @@ export function pythonFrame(code: string, turtle: boolean) {
     ZeroDivisionError: "Durch null kann man nicht teilen.",
     IndexError: "Diese Stelle gibt es in der Liste nicht. Gezählt wird ab 0.",
   }
-  if (typeof Sk === "undefined") {
-    out.textContent = ""
-    write("Python konnte nicht geladen werden. Prüfe deine Internetverbindung und starte noch einmal.", "error")
-  } else {
-    Sk.configure({
-      output(text) {
-        written += text.length
-        if (written > LIMIT) throw new Error("LIMIT")
-        write(text)
-      },
-      read(file) {
-        const source = Sk.builtinFiles && Sk.builtinFiles.files[file]
-        if (source === undefined) throw new Error("File not found: " + file)
-        return source
-      },
-      inputfun(prompt) {
-        return new Promise((resolve) => {
-          // Not a form: the sandbox blocks form submission.
-          const row = document.createElement("div"), field = document.createElement("input"), send = document.createElement("button")
-          write(prompt)
-          field.setAttribute("aria-label", prompt || "Eingabe")
-          field.autocomplete = "off"
-          send.textContent = "Eingeben"
-          row.append(field, send)
-          out.append(row)
-          field.focus()
-          const submit = () => {
-            row.remove()
-            write(field.value + "\\n")
-            resolve(field.value)
-          }
-          send.onclick = submit
-          field.onkeydown = (event) => {
-            if (event.key === "Enter") submit()
-          }
-        })
-      },
-      inputfunTakesPrompt: true,
-      // Hands control back regularly, so an endless loop does not freeze the page.
-      yieldLimit: 100,
-      execLimit: null,
-      __future__: Sk.python3,
-    })
-    Sk.TurtleGraphics = { target: "turtle", width: 340, height: 300 }
-    out.textContent = ""
-    Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, ${embed(code)}, true)).then(
-      () => write("\\nProgramm beendet.", "done"),
-      (error) => {
-        const text = String(error)
-        if (text.includes("LIMIT")) return write("\\nAngehalten: Das Programm gibt sehr viel aus. Endet deine Schleife?", "error")
-        const hint = hints[text.split(":")[0]]
-        write("\\n" + text.replace(/ on line (\\d+)/, " (Zeile $1)") + (hint ? "\\n" + hint : ""), "error")
-      },
-    )
-  }
+  Sk.configure({
+    output(text) {
+      written += text.length
+      if (written > LIMIT) throw new Error("LIMIT")
+      write(text)
+    },
+    read(file) {
+      const source = Sk.builtinFiles && Sk.builtinFiles.files[file]
+      if (source === undefined) throw new Error("File not found: " + file)
+      return source
+    },
+    inputfun(prompt) {
+      return new Promise((resolve) => {
+        // Not a form: the sandbox blocks form submission.
+        const row = document.createElement("div"), field = document.createElement("input"), send = document.createElement("button")
+        write(prompt)
+        field.setAttribute("aria-label", prompt || "Eingabe")
+        field.autocomplete = "off"
+        send.textContent = "Eingeben"
+        row.append(field, send)
+        out.append(row)
+        field.focus()
+        const submit = () => {
+          row.remove()
+          write(field.value + "\\n")
+          resolve(field.value)
+        }
+        send.onclick = submit
+        field.onkeydown = (event) => {
+          if (event.key === "Enter") submit()
+        }
+      })
+    },
+    inputfunTakesPrompt: true,
+    // Hands control back regularly, so an endless loop does not freeze the page.
+    yieldLimit: 100,
+    execLimit: null,
+    __future__: Sk.python3,
+  })
+  Sk.TurtleGraphics = { target: "turtle", width: 340, height: 300 }
+  out.textContent = ""
+  Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, ${embed(code)}, true)).then(
+    () => write("\\nProgramm beendet.", "done"),
+    (error) => {
+      const text = String(error)
+      if (text.includes("LIMIT")) return write("\\nAngehalten: Das Programm gibt sehr viel aus. Endet deine Schleife?", "error")
+      const hint = hints[text.split(":")[0]]
+      write("\\n" + text.replace(/ on line (\\d+)/, " (Zeile $1)") + (hint ? "\\n" + hint : ""), "error")
+    },
+  )
 </script></html>`
+}
+
+/**
+ * Page that runs a program unseen with prepared inputs and reports what it
+ * did. The turtle is replaced by one that writes down its lines.
+ */
+export function pythonCheckFrame(engine: string, code: string, inputs: string[]) {
+  return `<!doctype html><meta charset="utf-8">${engine}
+<script>
+  let output = "", asked = 0
+  const inputs = ${embed(JSON.stringify(inputs))}, waiting = JSON.parse(inputs)
+  const report = (error) => parent.postMessage({ type: "python-check", output, asked, error }, "*")
+  Sk.configure({
+    output(text) {
+      output += text
+      if (output.length > 300000) throw new Error("LIMIT")
+    },
+    read(file) {
+      if (file === "src/lib/turtle.js") throw new Error("File not found: " + file)
+      if (file === "src/lib/turtle.py") return ${embed(turtleRecorder)}
+      const source = Sk.builtinFiles && Sk.builtinFiles.files[file]
+      if (source === undefined) throw new Error("File not found: " + file)
+      return source
+    },
+    inputfun() {
+      if (!waiting.length) throw new Error("INPUT")
+      asked++
+      return waiting.shift()
+    },
+    inputfunTakesPrompt: true,
+    yieldLimit: 100,
+    execLimit: null,
+    __future__: Sk.python3,
+  })
+  Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, ${embed(code)}, true)).then(
+    () => report(null),
+    (error) => report(String(error)),
+  )
+</script>`
 }
