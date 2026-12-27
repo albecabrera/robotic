@@ -1,8 +1,10 @@
-import { ArrowUpRight, FileDown, Globe, Pencil, Play, Wrench } from "lucide-react"
+import { ArrowUpRight, FileDown, FlaskConical, Globe, Pencil, Play, Route, Wrench } from "lucide-react"
 import { isExternal, type Resource, type ResourceKind } from "@/content/materials"
 import { url } from "@/lib/url"
 
 const icons: Record<ResourceKind, typeof Play> = {
+  Lernpfad: Route,
+  Labor: FlaskConical,
   Übung: Pencil,
   Video: Play,
   Werkzeug: Wrench,
@@ -18,7 +20,7 @@ export function ResourceLinks({ resources }: { resources: Resource[] }) {
         const Icon = icons[kind]
         const external = isExternal(href)
         return (
-          <li key={href} className="border-t border-border first:border-t-0">
+          <li key={`${label} ${href}`} className="border-t border-border first:border-t-0">
             <a
               href={external ? href : url(href)}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

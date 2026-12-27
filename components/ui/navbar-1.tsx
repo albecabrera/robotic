@@ -2,18 +2,17 @@
 
 import React, { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
-import { useAuth } from "@/contexts/auth-context"
 import { SiteSearch } from "@/components/ui/site-search"
 import { url } from "@/lib/url"
 
 // Entries with a section are highlighted while that section of the home page is in view.
 const navItems = [
-  { label: "Lehrpläne", href: "/lehrplaene/" },
+  { label: "Lernpfade", href: "/lernpfade/" },
   { label: "Üben", href: "/ueben/" },
+  { label: "Labor", href: "/labor/" },
+  { label: "Lehrpläne", href: "/lehrplaene/" },
   { label: "Materialien", href: "/#materialien", section: "materialien" },
-  { label: "Projekte", href: "/#projekte", section: "projekte" },
   { label: "Für Eltern", href: "/#eltern", section: "eltern" },
-  { label: "Fragen", href: "/#fragen", section: "fragen" },
 ]
 
 const AnimatedNavLink = ({
@@ -47,7 +46,6 @@ const logoElement = (
 )
 
 const Navbar1 = () => {
-  const { isAdmin, openLogin, logout } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
   const [section, setSection] = useState("")
   const pathname = usePathname()
@@ -113,7 +111,7 @@ const Navbar1 = () => {
   }, [])
 
   const activeState = (item: (typeof navItems)[number]) => {
-    if (!item.section) return pathname === item.href && "page"
+    if (!item.section) return pathname.startsWith(item.href) && "page"
     return section === item.section && "location"
   }
 
@@ -140,22 +138,6 @@ const Navbar1 = () => {
         <div className="ml-auto lg:ml-0">
           <SiteSearch />
         </div>
-
-        {/* Admin avatar — top-right */}
-        {isAdmin ? (
-          <div className="group/avatar relative flex items-center gap-2">
-            <button
-              onClick={logout}
-              className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 pl-1 pr-3 py-1 hover:bg-white/15 transition-colors"
-              aria-label="Abmelden"
-            >
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-sm font-bold tracking-wide text-black select-none">
-                CA
-              </div>
-              <span className="hidden text-sm font-semibold text-white sm:inline">Alberto Cabrera</span>
-            </button>
-          </div>
-        ) : null}
 
         <button
           className="flex min-h-14 min-w-14 items-center justify-center text-gray-300 lg:hidden"

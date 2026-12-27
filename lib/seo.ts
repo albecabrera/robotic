@@ -14,10 +14,13 @@ interface PageSeo {
   path: string
   title: string
   description: string
+  /** Language of the page and its translations as language to path. */
+  locale?: string
+  languages?: Record<string, string>
 }
 
 /** Everything a page needs to be found and shared. */
-export function pageMetadata({ path, title, description }: PageSeo): Metadata {
+export function pageMetadata({ path, title, description, locale = "de_DE", languages }: PageSeo): Metadata {
   const image = {
     url: `${siteUrl ?? ""}/og.jpg`,
     width: 1200,
@@ -27,10 +30,15 @@ export function pageMetadata({ path, title, description }: PageSeo): Metadata {
   return {
     title,
     description,
-    alternates: siteUrl ? { canonical: `${siteUrl}${path}` } : undefined,
+    alternates: siteUrl
+      ? {
+          canonical: `${siteUrl}${path}`,
+          ...(languages && { languages: Object.fromEntries(Object.entries(languages).map(([code, target]) => [code, `${siteUrl}${target}`])) }),
+        }
+      : undefined,
     openGraph: {
       type: "website",
-      locale: "de_DE",
+      locale,
       siteName,
       title,
       description,
@@ -62,13 +70,14 @@ export function websiteJsonLd() {
   }
 }
 
-export function breadcrumbJsonLd(name: string, path: string) {
+/** Takes the pages below the home page, from the overview down to the page itself. */
+export function breadcrumbJsonLd(...pages: [name: string, path: string][]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Startseite", item: `${siteUrl}/` },
-      { "@type": "ListItem", position: 2, name, item: `${siteUrl}${path}` },
+      ...pages.map(([name, path], i) => ({ "@type": "ListItem", position: i + 2, name, item: `${siteUrl}${path}` })),
     ],
   }
 }

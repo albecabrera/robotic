@@ -1,7 +1,11 @@
 import type { Grade } from "@/contexts/grade-context"
+import { parseContent } from "@/lib/custom-content"
+import { labs } from "./labs"
+import { learningPaths } from "./paths"
+import customContent from "./eigene-inhalte.json"
 import { videos } from "./videos"
 
-export type ResourceKind = "Übung" | "Video" | "Werkzeug" | "Webseite" | "Datei"
+export type ResourceKind = "Lernpfad" | "Labor" | "Übung" | "Video" | "Werkzeug" | "Webseite" | "Datei"
 
 export interface Resource {
   kind: ResourceKind
@@ -28,7 +32,7 @@ const video = (name: string, units?: string[]): Resource => {
   return { kind: "Video", label: name, href: match.href, units }
 }
 
-export const materials: Topic[] = [
+const topics: Topic[] = [
   {
     id: "bloecke",
     title: "Blockprogrammierung",
@@ -102,6 +106,8 @@ export const materials: Topic[] = [
     level: "Kl. 9/10 und Oberstufe",
     grades: ["9/10", "EF–Q2"],
     resources: [
+      { kind: "Übung", label: "Wer ist in der 9a?", href: "/ueben/#sql-auswahl", units: ["9-10-7"] },
+      { kind: "Übung", label: "Wer macht Robotik?", href: "/ueben/#sql-verbinden", units: ["9-10-7"] },
       { kind: "Webseite", label: "Datenbanken (inf-schule.de)", href: "https://inf-schule.de/datenbanksysteme/", units: ["9-10-7"] },
       video("Datenbanken & SQL", ["9-10-7"]),
       { kind: "Webseite", label: "Künstliche Intelligenz (inf-schule.de)", href: "https://inf-schule.de/ki", units: ["9-10-8"] },
@@ -117,7 +123,23 @@ export const materials: Topic[] = [
   },
 ]
 
+const custom = parseContent(customContent).materials
+
+const unknown = custom.find((material) => !topics.some((topic) => topic.id === material.topic))
+if (unknown) throw new Error(`Unknown topic: ${unknown.topic}`)
+
+/** All topics, including what was added on the page /verwaltung/. */
+export const materials: Topic[] = topics.map((topic) => ({
+  ...topic,
+  resources: [...topic.resources, ...custom.filter((material) => material.topic === topic.id)],
+}))
+
 export const isExternal = (href: string) => !href.startsWith("/")
 
+const interactive: Resource[] = [
+  ...learningPaths.map((path): Resource => ({ kind: "Lernpfad", label: path.title, href: `/lernpfade/${path.slug}/`, units: path.units })),
+  ...labs.map((lab): Resource => ({ kind: "Labor", label: lab.title, href: `/labor/${lab.id}/`, units: [...lab.units] })),
+]
+
 export const resourcesForUnit = (unitId: string) =>
-  materials.flatMap((topic) => topic.resources).filter((resource) => resource.units?.includes(unitId))
+  [...interactive, ...materials.flatMap((topic) => topic.resources)].filter((resource) => resource.units?.includes(unitId))

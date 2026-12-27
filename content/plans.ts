@@ -1,6 +1,8 @@
 import units from "./lehrplan-units.json"
 import type { Grade } from "@/contexts/grade-context"
 import { accent } from "@/lib/accents"
+import { parseContent } from "@/lib/custom-content"
+import customContent from "./eigene-inhalte.json"
 
 /** One "Unterrichtsvorhaben". Texts come from the documents in public/docs. */
 export interface Unit {
@@ -30,6 +32,8 @@ export interface Plan {
   document?: { path: string; label: string }
 }
 
+const custom = parseContent(customContent).units
+
 export const plans: Plan[] = [
   {
     grade: "5/6",
@@ -37,8 +41,8 @@ export const plans: Plan[] = [
     label: "Klasse 5/6",
     title: "Orientierung und erste digitale Werkzeuge",
     color: accent.orange,
-    units: [],
-    note: "Der ausführliche schulinterne Lehrplan für 5/6 ist in Vorbereitung. Hier siehst du schon, worum es geht.",
+    units: custom["5/6"],
+    note: custom["5/6"].length ? undefined : "Der ausführliche schulinterne Lehrplan für 5/6 ist in Vorbereitung. Hier siehst du schon, worum es geht.",
   },
   {
     grade: "7/8",
@@ -46,7 +50,7 @@ export const plans: Plan[] = [
     label: "Klasse 7/8",
     title: "Strukturen verstehen und anwenden",
     color: accent.purple,
-    units: units["7/8"],
+    units: [...units["7/8"], ...custom["7/8"]],
     note: "Dieser Plan gilt für Informatik im Wahlpflichtbereich (WP), also für alle, die das Fach gewählt haben.",
     document: { path: "/docs/lehrplan-7-8.pdf", label: "Lehrplan 7/8 (PDF)" },
   },
@@ -56,7 +60,7 @@ export const plans: Plan[] = [
     label: "Klasse 9/10",
     title: "Informatik vertiefen und Projekte umsetzen",
     color: accent.blue,
-    units: units["9/10"],
+    units: [...units["9/10"], ...custom["9/10"]],
     document: { path: "/docs/lehrplan-9-10.docx", label: "Lehrplan 9/10 (Word)" },
   },
   {

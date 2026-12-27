@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 export default function LehrplaenePage() {
   return (
     <PageFrame title="Lehrpläne Informatik" lead="Was wann gelernt wird, wie lange es dauert und womit du dazu üben kannst.">
-      <JsonLd data={breadcrumbJsonLd("Lehrpläne", "/lehrplaene/")} />
+      <JsonLd data={breadcrumbJsonLd(["Lehrpläne", "/lehrplaene/"])} />
       <CurriculumView />
     </PageFrame>
   )

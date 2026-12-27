@@ -2,7 +2,7 @@ export interface Exercise {
   /** Also the anchor on the exercise page. */
   id: string
   title: string
-  language: "python" | "html"
+  language: "python" | "html" | "sql"
   /** Shows the drawing area. */
   turtle?: boolean
   level: "Einstieg" | "Mittel" | "Knifflig"
@@ -30,6 +30,71 @@ print("Hallo " + name + "!")
 
 fach = input("Was ist dein Lieblingsfach? ")
 print(fach + " ist eine gute Wahl, " + name + ".")
+`,
+  },
+  {
+    id: "rechnen",
+    title: "Pizza für die Klasse",
+    language: "python",
+    level: "Einstieg",
+    task: "Eine Pizza kostet 8 Euro. Das Programm fragt schon, wie viele Pizzen ihr bestellt. Ergänze die Rechnung und gib den Gesamtpreis aus.",
+    hint: "input() liefert immer Text. Mit int() wird daraus eine Zahl, mit der du rechnen kannst: int(anzahl) * preis",
+    starter: `preis = 8
+anzahl = input("Wie viele Pizzen? ")
+
+# Rechne hier und gib den Gesamtpreis aus
+`,
+    solution: `preis = 8
+anzahl = input("Wie viele Pizzen? ")
+
+gesamt = int(anzahl) * preis
+print("Das kostet zusammen " + str(gesamt) + " Euro.")
+`,
+  },
+  {
+    id: "kino",
+    title: "Darfst du in den Film?",
+    language: "python",
+    level: "Einstieg",
+    task: "Der Film ist ab 12 Jahren frei. Bisher sagt das Programm zu allen „Viel Spaß!“. Ändere es so, dass Jüngere stattdessen „Leider noch nicht.“ lesen. Mit genau 12 darf man hinein.",
+    hint: "Mit if prüfst du eine Bedingung, else gilt für alle anderen Fälle. Größer oder gleich schreibt man >=.",
+    starter: `alter = int(input("Wie alt bist du? "))
+
+print("Viel Spaß!")
+`,
+    solution: `alter = int(input("Wie alt bist du? "))
+
+if alter >= 12:
+    print("Viel Spaß!")
+else:
+    print("Leider noch nicht.")
+`,
+  },
+  {
+    id: "dreieck",
+    title: "Ein Dreieck schließen",
+    language: "python",
+    turtle: true,
+    level: "Einstieg",
+    task: "Das Dreieck geht nicht zu. Finde den richtigen Winkel, damit die Turtle genau am Anfang ankommt.",
+    hint: "Die Turtle läuft einmal ganz herum, also dreht sie sich zusammen um 360 Grad. Wie viel ist das an jeder der drei Ecken?",
+    starter: `from turtle import *
+
+pensize(4)
+color("green")
+
+for i in range(3):
+    forward(130)
+    left(60)
+`,
+    solution: `from turtle import *
+
+pensize(4)
+color("green")
+
+for i in range(3):
+    forward(130)
+    left(120)
 `,
   },
   {
@@ -115,6 +180,60 @@ for groesse in [50, 90, 70]:
     penup()
     forward(20)
     pendown()
+`,
+  },
+  {
+    id: "blume",
+    title: "Eine Blume aus Quadraten",
+    language: "python",
+    turtle: true,
+    level: "Mittel",
+    task: "Der Befehl quadrat() zeichnet ein Quadrat. Zeichne es achtmal und drehe die Turtle dazwischen, bis eine Blume entsteht.",
+    hint: "Rufe quadrat() in einer Schleife auf. Nach jedem Quadrat drehst du die Turtle um 360 geteilt durch 8 Grad.",
+    starter: `from turtle import *
+
+def quadrat():
+    for i in range(4):
+        forward(80)
+        right(90)
+
+color("purple")
+quadrat()
+`,
+    solution: `from turtle import *
+
+def quadrat():
+    for i in range(4):
+        forward(80)
+        right(90)
+
+color("purple")
+for i in range(8):
+    quadrat()
+    right(45)
+`,
+  },
+  {
+    id: "rekord",
+    title: "Der Punkterekord",
+    language: "python",
+    level: "Mittel",
+    task: "In der Liste stehen die Punkte von fünf Spielrunden. Gib den höchsten Wert aus. Das Programm soll auch dann stimmen, wenn andere Zahlen in der Liste stehen.",
+    hint: "Merke dir den bisher höchsten Wert in einer Variablen. Vergleiche in der Schleife jeden Wert damit und ersetze ihn, wenn du einen höheren findest.",
+    starter: `punkte = [12, 27, 9, 31, 18]
+rekord = punkte[0]
+
+for wert in punkte:
+    print(wert)
+`,
+    solution: `punkte = [12, 27, 9, 31, 18]
+rekord = punkte[0]
+
+for wert in punkte:
+    if wert > rekord:
+        rekord = wert
+
+print(rekord)
 `,
   },
   {
@@ -302,4 +421,71 @@ print(ergebnis)
 </table>
 `,
   },
+  {
+    id: "sql-auswahl",
+    title: "Wer ist in der 9a?",
+    language: "sql",
+    level: "Einstieg",
+    task: "Die Abfrage zeigt alle Vornamen. Zeige nur die Vornamen aus der Klasse 9a.",
+    hint: "Mit WHERE legst du eine Bedingung fest. Text steht in einfachen Anführungszeichen: WHERE klasse = '9a'",
+    starter: `SELECT vorname
+FROM schueler;
+`,
+    solution: `SELECT vorname
+FROM schueler
+WHERE klasse = '9a';
+`,
+  },
+  {
+    id: "sql-sortieren",
+    title: "Die größten AGs zuerst",
+    language: "sql",
+    level: "Einstieg",
+    task: "Zeige Name und Plätze aller AGs. Die AG mit den meisten Plätzen steht oben.",
+    hint: "ORDER BY sortiert nach einer Spalte. Mit DESC dahinter beginnt die Liste beim größten Wert.",
+    starter: `SELECT name
+FROM ag;
+`,
+    solution: `SELECT name, plaetze
+FROM ag
+ORDER BY plaetze DESC;
+`,
+  },
+  {
+    id: "sql-zaehlen",
+    title: "Wie voll sind die Klassen?",
+    language: "sql",
+    level: "Mittel",
+    task: "Zähle, wie viele Schülerinnen und Schüler in jeder Klasse sind. Zeige die Klasse und die Anzahl.",
+    hint: "COUNT(*) zählt Zeilen. GROUP BY klasse fasst alle Zeilen mit derselben Klasse zusammen.",
+    starter: `SELECT klasse
+FROM schueler;
+`,
+    solution: `SELECT klasse, COUNT(*)
+FROM schueler
+GROUP BY klasse;
+`,
+  },
+  {
+    id: "sql-verbinden",
+    title: "Wer macht Robotik?",
+    language: "sql",
+    level: "Knifflig",
+    task: "Zeige die Vornamen aller, die an der AG Robotik teilnehmen. Dafür brauchst du alle drei Tabellen.",
+    hint: "JOIN verbindet zwei Tabellen, ON sagt, welche Spalten zusammengehören. Verbinde schueler mit teilnahme und teilnahme mit ag.",
+    starter: `SELECT schueler.vorname
+FROM schueler
+JOIN teilnahme ON teilnahme.schueler_id = schueler.id;
+`,
+    solution: `SELECT schueler.vorname
+FROM schueler
+JOIN teilnahme ON teilnahme.schueler_id = schueler.id
+JOIN ag ON ag.id = teilnahme.ag_id
+WHERE ag.name = 'Robotik';
+`,
+  },
 ]
+
+export const languageLabel: Record<Exercise["language"], string> = { python: "Python", html: "HTML und CSS", sql: "SQL" }
+
+export const findExercise = (id: string) => exercises.find((exercise) => exercise.id === id)

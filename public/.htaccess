@@ -1,7 +1,7 @@
 # Used when the site is served by Apache with AllowOverride enabled.
 <IfModule mod_headers.c>
   # Pages are checked on every visit, so a new version shows up at once.
-  <FilesMatch "\.(html|txt|xml)$">
+  <FilesMatch "(\.(html|txt|xml|json|webmanifest)|^sw\.js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   # Names may stay the same after a change: keep for a day.
@@ -21,5 +21,5 @@
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml application/xml
+  AddOutputFilterByType DEFLATE application/wasm text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml application/xml
 </IfModule>

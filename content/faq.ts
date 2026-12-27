@@ -32,7 +32,7 @@ export const faqs: Faq[] = [
   {
     id: "installieren",
     question: "Muss zu Hause etwas installiert werden?",
-    answer: "Für die Übungen auf dieser Seite nicht. Python und HTML laufen direkt im Browser, auch auf dem Tablet.",
+    answer: "Für die Übungen auf dieser Seite nicht. Python, HTML und SQL laufen direkt im Browser, auch auf dem Tablet. Auf der Seite Üben kann man alles für die Nutzung ohne Internet speichern.",
     link: { label: "Übung starten", href: "/ueben/" },
     keywords: "Computer Laptop Software Programm herunterladen iPad",
   },
@@ -46,7 +46,7 @@ export const faqs: Faq[] = [
   {
     id: "daten",
     question: "Speichert diese Seite Daten über mich?",
-    answer: "Deine Klasse und dein Code aus den Übungen bleiben in deinem Browser und werden nicht verschickt. Videos öffnen sich auf YouTube. Die bewegliche Roboterfigur auf der Startseite wird am Computer von Spline geladen, einem externen Dienst.",
+    answer: "Deine Klasse, dein Fortschritt und dein Code bleiben in deinem Browser und werden nicht verschickt. Videos öffnen sich auf YouTube. Die bewegliche Roboterfigur auf der Startseite wird am Computer von Spline geladen, einem externen Dienst.",
     keywords: "Datenschutz DSGVO Cookies",
   },
   {
