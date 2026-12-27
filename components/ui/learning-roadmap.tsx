@@ -107,8 +107,8 @@ function RoadmapStep({ step, index }: { step: (typeof steps)[0]; index: number }
   return (
     <m.div
       ref={ref}
-      initial={{ opacity: 0, y: 32 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      initial={{ y: 32 }}
+      animate={inView ? { y: 0 } : {}}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="relative flex flex-col items-center"
     >

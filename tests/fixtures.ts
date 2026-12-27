@@ -8,8 +8,11 @@ export const test = base.extend<{ watchErrors: void }>({
   // Pages arrive as finished HTML; input before React has taken over would be lost.
   page: async ({ page }, use) => {
     const ready = () =>
-      page.waitForFunction(() =>
-        [...document.querySelectorAll("main a, main button, main input, main textarea")].every((el) => Object.keys(el).some((key) => key.startsWith("__reactProps"))),
+      page.waitForFunction(
+        () => [...document.querySelectorAll("main a, main button, main input, main textarea")].every((el) => Object.keys(el).some((key) => key.startsWith("__reactProps"))),
+        undefined,
+        // By default this checks once per drawn frame, and some tests draw none.
+        { polling: 100 },
       )
     const { goto, reload } = page
     page.goto = async (...args) => {

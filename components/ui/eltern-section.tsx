@@ -54,8 +54,8 @@ export default function ElternSection() {
             return (
               <m.div
                 key={card.title}
-                initial={{ opacity: 0, y: 28, scale: 0.93 }}
-                animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+                initial={{ y: 28, scale: 0.93 }}
+                animate={inView ? { y: 0, scale: 1 } : {}}
                 transition={{ type: "spring", stiffness: 260, damping: 22, delay: i * 0.12 }}
                 className="relative flex flex-col gap-4 rounded-2xl border bg-card p-6 shadow-sm overflow-hidden"
               >
