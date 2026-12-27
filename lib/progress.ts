@@ -49,19 +49,20 @@ function subscribe(listener: () => void) {
   }
 }
 
-const current = () => (done ??= read())
+/** Progress outside of rendering; the first render never knows it yet. */
+export const currentProgress = () => (done ??= read())
 
-export const useProgress = () => useSyncExternalStore(subscribe, current, () => NOTHING)
+export const useProgress = () => useSyncExternalStore(subscribe, currentProgress, () => NOTHING)
 
 export function markDone(id: string) {
   // Read again first, so that progress from another tab is not lost.
-  const latest = done && typeof localStorage !== "undefined" ? new Set([...done, ...read()]) : new Set(current())
+  const latest = done && typeof localStorage !== "undefined" ? new Set([...done, ...read()]) : new Set(currentProgress())
   if (latest.has(id) && done?.has(id)) return
   latest.add(id)
   write(latest)
 }
 
-export const resetProgress = (ids: string[]) => write(new Set([...current()].filter((id) => !ids.includes(id))))
+export const resetProgress = (ids: string[]) => write(new Set([...currentProgress()].filter((id) => !ids.includes(id))))
 
 export const exerciseKey = (id: string) => `aufgabe:${id}`
 export const quizKey = (id: string) => `frage:${id}`
