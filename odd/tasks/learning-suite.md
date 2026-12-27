@@ -24,11 +24,13 @@ Checks: `npx tsc --noEmit`, `npx playwright test` (added in T9). No build or dep
 - [x] T6 content editor, login removed (S4), inline
 - [x] T7 families (S7), inline
 - [x] T8 offline app (S6), inline
-- [ ] T9 tests and CI (S8), inline
-- [ ] T10 navigation, search, README, final checks (all), inline
+- [x] T9 tests and CI (S8), inline
+- [x] T10 navigation, search, README, final checks (all), inline
 
 ## Log
 
 - L1 (2026-12-27) User: "hazme propuestas de mejoras considerables premium"; after seven proposals and a suggested first package: "haz todas de una vez".
 - L2 Decisions: the editor has no server, so it writes one content file through the browser's folder access (download as fallback). Progress is stored per device only. Translations are marked as unreviewed.
 - L3 Route: everything inline; units share the exercise model, navigation and search. Engram mirror pending (project name is ambiguous).
+- L4 Found on the way: an unlayered rule hid every border color class (own commit); Safari could stop halfway when search jumped to a hidden project (fixed in `lib/use-hash.ts`).
+- L5 Checks on the development server: `tsc` clean, Playwright in Chromium and WebKit. Pending: production build, the two offline tests that need it, first run of the GitHub workflow.

@@ -1,0 +1,46 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build:xampp
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # Tests the finished site, including the offline version.
+      - name: Playwright
+        run: |
+          node scripts/serve.mjs out /robotic 3222 &
+          curl --silent --fail --retry 20 --retry-delay 1 --retry-connrefused --output /dev/null http://localhost:3222/robotic/
+          npx playwright test --project=${{ matrix.browser }}
+        env:
+          BASE_URL: http://localhost:3222/robotic/
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: report-${{ matrix.browser }}
+          path: playwright-report/
+          retention-days: 7

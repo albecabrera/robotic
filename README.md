@@ -1,6 +1,6 @@
 # Informatik an der ESG
 
-Portal de Informatik para la **Elisabeth-Selbert-Gesamtschule Bonn**. Página única (one-page) con materiales de clase, planes de estudio internos (Lehrpläne), proyectos y videos de aprendizaje para el curso de Informatik del Sr. Cabrera.
+Portal de Informatik para la **Elisabeth-Selbert-Gesamtschule Bonn**: rutas de aprendizaje, ejercicios con corrección automática, laboratorios interactivos, planes de estudio internos (Lehrpläne), materiales y modo clase para el curso de Informatik del Sr. Cabrera. Funciona sin servidor propio ni cuentas de usuario, y se puede usar sin conexión.
 
 **Dev**: [http://localhost:3000](http://localhost:3000) · **XAMPP**: [http://localhost/robotic/](http://localhost/robotic/)
 
@@ -30,6 +30,7 @@ npm run dev            # dev server → http://localhost:3000 (mata el puerto pr
 npm run build          # build de producción estándar
 npm run build:xampp    # build con BASE_PATH=/robotic para XAMPP
 npm run deploy:xampp   # build:xampp + copia a /Users/acabrera/xampp-data/htdocs/robotic
+npm test               # pruebas con Playwright (Chromium y WebKit)
 npm run lint           # ESLint
 npm run render:3d      # re-renderiza los loops 3D con Blender (requiere ffmpeg y cwebp)
 npm run shots          # QA visual: capturas de las secciones clave (desktop + móvil) en .shots/
@@ -47,6 +48,13 @@ app/
   page.tsx          # Portada
   lehrplaene/       # Planes de estudio
   ueben/            # Ejercicios de código
+  lernpfade/        # Rutas de aprendizaje
+  labor/            # Laboratorios interactivos
+  unterricht/       # Modo clase para el proyector
+  arbeitsblatt/     # Hojas de trabajo A4
+  familien/         # Información para familias en cinco idiomas
+  verwaltung/       # Editor de contenido
+  manifest.ts       # Datos de la app instalable
   globals.css       # Tailwind 4, design tokens, clases utilitarias (section-shell, heading-2…)
   not-found.tsx     # Página 404
   sitemap.ts, robots.ts
@@ -57,6 +65,7 @@ components/
   page-frame.tsx    # Marco común de las páginas internas
   curriculum/       # Vista de planes: pestañas, barra de horas y unidades
   exercises/        # Editor de código y ejecución aislada de Python
+  paths/, labs/, teaching/, families/, admin/   # Componentes de cada página
   blocks/
     spline-hero.tsx              # Hero: Spotlight + texto + robot 3D con ErrorBoundary
   ui/
@@ -71,10 +80,12 @@ components/
     eltern-section.tsx           # Sección para padres (3 tarjetas animadas)
     grade-picker.tsx             # Selector de clase (hero, proyectos y materiales)
     pioneers.tsx                 # Pioneros de la informática + créditos de las fotos
-    vertical-tabs.tsx            # Áreas del curso con escenas 3D y enlace a su sección
+    learn-section.tsx            # Accesos a rutas, ejercicios, videos y laboratorios con escenas 3D
+    qr-code.tsx                  # Código QR de una página del sitio
+    offline-button.tsx           # Guarda el sitio en el dispositivo
     testimonials-columns-1.tsx   # Fila deslizable de Lernvideos
     navbar-1.tsx                 # Navegación con scroll-spy + botón de búsqueda
-    footer-column.tsx            # Footer 4 columnas
+    footer-column.tsx            # Footer 5 columnas
     blender-loop.tsx             # Reproduce un loop de Blender (lazy, pausa fuera de pantalla)
     …                            # glowing-button, spline-hero, splite, accordion, etc.
 blender/
@@ -85,13 +96,18 @@ public/
   docs/
     lehrplan-7-8.pdf             # Lehrplan interno Jahrgänge 7/8
     lehrplan-9-10.docx           # Lehrplan interno Jahrgänge 9/10
-  vendor/skulpt/    # Intérprete de Python para el navegador
+  vendor/           # Skulpt (Python) y sql.js (SQLite) para el navegador
+  sw.js             # Service worker: páginas disponibles sin conexión
   projekte/
     xlogo/                       # Stadtlandschaften de alumnos (WP-Informatik 7)
 lib/
   utils.ts          # cn() — clsx + tailwind-merge
   url.ts            # Prefijo de la ruta base
   use-hash.ts       # Enlaces directos que abren contenido plegado
+  progress.ts       # Progreso del alumno en este dispositivo
+  check-exercise.ts # Corrección automática
+  labs/             # Lógica de los laboratorios
+  offline.ts        # Guardado para usar sin conexión
   accents.ts        # Paleta de acento centralizada (blue, orange, green, purple, amber, red, teal)
 ```
 
@@ -101,9 +117,15 @@ lib/
 |------|-----------|
 | `/` | Hero, accesos por perfil, Lernweg, herramientas, proyectos, materiales, videos, padres, preguntas frecuentes |
 | `/lehrplaene/` | Planes de estudio 5/6, 7/8, 9/10 y Oberstufe, con versión para imprimir |
-| `/ueben/` | Ejercicios de Python y HTML que se ejecutan en la página |
+| `/ueben/` | Ejercicios de Python, HTML y SQL con corrección automática |
+| `/lernpfade/` | Cinco rutas de aprendizaje: explicación, ejemplo y ejercicio o pregunta en cada paso |
+| `/labor/` | Números binarios, César, ordenamiento, autómatas y SQL |
+| `/unterricht/` | Modo clase: objetivo, explicación, ejercicio con QR y temporizador, solución a pedido |
+| `/arbeitsblatt/` | Hojas A4 con QR y soluciones en una página aparte |
+| `/familien/` | Lo esencial para familias en alemán sencillo, inglés, turco, árabe y español |
+| `/verwaltung/` | Editor de materiales y unidades (no aparece en buscadores) |
 
-Enlaces directos: `/lehrplaene/#klasse-7-8`, `/lehrplaene/#uv-9-10-3` (una unidad), `/ueben/#caesar` (un ejercicio), `/#frage-bewertung` (una pregunta).
+Enlaces directos: `/lehrplaene/#klasse-7-8`, `/lehrplaene/#uv-9-10-3` (una unidad), `/ueben/#caesar` (un ejercicio), `/lernpfade/python/#schritt-3` (un paso), `/unterricht/#python-3` o `/unterricht/#aufgabe-caesar` (una clase), `/arbeitsblatt/#caesar,css` (hojas), `/#frage-bewertung` (una pregunta).
 
 ## Editar el contenido (`content/`)
 
@@ -115,11 +137,19 @@ Los textos están separados de los componentes. El buscador y las páginas se ac
 | `plans.ts` | Datos de cada plan: título, aviso y documento descargable |
 | `materials.ts` | Materiales por tema |
 | `exercises.ts` | Ejercicios con consigna, pista y solución |
+| `checks.ts` | Qué se comprueba en cada ejercicio y el mensaje si falta algo |
+| `paths.ts`, `labs.ts` | Rutas de aprendizaje y laboratorios |
+| `families.ts` | Página para familias en cada idioma |
+| `eigene-inhalte.json` | Lo que se agrega desde `/verwaltung/` |
 | `faq.ts` | Preguntas frecuentes |
 | `audiences.ts` | Accesos para alumnos, padres y docentes |
 | `projects.ts`, `videos.ts` | Proyectos y videos |
 
-### Agregar un material
+### Editor sin código (`/verwaltung/`)
+
+Formularios para agregar materiales y unidades del plan, incluido 5/6. No hay contraseña porque no hay nada que proteger en el sitio: "Im Projektordner speichern" escribe `content/eigene-inhalte.json` y los archivos nuevos en `public/material/` de la carpeta que se elige en la computadora. Necesita Chrome o Edge; los demás navegadores descargan los archivos. Los cambios se ven en el sitio después del siguiente build y deploy.
+
+### Agregar un material a mano
 
 1. Copiar el archivo a `public/material/`, por ejemplo `public/material/caesar.pdf`.
 2. Agregar una línea en `resources` del tema que corresponda, en `content/materials.ts`:
@@ -130,9 +160,35 @@ Los textos están separados de los componentes. El buscador y las páginas se ac
 
 `units` es opcional: muestra el material también dentro de esa unidad del plan. Los identificadores están en `lehrplan-units.json`.
 
-### Python en el navegador
+### Agregar un ejercicio
+
+Agregarlo en `exercises.ts` y su comprobación en `checks.ts`. `npm test` verifica que la solución apruebe y que el código inicial no. La hoja de trabajo y la clase para el proyector se crean solas.
+
+### Traducciones para familias
+
+Los textos en inglés, turco, árabe y español de `families.ts` todavía no fueron revisados por una persona que domine el idioma, y la página lo avisa. Después de la revisión, poner `reviewed: true` en ese idioma.
+
+### Python y SQL en el navegador
 
 `/ueben/` usa [Skulpt](https://skulpt.org) 1.2.0 (licencia MIT), copiado en `public/vendor/skulpt`, sin servicios externos. Se descarga recién al pulsar "Starten". El programa corre en un iframe aislado (`sandbox="allow-scripts"`): no accede al sitio, y "Anhalten" lo detiene quitando el iframe.
+
+Las consultas SQL usan [sql.js](https://sql.js.org) 1.14.0 (licencia MIT) en `public/vendor/sqljs`, con una copia nueva de la base de datos inventada (`school-database.ts`) en cada ejecución.
+
+## Uso sin conexión
+
+- `public/sw.js` guarda las páginas visitadas. Con conexión siempre se muestra la versión más nueva.
+- El botón "Offline nutzen" (`/ueben/` y `/lernpfade/`) guarda todo el sitio, menos los videos y el robot 3D. La lista de archivos es `out/offline.json`, que crea `scripts/offline-list.mjs` al final de cada build.
+- Los navegadores solo lo permiten con HTTPS o en `localhost`. En el servidor de desarrollo está desactivado.
+
+## Pruebas
+
+```bash
+npx playwright install chromium webkit                # una sola vez
+npm test                                              # inicia o reutiliza el servidor de desarrollo en :3111
+BASE_URL=http://localhost/robotic/ npm test           # contra la copia de XAMPP, incluye el uso sin conexión
+```
+
+`.github/workflows/test.yml` construye el sitio y corre las pruebas en cada pull request.
 
 ## Animaciones
 
