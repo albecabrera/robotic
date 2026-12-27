@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import { AuthProvider } from "@/contexts/auth-context";
 import { GradeProvider } from "@/contexts/grade-context";
 import { MotionProvider } from "@/components/motion-provider";
 import { pageMetadata, siteName, siteUrl } from "@/lib/seo";
-import { AdminBadge } from "@/components/ui/admin-badge";
 import "./globals.css";
 
 const inter = Inter({
@@ -50,10 +48,7 @@ export default function RootLayout({
       <body className="antialiased">
         <ThemeProvider attribute="class" forcedTheme="dark" enableSystem={false}>
           <MotionProvider>
-            <AuthProvider>
-              <GradeProvider>{children}</GradeProvider>
-              <AdminBadge />
-            </AuthProvider>
+            <GradeProvider>{children}</GradeProvider>
           </MotionProvider>
         </ThemeProvider>
       </body>

@@ -2,7 +2,7 @@ import { GlowingButton } from "@/components/ui/glowing-button"
 import { Navbar1 } from "@/components/ui/navbar-1"
 import Pioneers from "@/components/ui/pioneers"
 import { SplineSceneBasic } from "@/components/blocks/spline-hero"
-import { VerticalTabs } from "@/components/ui/vertical-tabs"
+import LearnSection from "@/components/ui/learn-section"
 import { Testimonials } from "@/components/ui/testimonials-columns-1"
 import Footer4Col from "@/components/ui/footer-column"
 import LearningRoadmap from "@/components/ui/learning-roadmap"
@@ -49,9 +49,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="kurse">
-        <VerticalTabs />
-      </section>
+      <LearnSection />
 
       <ProjectShowcase />
 

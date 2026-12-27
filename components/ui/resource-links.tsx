@@ -18,7 +18,7 @@ export function ResourceLinks({ resources }: { resources: Resource[] }) {
         const Icon = icons[kind]
         const external = isExternal(href)
         return (
-          <li key={href} className="border-t border-border first:border-t-0">
+          <li key={`${label} ${href}`} className="border-t border-border first:border-t-0">
             <a
               href={external ? href : url(href)}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

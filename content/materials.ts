@@ -1,4 +1,6 @@
 import type { Grade } from "@/contexts/grade-context"
+import { parseContent } from "@/lib/custom-content"
+import customContent from "./eigene-inhalte.json"
 import { videos } from "./videos"
 
 export type ResourceKind = "Übung" | "Video" | "Werkzeug" | "Webseite" | "Datei"
@@ -28,7 +30,7 @@ const video = (name: string, units?: string[]): Resource => {
   return { kind: "Video", label: name, href: match.href, units }
 }
 
-export const materials: Topic[] = [
+const topics: Topic[] = [
   {
     id: "bloecke",
     title: "Blockprogrammierung",
@@ -116,6 +118,17 @@ export const materials: Topic[] = [
     resources: [video("Dokumentation"), video("Versionierung"), video("Lernstrategie")],
   },
 ]
+
+const custom = parseContent(customContent).materials
+
+const unknown = custom.find((material) => !topics.some((topic) => topic.id === material.topic))
+if (unknown) throw new Error(`Unknown topic: ${unknown.topic}`)
+
+/** All topics, including what was added on the page /verwaltung/. */
+export const materials: Topic[] = topics.map((topic) => ({
+  ...topic,
+  resources: [...topic.resources, ...custom.filter((material) => material.topic === topic.id)],
+}))
 
 export const isExternal = (href: string) => !href.startsWith("/")
 
