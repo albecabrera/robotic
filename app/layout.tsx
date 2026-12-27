@@ -3,6 +3,8 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/auth-context";
 import { GradeProvider } from "@/contexts/grade-context";
+import { MotionProvider } from "@/components/motion-provider";
+import { pageMetadata, siteName, siteUrl } from "@/lib/seo";
 import { AdminBadge } from "@/components/ui/admin-badge";
 import "./globals.css";
 
@@ -18,26 +20,17 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://albecabrera.github.io/robotic"),
+  ...pageMetadata({
+    path: "/",
+    title: "Informatik an der ESG Bonn",
+    description: "Lehrpläne, Übungen, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera an der Elisabeth-Selbert-Gesamtschule Bonn.",
+  }),
   title: {
-    default: "Informatik an der ESG",
-    template: "%s · ESG Informatik",
+    default: "Informatik an der ESG Bonn: Lehrpläne, Übungen, Videos",
+    template: `%s · ${siteName}`,
   },
-  description: "Lehrpläne, Übungen, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera an der Elisabeth-Selbert-Gesamtschule Bonn.",
-  keywords: ["Informatik", "ESG Bonn", "Programmieren", "Schule", "Python", "Java", "Scratch"],
-  openGraph: {
-    type: "website",
-    locale: "de_DE",
-    siteName: "ESG Informatik",
-    title: "Informatik an der ESG Bonn",
-    description: "Materialien, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera an der Elisabeth-Selbert-Gesamtschule Bonn.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Informatik an der ESG Bonn",
-    description: "Materialien, Projekte und Lernvideos für den Informatikunterricht bei Herrn Cabrera.",
-  },
-  robots: { index: false, follow: false },
+  // Only a build with a public address may be indexed.
+  robots: siteUrl ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -56,10 +49,12 @@ export default function RootLayout({
     <html lang="de" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable} dark`}>
       <body className="antialiased">
         <ThemeProvider attribute="class" forcedTheme="dark" enableSystem={false}>
-          <AuthProvider>
-            <GradeProvider>{children}</GradeProvider>
-            <AdminBadge />
-          </AuthProvider>
+          <MotionProvider>
+            <AuthProvider>
+              <GradeProvider>{children}</GradeProvider>
+              <AdminBadge />
+            </AuthProvider>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

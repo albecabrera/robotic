@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { motion, useInView } from "framer-motion"
+import * as m from "motion/react-m"
+import { useInView } from "motion/react"
 import { planHref } from "@/content/plans"
 import { useGrade, type Grade } from "@/contexts/grade-context"
 import { accent } from "@/lib/accents"
@@ -104,7 +105,7 @@ function RoadmapStep({ step, index }: { step: (typeof steps)[0]; index: number }
   const isOwn = grade === step.gradeId
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={{ opacity: 0, y: 32 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -112,7 +113,7 @@ function RoadmapStep({ step, index }: { step: (typeof steps)[0]; index: number }
       className="relative flex flex-col items-center"
     >
       {index < steps.length - 1 && (
-        <motion.div
+        <m.div
           className="absolute left-1/2 top-8 hidden h-0.5 w-full origin-left lg:block"
           style={{
             background: `linear-gradient(to right, ${step.color}80, ${steps[index + 1].color}80)`,
@@ -169,7 +170,7 @@ function RoadmapStep({ step, index }: { step: (typeof steps)[0]; index: number }
           Lehrplan ansehen
         </a>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 

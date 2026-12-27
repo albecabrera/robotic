@@ -1,0 +1,74 @@
+import type { Metadata } from "next"
+
+/**
+ * Public address including the base path, for example "https://example.org/robotic".
+ * Without it (local XAMPP, development) the site stays out of search engines,
+ * because canonical links, the sitemap and share images need a real address.
+ */
+export const siteUrl = process.env.SITE_URL?.trim().replace(/\/+$/, "") || null
+
+export const siteName = "ESG Informatik"
+
+interface PageSeo {
+  /** Route with leading and trailing slash. */
+  path: string
+  title: string
+  description: string
+}
+
+/** Everything a page needs to be found and shared. */
+export function pageMetadata({ path, title, description }: PageSeo): Metadata {
+  const image = {
+    url: `${siteUrl ?? ""}/og.jpg`,
+    width: 1200,
+    height: 630,
+    alt: "Informatik an der ESG Bonn: Lehrpläne, Übungen, Projekte und Lernvideos",
+  }
+  return {
+    title,
+    description,
+    alternates: siteUrl ? { canonical: `${siteUrl}${path}` } : undefined,
+    openGraph: {
+      type: "website",
+      locale: "de_DE",
+      siteName,
+      title,
+      description,
+      ...(siteUrl && { url: `${siteUrl}${path}`, images: [image] }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(siteUrl && { images: [image] }),
+    },
+  }
+}
+
+const school = {
+  "@type": "HighSchool",
+  name: "Elisabeth-Selbert-Gesamtschule",
+  address: { "@type": "PostalAddress", addressLocality: "Bonn", addressCountry: "DE" },
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteName,
+    url: `${siteUrl}/`,
+    inLanguage: "de",
+    publisher: school,
+  }
+}
+
+export function breadcrumbJsonLd(name: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Startseite", item: `${siteUrl}/` },
+      { "@type": "ListItem", position: 2, name, item: `${siteUrl}${path}` },
+    ],
+  }
+}

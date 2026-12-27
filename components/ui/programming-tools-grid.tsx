@@ -1,16 +1,17 @@
 "use client"
 
 import React, { useRef } from "react"
-import { motion, useInView } from "framer-motion"
+import * as m from "motion/react-m"
+import { useInView } from "motion/react"
 import { SiScratch, SiPython, SiHtml5 } from "react-icons/si"
 import { Coffee } from "lucide-react"
 import type { IconType } from "react-icons"
 import type { LucideIcon } from "lucide-react"
-import cubiImg from "@/app/img/cubi.png"
-import appInventorImg from "@/app/img/appinventor.jpeg"
-import calliopeImg from "@/app/img/calliope.jpeg"
-import xlogoImg from "@/app/img/xlogo.png"
-import tigerjythonImg from "@/app/img/TigerJython.jpg"
+import cubiImg from "@/app/img/cubi.webp"
+import appInventorImg from "@/app/img/appinventor.webp"
+import calliopeImg from "@/app/img/calliope.webp"
+import xlogoImg from "@/app/img/xlogo.webp"
+import tigerjythonImg from "@/app/img/tigerjython.webp"
 import { accent } from "@/lib/accents"
 
 type ToolEntry = {
@@ -54,8 +55,8 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
   const Icon = tool.Icon as React.ElementType | undefined
 
   return (
-    <motion.li variants={cardVariants}>
-      <motion.a
+    <m.li variants={cardVariants}>
+      <m.a
         href={tool.href}
         target="_blank"
         rel="noopener noreferrer"
@@ -72,17 +73,21 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
         {tool.imgSrc ? (
           <img
             src={tool.imgSrc}
-            alt={tool.name}
+            alt=""
+            width={24}
+            height={24}
+            loading="lazy"
+            decoding="async"
             className="relative z-10 h-6 w-6 shrink-0 rounded object-contain"
           />
         ) : Icon ? (
-          <motion.span
+          <m.span
             className="relative z-10"
             whileHover={{ rotate: [0, -8, 8, 0] }}
             transition={{ duration: 0.4 }}
           >
-            <Icon className="h-6 w-6 shrink-0" style={{ color: tool.color }} />
-          </motion.span>
+            <Icon aria-hidden="true" role="presentation" className="h-6 w-6 shrink-0" style={{ color: tool.color }} />
+          </m.span>
         ) : null}
 
         <span className="relative z-10 mt-1 text-base font-semibold leading-tight text-foreground">
@@ -93,8 +98,8 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
         </span>
 
         <span className="relative z-10 text-sm" style={{ color: tool.color }}>{tool.tag}</span>
-      </motion.a>
-    </motion.li>
+      </m.a>
+    </m.li>
   )
 }
 
@@ -103,7 +108,7 @@ export default function ProgrammingToolsGrid() {
   const inView = useInView(ref, { once: true, margin: "-60px 0px" })
 
   return (
-    <motion.ul
+    <m.ul
       ref={ref}
       className="grid grid-cols-2 gap-3 sm:grid-cols-3"
       variants={container}
@@ -113,6 +118,6 @@ export default function ProgrammingToolsGrid() {
       {programmingTools.map((tool) => (
         <ToolCard key={tool.name} tool={tool} />
       ))}
-    </motion.ul>
+    </m.ul>
   )
 }

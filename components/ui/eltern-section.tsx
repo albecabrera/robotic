@@ -1,7 +1,8 @@
 "use client"
 
 import { useRef } from "react"
-import { motion, useInView } from "framer-motion"
+import * as m from "motion/react-m"
+import { useInView } from "motion/react"
 import { BlenderLoop, type LoopName } from "@/components/ui/blender-loop"
 import { TEACHER_MAIL, url } from "@/lib/url"
 
@@ -50,7 +51,7 @@ export default function ElternSection() {
         <div className="swipe-row mt-10 grid gap-6 sm:grid-cols-3">
           {cards.map((card, i) => {
             return (
-              <motion.div
+              <m.div
                 key={card.title}
                 initial={{ opacity: 0, y: 28, scale: 0.93 }}
                 animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
@@ -69,7 +70,7 @@ export default function ElternSection() {
                 >
                   {card.linkLabel}
                 </a>
-              </motion.div>
+              </m.div>
             )
           })}
         </div>

@@ -1,6 +1,7 @@
 "use client"
 
-import { motion, AnimatePresence } from "motion/react"
+import * as m from "motion/react-m"
+import { AnimatePresence } from "motion/react"
 import { useAuth } from "@/contexts/auth-context"
 
 export function AdminBadge() {
@@ -9,7 +10,7 @@ export function AdminBadge() {
   return (
     <AnimatePresence>
       {isAdmin && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
@@ -31,7 +32,7 @@ export function AdminBadge() {
               Abmelden
             </button>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

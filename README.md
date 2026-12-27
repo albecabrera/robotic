@@ -48,7 +48,10 @@ app/
   lehrplaene/       # Planes de estudio
   ueben/            # Ejercicios de código
   globals.css       # Tailwind 4, design tokens, clases utilitarias (section-shell, heading-2…)
-  img/              # Logos de herramientas (Cubi, XLogo, TigerJython, App Inventor, Calliope)
+  not-found.tsx     # Página 404
+  sitemap.ts, robots.ts
+  img/              # Logos de herramientas (WebP de 96 px)
+assets/             # Originales de logos y capturas de xLogo (no se publican)
 content/            # Textos y datos (ver "Editar el contenido")
 components/
   page-frame.tsx    # Marco común de las páginas internas
@@ -138,6 +141,7 @@ Nada avanza solo salvo los loops 3D: los videos, las áreas y los pioneros se mu
 - **Entrada**: `opacity 0→1` + `y 28→0` + `scale 0.92→1` con spring (stiffness 260, damping 22), escalonado por índice
 - **Hover**: solo los elementos en los que se puede hacer clic reaccionan
 - **prefers-reduced-motion**: los loops 3D y el robot quedan como imagen fija
+- **En el código**: usar `m.div` (`import * as m from "motion/react-m"`), no `motion.div`. `MotionProvider` descarga las animaciones después de mostrar la página y da error si se usa `motion.*`
 
 ### Selector de clase
 
@@ -170,6 +174,21 @@ Construye con `BASE_PATH=/robotic` y copia `out/` a `/Users/acabrera/xampp-data/
 
 > **Por qué copia y no symlink/bind-mount**: el contenedor XAMPP corre en Docker (Apache en el puerto 80). Un symlink a `out/` apunta a un path del host invisible dentro del contenedor; un bind-mount de `out/` se rompe porque `next build` recrea el directorio (nuevo inode) y VirtioFS pierde la referencia. La copia escribe archivos reales dentro del volumen `htdocs` ya montado — inmune a ambos problemas. Si el browser muestra una versión vieja, es caché: `Cmd+Shift+R`.
 
+## Publicar en internet (SEO)
+
+Sin `SITE_URL`, el sitio pide a los buscadores que no lo indexen (`noindex`). Es lo correcto para XAMPP. Para un dominio público, `SITE_URL` lleva la dirección completa y `BASE_PATH` solo la carpeta:
+
+```bash
+SITE_URL=https://ejemplo.de/robotic BASE_PATH=/robotic npm run build
+SITE_URL=https://ejemplo.de npm run build              # sitio en la raíz del dominio
+```
+
+Eso activa la indexación, los enlaces canonical, `sitemap.xml`, los datos estructurados y la imagen para compartir (`public/og.jpg`).
+
+- **Página nueva**: usar `pageMetadata()` en su `page.tsx` y agregar la ruta en `app/sitemap.ts`.
+- **Sitio en una subcarpeta**: los buscadores solo leen `robots.txt` en la raíz del dominio. Enviar `sitemap.xml` a mano en Google Search Console.
+- **Apache**: `public/.htaccess` define caché y compresión. Necesita `AllowOverride All`; el Apache de XAMPP local lo ignora. Para mostrar la página 404 propia, agregar `ErrorDocument 404 /robotic/404.html` con la carpeta real.
+
 ## Tipografía y responsividad
 
 El sistema de tipos vive en `app/globals.css` (`@layer utilities`) y es **fluido** — escala con `clamp(min, preferido, max)` en vez de saltar por breakpoint, así cada texto se ve proporcionado de móvil 320px a ultra-wide.
@@ -195,7 +214,7 @@ El sistema de tipos vive en `app/globals.css` (`@layer utilities`) y es **fluido
 - **Carga diferida del robot**: primero se ve `public/hero-robot.webp` (9 KB). La escena de Spline se descarga con el primer movimiento del puntero, solo en pantallas grandes con mouse, y deja de renderizar fuera de pantalla.
 - **Imágenes propias**: los retratos de `public/pioniere/` son recortes locales; las licencias CC exigen mantener los créditos de `pioneers.tsx`.
 - **Resiliencia WebGL**: sin WebGL, o si la escena falla, queda la imagen fija del robot.
-- **Open Graph**: `metadataBase` + `openGraph` + `twitter` en `layout.tsx` — links compartidos generan preview en redes y mensajería.
+- **SEO** (`lib/seo.ts`): título, descripción, canonical y datos para compartir de cada página. Ver "Publicar en internet".
 - **Puerto fijo**: `npm run dev` mata el proceso en `:3000` antes de arrancar — siempre mismo puerto.
 - **Buscador**: índice propio (`content/search-index.ts`) que se descarga al abrirlo. Agrupa los resultados por tipo y primero muestra el grupo con la mejor coincidencia. Atajo `Cmd/Ctrl+K`.
 - **Paleta centralizada** (`lib/accents.ts`): los colores de acento recurrentes viven en un único módulo; los colores de marca de herramientas externas (Scratch, XLogo) quedan inline a propósito.

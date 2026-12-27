@@ -69,7 +69,7 @@ export default function Footer4Col() {
           {/* Links */}
           {footerLinks.map((section) => (
             <div key={section.title}>
-              <h4 className="text-white text-base font-semibold mb-5">{section.title}</h4>
+              <h2 className="text-white text-base font-semibold mb-5">{section.title}</h2>
               <ul className="space-y-1">
                 {section.links.map((link) => (
                   <li key={link.label} className="relative">

@@ -1,7 +1,8 @@
 "use client"
 
 import { createContext, useContext, useState, type ReactNode } from "react"
-import { motion, AnimatePresence } from "motion/react"
+import * as m from "motion/react-m"
+import { AnimatePresence } from "motion/react"
 import { X } from "lucide-react"
 
 interface AuthContextType {
@@ -50,14 +51,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       <AnimatePresence>
         {show && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm"
             onClick={(e) => { if (e.target === e.currentTarget) close() }}
           >
-            <motion.div
+            <m.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
@@ -99,8 +100,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                   Anmelden
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </AuthContext.Provider>

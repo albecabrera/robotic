@@ -1,29 +1,28 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Image, { type StaticImageData } from "next/image"
-import { motion, AnimatePresence, useInView } from "framer-motion"
-import stadt1 from "@/public/projekte/xlogo/stadtlandschaft1.png"
-import stadt2 from "@/public/projekte/xlogo/stadtlandschaft2.png"
-import stadt3 from "@/public/projekte/xlogo/stadtlandschaft3.png"
+import * as m from "motion/react-m"
+import { AnimatePresence, useInView } from "motion/react"
 import { projects } from "@/content/projects"
 import { BlenderLoop } from "@/components/ui/blender-loop"
 import { GradePicker } from "@/components/ui/grade-picker"
 import { gradeLabel, useGrade } from "@/contexts/grade-context"
+import { url } from "@/lib/url"
 
-const xlogoGallery: { src: StaticImageData; alt: string }[] = [
-  { src: stadt1, alt: "Stadtlandschaft mit Kirche, Turm und Hochhaus in xLogo" },
-  { src: stadt2, alt: "Skyline mit Fernsehturm, Uhrturm und Autos in xLogo" },
-  { src: stadt3, alt: "Stadtansicht mit Big Ben, Kirche und Bäumen in xLogo" },
+const xlogoGallery: { file: string; alt: string }[] = [
+  { file: "stadtlandschaft1", alt: "Stadtlandschaft mit Kirche, Turm und Hochhaus in xLogo" },
+  { file: "stadtlandschaft2", alt: "Skyline mit Fernsehturm, Uhrturm und Autos in xLogo" },
+  { file: "stadtlandschaft3", alt: "Stadtansicht mit Big Ben, Kirche und Bäumen in xLogo" },
 ]
 
+const galleryUrl = (file: string, suffix = "") => url(`/projekte/xlogo/${file}${suffix}.webp`)
 
 function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: "-60px 0px" })
 
   return (
-    <motion.article
+    <m.article
       id={`projekt-${project.id}`}
       ref={ref}
       initial={{ opacity: 0, y: 28, scale: 0.93 }}
@@ -53,7 +52,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           </span>
         ))}
       </div>
-    </motion.article>
+    </m.article>
   )
 }
 
@@ -74,7 +73,7 @@ function FeaturedXLogo() {
   }, [lightbox])
 
   return (
-    <motion.article
+    <m.article
       ref={ref}
       initial={{ opacity: 0, y: 28 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -103,7 +102,7 @@ function FeaturedXLogo() {
 
       <div className="relative z-10 swipe-row mt-5 grid gap-3 sm:grid-cols-3">
         {xlogoGallery.map((img, i) => (
-          <motion.button
+          <m.button
             key={img.alt}
             type="button"
             onClick={() => setLightbox(i)}
@@ -112,14 +111,17 @@ function FeaturedXLogo() {
             className="group relative overflow-hidden rounded-xl border bg-[#0b0b0c]"
             aria-label={`${img.alt} — vergrößern`}
           >
-            <Image
-              src={img.src}
+            <img
+              src={galleryUrl(img.file, "-800")}
               alt={img.alt}
+              width={800}
+              height={450}
+              loading="lazy"
+              decoding="async"
               className="h-auto w-full invert hue-rotate-180"
-              sizes="(min-width: 640px) 33vw, 100vw"
             />
             <span className="pointer-events-none absolute inset-0 bg-white/0 transition-colors group-hover:bg-white/5" />
-          </motion.button>
+          </m.button>
         ))}
       </div>
 
@@ -136,27 +138,30 @@ function FeaturedXLogo() {
 
       <AnimatePresence>
         {lightbox !== null && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
             className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4"
             onClick={() => setLightbox(null)}
           >
-            <motion.div
+            <m.div
               initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.95 }}
+              transition={{ duration: 0.15 }}
               className="relative w-full max-w-5xl overflow-hidden rounded-xl bg-[#0b0b0c]"
               onClick={(e) => e.stopPropagation()}
             >
-              <Image
-                src={xlogoGallery[lightbox].src}
+              <img
+                src={galleryUrl(xlogoGallery[lightbox].file)}
                 alt={xlogoGallery[lightbox].alt}
+                width={1920}
+                height={1080}
                 className="h-auto w-full invert hue-rotate-180"
-                sizes="100vw"
               />
-            </motion.div>
+            </m.div>
             <button
               type="button"
               onClick={() => setLightbox(null)}
@@ -167,10 +172,10 @@ function FeaturedXLogo() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.article>
+    </m.article>
   )
 }
 
